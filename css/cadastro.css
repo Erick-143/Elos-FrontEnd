@@ -1,0 +1,344 @@
+/* =========================================
+   ÁREA PRINCIPAL - CADASTRO
+========================================= */
+
+.cadastro-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 48px;
+}
+
+.cadastro-container {
+    display: flex;
+    justify-content: center;
+}
+
+/* Utilitário visualmente oculto para acessibilidade */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* =========================================
+   CARD DE CADASTRO
+========================================= */
+
+.cadastro-card {
+    width: 100%;
+    max-width: 1040px;
+    min-height: 580px;
+    display: flex;
+    border-radius: var(--radius-lg);
+    border-top: 4px solid var(--cor-destaque);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    background-color: var(--cor-branco);
+}
+
+/* Coluna esquerda - Boas-vindas */
+.cadastro-welcome {
+    flex: 0 0 38%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px 36px;
+    background: var(--gradiente-principal);
+    color: var(--cor-branco);
+    overflow: hidden;
+}
+
+.cadastro-welcome::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    bottom: -48px;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+}
+
+.cadastro-welcome-title {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-titulo);
+    font-size: 2.125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.cadastro-welcome-text {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-texto);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* Coluna direita - Formulário */
+.cadastro-form-wrapper {
+    flex: 1 1 62%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 44px;
+    background-color: var(--cor-branco);
+}
+
+.cadastro-form-title {
+    font-family: var(--font-titulo);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cor-texto);
+    margin-bottom: 4px;
+}
+
+.cadastro-form-subtitle {
+    font-size: 0.875rem;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 20px;
+}
+
+.cadastro-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Seletor de tipo de conta */
+.cadastro-type-selector {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-md);
+    background-color: #F1F3F5;
+    margin-bottom: 4px;
+}
+
+.cadastro-type-option {
+    flex: 1;
+    position: relative;
+}
+
+.cadastro-type-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.cadastro-type-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cor-texto-secundario);
+    text-align: center;
+    cursor: pointer;
+    transition:
+        background-color var(--transition),
+        color var(--transition),
+        box-shadow var(--transition);
+}
+
+.cadastro-type-label:hover {
+    color: var(--cor-texto);
+}
+
+.cadastro-type-input:checked + .cadastro-type-label {
+    background-color: var(--cor-branco);
+    color: var(--cor-secundaria);
+    box-shadow: var(--shadow-sm);
+}
+
+.cadastro-type-input:focus-visible + .cadastro-type-label {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 2px;
+}
+
+/* Campos do formulário */
+.cadastro-row {
+    display: flex;
+    gap: 16px;
+}
+
+.cadastro-field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cadastro-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.cadastro-input {
+    width: 100%;
+    height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-md);
+    background-color: #F8F9FA;
+    font-size: 0.875rem;
+    color: var(--cor-texto);
+    transition:
+        border-color var(--transition),
+        background-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.cadastro-input::placeholder {
+    color: var(--cor-texto-secundario);
+}
+
+.cadastro-input:focus {
+    outline: none;
+    background-color: var(--cor-branco);
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 0 0 3px rgba(128, 41, 125, 0.12);
+}
+
+/* Termos de uso */
+.cadastro-terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.cadastro-checkbox {
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+    accent-color: var(--cor-primaria);
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.cadastro-terms-text {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--cor-texto-secundario);
+    cursor: pointer;
+}
+
+.cadastro-terms-link {
+    font-weight: 600;
+    color: var(--cor-secundaria);
+    transition: color var(--transition);
+}
+
+.cadastro-terms-link:hover {
+    color: var(--cor-primaria);
+    text-decoration: underline;
+}
+
+/* Botão principal e link de login */
+.cadastro-submit {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 4px;
+}
+
+.cadastro-login-prompt {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--cor-texto-secundario);
+}
+
+.cadastro-login-link {
+    font-weight: 600;
+    color: var(--cor-secundaria);
+    transition: color var(--transition);
+}
+
+.cadastro-login-link:hover {
+    color: var(--cor-primaria);
+    text-decoration: underline;
+}
+
+.cadastro-terms-link:focus-visible,
+.cadastro-login-link:focus-visible,
+.cadastro-checkbox:focus-visible {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+/* =========================================
+   RESPONSIVIDADE - CADASTRO
+========================================= */
+
+@media (max-width: 900px) {
+    .cadastro-main {
+        padding-block: 32px;
+    }
+
+    .cadastro-card {
+        flex-direction: column;
+        min-height: auto;
+        max-width: 600px;
+    }
+
+    .cadastro-welcome {
+        flex: none;
+        padding: 36px 28px;
+    }
+
+    .cadastro-welcome-title {
+        font-size: 1.75rem;
+    }
+
+    .cadastro-form-wrapper {
+        padding: 32px 28px;
+    }
+}
+
+@media (max-width: 576px) {
+    .cadastro-main {
+        padding-block: 24px;
+    }
+
+    .cadastro-container {
+        padding-inline: 16px;
+    }
+
+    .cadastro-welcome {
+        padding: 28px 20px;
+    }
+
+    .cadastro-welcome-title {
+        font-size: 1.5rem;
+    }
+
+    .cadastro-form-wrapper {
+        padding: 28px 20px;
+    }
+
+    .cadastro-row {
+        flex-direction: column;
+        gap: 16px;
+    }
+}

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro | Elos</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/cadastro.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-container">
+            <!-- Link para a página inicial (index.html existente, conteúdo ainda não implementado) -->
+            <a href="../index.html" class="header-logo" aria-label="Elos - Ir para a página inicial">
+                <span class="header-logo-icon">
+                    <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="header-logo-img">
+                </span>
+                <span class="header-logo-text">ELOS</span>
+            </a>
+
+            <nav class="header-nav" aria-label="Navegação principal">
+                <ul class="header-nav-list">
+                    <li class="header-nav-item">
+                        <!-- TODO: Página "Buscar Profissionais" ainda não implementada -->
+                        <a href="#" class="header-nav-link">Buscar Profissionais</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <!-- TODO: Página "Quero Ser Prestador" ainda não implementada -->
+                        <a href="#" class="header-nav-link">Quero Ser Prestador</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <!-- TODO: Página/seção "Como Funciona" ainda não implementada -->
+                        <a href="#" class="header-nav-link">Como Funciona</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="./login.html" class="btn btn-primary">Entrar</a>
+                <a href="./cadastro.html" class="btn btn-outline" aria-current="page">Cadastrar-se</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="cadastro-main">
+        <div class="container cadastro-container">
+            <section class="cadastro-card" aria-labelledby="cadastro-title">
+                <div class="cadastro-welcome">
+                    <h1 class="cadastro-welcome-title">Encontre o profissional ideal.</h1>
+                    <p class="cadastro-welcome-text">
+                        Publique o que você precisa e receba orçamentos de profissionais qualificados em minutos.
+                    </p>
+                </div>
+
+                <div class="cadastro-form-wrapper">
+                    <h2 id="cadastro-title" class="cadastro-form-title">Criar nova conta</h2>
+                    <p class="cadastro-form-subtitle">Selecione o tipo de conta que deseja criar.</p>
+
+                    <form class="cadastro-form" action="#" method="post">
+                        <fieldset class="cadastro-type-selector">
+                            <legend class="sr-only">Tipo de conta</legend>
+
+                            <div class="cadastro-type-option">
+                                <input
+                                    type="radio"
+                                    id="tipo-cliente"
+                                    name="tipoConta"
+                                    value="CLIENTE"
+                                    class="cadastro-type-input"
+                                    checked
+                                >
+                                <label for="tipo-cliente" class="cadastro-type-label">Sou Cliente</label>
+                            </div>
+
+                            <div class="cadastro-type-option">
+                                <input
+                                    type="radio"
+                                    id="tipo-prestador"
+                                    name="tipoConta"
+                                    value="PRESTADOR"
+                                    class="cadastro-type-input"
+                                >
+                                <label for="tipo-prestador" class="cadastro-type-label">Sou Prestador</label>
+                            </div>
+                        </fieldset>
+
+                        <div class="cadastro-field">
+                            <label for="username" class="cadastro-label">Nome Completo</label>
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                class="cadastro-input"
+                                placeholder="Seu nome"
+                                maxlength="80"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+
+                        <div class="cadastro-row">
+                            <div class="cadastro-field">
+                                <label for="email" class="cadastro-label">E-mail</label>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    class="cadastro-input"
+                                    placeholder="seu@email.com"
+                                    maxlength="120"
+                                    autocomplete="email"
+                                    required
+                                >
+                            </div>
+
+                            <div class="cadastro-field">
+                                <label for="telefone" class="cadastro-label">Telefone / WhatsApp</label>
+                                <input
+                                    type="tel"
+                                    id="telefone"
+                                    name="telefone"
+                                    class="cadastro-input"
+                                    placeholder="(00) 00000-0000"
+                                    maxlength="15"
+                                    pattern="^\(?\d{2}\)?\s?\d{4,5}-?\d{4}$"
+                                    title="Informe um telefone válido com DDD (10 ou 11 dígitos)"
+                                    autocomplete="tel"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="cadastro-row">
+                            <div class="cadastro-field">
+                                <label for="password" class="cadastro-label">Senha</label>
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    class="cadastro-input"
+                                    placeholder="Crie uma senha forte"
+                                    minlength="8"
+                                    maxlength="72"
+                                    autocomplete="new-password"
+                                    required
+                                >
+                            </div>
+
+                            <div class="cadastro-field">
+                                <label for="confirmar-senha" class="cadastro-label">Confirmar Senha</label>
+                                <input
+                                    type="password"
+                                    id="confirmar-senha"
+                                    name="confirmarSenha"
+                                    class="cadastro-input"
+                                    placeholder="Repita a senha"
+                                    minlength="8"
+                                    maxlength="72"
+                                    autocomplete="new-password"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="cadastro-terms">
+                            <input
+                                type="checkbox"
+                                id="termos"
+                                name="termos"
+                                class="cadastro-checkbox"
+                                required
+                            >
+                            <label for="termos" class="cadastro-terms-text">
+                                Eu concordo com os
+                                <!-- TODO: Página "Termos de Uso" ainda não implementada -->
+                                <a href="#" class="cadastro-terms-link">Termos de Uso</a>
+                                e a
+                                <!-- TODO: Página "Política de Privacidade" ainda não implementada -->
+                                <a href="#" class="cadastro-terms-link">Política de Privacidade</a>.
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary cadastro-submit">Criar Conta</button>
+                    </form>
+
+                    <p class="cadastro-login-prompt">
+                        Já tem uma conta?
+                        <a href="./login.html" class="cadastro-login-link">Faça login</a>
+                    </p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <!-- Link para a página inicial (index.html existente, conteúdo ainda não implementado) -->
+                <a href="../index.html" class="footer-logo" aria-label="Elos - Ir para a página inicial">
+                    <span class="footer-logo-icon">
+                        <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="footer-logo-img">
+                    </span>
+                    <span class="footer-logo-text">ELOS</span>
+                </a>
+                <span class="footer-divider" aria-hidden="true"></span>
+                <p class="footer-text">ELOS - Conectando profissionais e clientes</p>
+            </div>
+
+            <nav class="footer-social" aria-label="Redes sociais">
+                <ul class="footer-social-list">
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do Facebook da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="Facebook da Elos">
+                            <img src="../assets/icons/facebook.png" alt="Facebook" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do X (Twitter) da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="X da Elos">
+                            <img src="../assets/icons/twitter.png" alt="X" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do Instagram da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="Instagram da Elos">
+                            <img src="../assets/icons/instagram.png" alt="Instagram" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do LinkedIn da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="LinkedIn da Elos">
+                            <img src="../assets/icons/linkedin.png" alt="LinkedIn" class="footer-social-icon">
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+
+</html>

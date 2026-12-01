@@ -1,0 +1,395 @@
+/* =========================================
+   BOTÕES REUTILIZÁVEIS
+========================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 20px;
+    border-radius: var(--radius-md);
+    border: 2px solid transparent;
+    font-family: var(--font-texto);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color var(--transition),
+        color var(--transition),
+        border-color var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    color: var(--cor-branco);
+}
+
+.btn-primary:hover {
+    background-color: var(--cor-secundaria);
+    border-color: var(--cor-secundaria);
+}
+
+.btn-outline {
+    background-color: var(--cor-branco);
+    border-color: var(--cor-primaria);
+    color: var(--cor-primaria);
+}
+
+.btn-outline:hover {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+}
+
+/* =========================================
+   CABEÇALHO (HEADER)
+========================================= */
+
+.header {
+    width: 100%;
+    background-color: var(--cor-branco);
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 76px;
+    padding-block: 10px;
+}
+
+/* Logomarca */
+.header-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.header-logo-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.header-logo-img {
+    width: 260%;
+    max-width: none;
+    height: auto;
+}
+
+.header-logo-text {
+    font-family: var(--font-titulo);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--cor-secundaria);
+}
+
+/* Menu de navegação */
+.header-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-nav-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+}
+
+.header-nav-link {
+    font-family: var(--font-texto);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--cor-texto);
+    white-space: nowrap;
+    transition: color var(--transition);
+}
+
+.header-nav-link:hover {
+    color: var(--cor-secundaria);
+}
+
+.header-nav-link.active,
+.header-nav-link[aria-current="page"] {
+    color: var(--cor-secundaria);
+    font-weight: 600;
+}
+
+/* Ações à direita */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+/* Foco visível para acessibilidade por teclado */
+.header-logo:focus-visible,
+.header-nav-link:focus-visible,
+.btn:focus-visible {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 3px;
+}
+
+.header-logo:focus-visible,
+.header-nav-link:focus-visible {
+    border-radius: var(--radius-sm);
+}
+
+/* =========================================
+   RESPONSIVIDADE DO CABEÇALHO
+========================================= */
+
+@media (max-width: 960px) {
+    .header-container {
+        flex-wrap: wrap;
+        padding-block: 14px;
+        row-gap: 14px;
+    }
+
+    .header-logo {
+        order: 1;
+    }
+
+    .header-actions {
+        order: 2;
+    }
+
+    .header-nav {
+        order: 3;
+        flex-basis: 100%;
+        border-top: 1px solid var(--cor-borda);
+        padding-top: 12px;
+    }
+
+    .header-nav-list {
+        flex-wrap: wrap;
+        gap: 12px 28px;
+    }
+}
+
+@media (max-width: 576px) {
+    .header-container {
+        padding-inline: 16px;
+    }
+
+    .header-logo {
+        gap: 8px;
+    }
+
+    .header-logo-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .header-logo-text {
+        font-size: 1.625rem;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .header-actions .btn {
+        min-height: 36px;
+        padding: 6px 14px;
+        font-size: 0.8125rem;
+    }
+
+    .header-nav-list {
+        gap: 10px 20px;
+    }
+
+    .header-nav-link {
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .header-container {
+        justify-content: center;
+    }
+
+    .header-nav {
+        order: 2;
+    }
+
+    .header-actions {
+        order: 3;
+        width: 100%;
+    }
+
+    .header-actions .btn {
+        flex: 1;
+    }
+}
+
+/* =========================================
+   RODAPÉ (FOOTER)
+========================================= */
+
+.footer {
+    width: 100%;
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+    margin-top: auto;
+}
+
+.footer-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 120px;
+    padding-block: 24px;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.footer-logo-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.footer-logo-img {
+    width: 260%;
+    max-width: none;
+    height: auto;
+    filter: brightness(0) invert(1);
+}
+
+.footer-logo-text {
+    font-family: var(--font-titulo);
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--cor-branco);
+}
+
+.footer-divider {
+    width: 1px;
+    height: 40px;
+    background-color: var(--cor-branco);
+    flex-shrink: 0;
+}
+
+.footer-text {
+    font-family: var(--font-texto);
+    font-size: 0.875rem;
+    color: var(--cor-branco);
+}
+
+.footer-social-list {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.footer-social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    transition:
+        opacity var(--transition),
+        transform var(--transition);
+}
+
+.footer-social-link:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+.footer-social-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.footer-logo:focus-visible,
+.footer-social-link:focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 3px;
+}
+
+.footer-logo:focus-visible {
+    border-radius: var(--radius-sm);
+}
+
+/* =========================================
+   RESPONSIVIDADE DO RODAPÉ
+========================================= */
+
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 20px;
+        padding-block: 28px;
+    }
+
+    .footer-brand {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .footer-container {
+        padding-inline: 16px;
+    }
+
+    .footer-brand {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .footer-divider {
+        display: none;
+    }
+
+    .footer-logo-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .footer-logo-text {
+        font-size: 1.625rem;
+    }
+}
