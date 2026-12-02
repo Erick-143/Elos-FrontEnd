@@ -1,0 +1,325 @@
+/* =========================================
+   DETALHES DA CONTRATAÇÃO (PRESTADOR)
+   (complementa prestador.css)
+========================================= */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.dcp-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cor-secundaria);
+}
+
+.dcp-back:hover {
+    color: var(--cor-primaria);
+    text-decoration: underline;
+}
+
+.dcp-back:focus-visible,
+.dcp-support-link:focus-visible {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+.dcp-id {
+    font-size: 0.875rem;
+    color: var(--cor-texto-secundario);
+}
+
+/* Layout em duas colunas */
+.dcp-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.dcp-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.dcp-card-main {
+    border-left: 5px solid var(--cor-secundaria);
+}
+
+.dcp-card-title {
+    margin-bottom: 14px;
+}
+
+.dcp-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    margin-bottom: 6px;
+}
+
+.dcp-service {
+    font-size: 1.375rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.dcp-client-line {
+    font-size: 0.9375rem;
+    color: var(--cor-texto);
+}
+
+.dcp-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.dcp-info-item dt {
+    font-size: 0.75rem;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 2px;
+}
+
+.dcp-info-item dd {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.dcp-price {
+    font-family: var(--font-titulo);
+    font-size: 1.0625rem;
+    color: var(--cor-primaria);
+}
+
+.dcp-text {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--cor-texto);
+}
+
+.dcp-text + .dcp-text {
+    margin-top: 10px;
+}
+
+/* Linha do tempo */
+.dcp-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.dcp-timeline-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.dcp-timeline-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 18px;
+    bottom: -22px;
+    width: 2px;
+    background-color: var(--cor-borda);
+}
+
+.dcp-timeline-done:not(:last-child)::before {
+    background-color: var(--cor-sucesso);
+}
+
+.dcp-timeline-dot {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    border-radius: 50%;
+    border: 2px solid var(--cor-borda);
+    background-color: var(--cor-branco);
+}
+
+.dcp-timeline-done .dcp-timeline-dot {
+    border-color: var(--cor-sucesso);
+    background-color: var(--cor-sucesso);
+}
+
+.dcp-timeline-current .dcp-timeline-dot {
+    border-color: var(--cor-secundaria);
+    background-color: var(--cor-branco);
+    box-shadow: 0 0 0 4px rgba(128, 41, 125, 0.18);
+}
+
+.dcp-timeline-title {
+    font-family: var(--font-texto);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.dcp-timeline-item:not(.dcp-timeline-done):not(.dcp-timeline-current) .dcp-timeline-title {
+    color: var(--cor-texto-secundario);
+}
+
+.dcp-timeline-current .dcp-timeline-title {
+    color: var(--cor-secundaria);
+}
+
+.dcp-timeline-date {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--cor-texto-secundario);
+}
+
+/* Cliente */
+.dcp-client {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.dcp-avatar {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--gradiente-principal);
+    color: var(--cor-branco);
+    font-family: var(--font-titulo);
+    font-weight: 600;
+}
+
+.dcp-client-name {
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.dcp-client-meta {
+    font-size: 0.8125rem;
+    color: var(--cor-texto-secundario);
+}
+
+/* Financeiro */
+.dcp-finance {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.dcp-finance-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.875rem;
+}
+
+.dcp-finance-row dt {
+    color: var(--cor-texto-secundario);
+}
+
+.dcp-finance-row dd {
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.dcp-finance-total {
+    padding-top: 12px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.dcp-finance-total dt {
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.dcp-finance-total dd {
+    font-family: var(--font-titulo);
+    font-size: 1.125rem;
+    color: var(--cor-primaria);
+}
+
+.dcp-full-button {
+    width: 100%;
+}
+
+/* Gerenciamento */
+.dcp-manage {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dcp-danger-button {
+    width: 100%;
+    background-color: var(--cor-branco);
+    border-color: var(--cor-erro);
+    color: var(--cor-erro);
+}
+
+.dcp-danger-button:hover {
+    background-color: var(--cor-erro);
+    color: var(--cor-branco);
+}
+
+.dcp-danger-button:focus-visible {
+    outline-color: var(--cor-erro);
+}
+
+.dcp-support-link {
+    align-self: center;
+    margin-top: 4px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cor-secundaria);
+}
+
+.dcp-support-link:hover {
+    color: var(--cor-primaria);
+    text-decoration: underline;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 1080px) {
+    .dcp-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .dcp-service {
+        font-size: 1.125rem;
+    }
+
+    .dcp-info-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

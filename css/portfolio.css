@@ -1,0 +1,362 @@
+/* =========================================
+   MEU PORTFÓLIO - ESTILOS EXCLUSIVOS
+   (complementa prestador.css)
+========================================= */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.portfolio-note {
+    margin-top: 4px;
+    margin-bottom: 18px;
+    font-size: 0.875rem;
+    color: var(--cor-texto-secundario);
+}
+
+.portfolio-hint {
+    font-size: 0.75rem;
+    color: var(--cor-texto-secundario);
+}
+
+/* =========================================
+   FOTO DE PERFIL
+========================================= */
+
+.portfolio-photo-card {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px 24px;
+    margin-bottom: 24px;
+    border-left: 5px solid var(--cor-secundaria);
+}
+
+.portfolio-photo-preview {
+    flex-shrink: 0;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--cor-destaque);
+    box-shadow: var(--shadow-sm);
+}
+
+.portfolio-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.portfolio-photo-info {
+    flex: 1 1 280px;
+}
+
+.portfolio-photo-info .portfolio-note {
+    margin-bottom: 12px;
+}
+
+.portfolio-photo-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+}
+
+.portfolio-upload-btn {
+    min-height: 38px;
+    padding: 6px 18px;
+    font-size: 0.8125rem;
+}
+
+.sr-only:focus-visible + .portfolio-upload-btn {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   FORMULÁRIO DE APRESENTAÇÃO
+========================================= */
+
+.portfolio-form-card {
+    margin-bottom: 24px;
+    border-top: 4px solid var(--cor-destaque);
+}
+
+.portfolio-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.portfolio-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.portfolio-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.portfolio-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.portfolio-input,
+.portfolio-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-md);
+    background-color: #F8F9FA;
+    font-size: 0.875rem;
+    color: var(--cor-texto);
+    transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+.portfolio-input {
+    height: 42px;
+}
+
+.portfolio-textarea {
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.portfolio-input:focus,
+.portfolio-textarea:focus {
+    outline: none;
+    background-color: var(--cor-branco);
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 0 0 3px rgba(128, 41, 125, 0.12);
+}
+
+.portfolio-counter {
+    font-size: 0.75rem;
+    color: var(--cor-texto-secundario);
+    text-align: right;
+}
+
+.portfolio-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-top: 16px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.portfolio-public-link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cor-secundaria);
+}
+
+.portfolio-public-link:hover {
+    color: var(--cor-primaria);
+    text-decoration: underline;
+}
+
+.portfolio-public-link:focus-visible,
+.portfolio-remove-btn:focus-visible {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+/* =========================================
+   GALERIA DE TRABALHOS
+========================================= */
+
+.portfolio-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.portfolio-gallery-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-md);
+    background-color: #F8F9FA;
+}
+
+.portfolio-figure {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.portfolio-thumb {
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background-color: #ECEFF1;
+}
+
+.portfolio-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.portfolio-thumb-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--cor-texto-secundario);
+    font-size: 0.75rem;
+    background-color: #F1DEF0;
+    color: var(--cor-primaria);
+}
+
+.portfolio-caption {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--cor-texto);
+}
+
+.portfolio-remove-btn {
+    align-self: flex-start;
+    padding: 5px 12px;
+    border: 1.5px solid var(--cor-erro);
+    border-radius: var(--radius-sm);
+    background-color: var(--cor-branco);
+    color: var(--cor-erro);
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.portfolio-remove-btn:hover {
+    background-color: var(--cor-erro);
+    color: var(--cor-branco);
+}
+
+/* Adicionar nova fotografia */
+.portfolio-add-photo {
+    padding-top: 20px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.portfolio-sub-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+    margin-bottom: 14px;
+}
+
+.portfolio-add-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 18px;
+    align-items: stretch;
+}
+
+.portfolio-dropzone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 20px 16px;
+    border: 2px dashed var(--cor-borda);
+    border-radius: var(--radius-md);
+    background-color: #F8F9FA;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color var(--transition), background-color var(--transition);
+}
+
+.portfolio-dropzone:hover,
+.portfolio-dropzone:focus-within {
+    border-color: var(--cor-secundaria);
+    background-color: #FBF7FB;
+}
+
+.portfolio-file-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.portfolio-dropzone-icon {
+    display: inline-flex;
+    color: var(--cor-secundaria);
+}
+
+.portfolio-dropzone-text {
+    font-size: 0.8125rem;
+    color: var(--cor-texto-secundario);
+}
+
+.portfolio-dropzone-text strong {
+    color: var(--cor-secundaria);
+}
+
+.portfolio-add-fields {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.portfolio-add-btn {
+    align-self: flex-start;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 1080px) {
+    .portfolio-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .portfolio-row,
+    .portfolio-add-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-add-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .portfolio-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-form-actions .btn {
+        width: 100%;
+    }
+}

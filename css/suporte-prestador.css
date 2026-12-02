@@ -1,0 +1,541 @@
+/* =========================================
+   CENTRAL DE SUPORTE (PRESTADOR)
+   (complementa prestador.css)
+========================================= */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Banner roxo de atendimento */
+.sp-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px 24px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    border-radius: var(--radius-lg);
+    background: var(--gradiente-principal);
+    color: var(--cor-branco);
+    box-shadow: var(--shadow-md);
+}
+
+.sp-banner-content {
+    flex: 1 1 320px;
+}
+
+.sp-banner-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.sp-banner-text {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.sp-banner-btn {
+    background-color: var(--cor-destaque);
+    border-color: var(--cor-destaque);
+    color: var(--cor-primaria);
+}
+
+.sp-banner-btn:hover {
+    filter: brightness(0.95);
+}
+
+/* Indicadores */
+.sp-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.sp-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 20px;
+    background-color: var(--cor-branco);
+    border-radius: var(--radius-md);
+    border-top: 4px solid var(--cor-primaria);
+    box-shadow: var(--shadow-sm);
+}
+
+.sp-kpi-open { border-top-color: var(--cor-alerta); }
+.sp-kpi-progress { border-top-color: var(--cor-secundaria); }
+.sp-kpi-closed { border-top-color: var(--cor-sucesso); }
+
+.sp-kpi-label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--cor-texto-secundario);
+}
+
+.sp-kpi-value {
+    font-family: var(--font-titulo);
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--cor-texto);
+}
+
+/* Layout principal em duas colunas */
+.sp-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 28px;
+}
+
+/* Lista de chamados */
+.sp-list-card {
+    gap: 14px;
+    padding: 20px;
+}
+
+.sp-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sp-filter {
+    padding: 6px 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 999px;
+    background-color: var(--cor-branco);
+    color: var(--cor-texto);
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.sp-filter:hover {
+    border-color: var(--cor-secundaria);
+    color: var(--cor-secundaria);
+}
+
+.sp-filter-active,
+.sp-filter-active:hover {
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    color: var(--cor-branco);
+}
+
+.sp-filter:focus-visible,
+.sp-ticket:focus-visible,
+.sp-contract-link:focus-visible,
+.sp-messages:focus-visible {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+.sp-ticket-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sp-ticket {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px;
+    border: 1px solid var(--cor-borda);
+    border-left: 4px solid transparent;
+    border-radius: var(--radius-md);
+    background-color: var(--cor-branco);
+    transition: border-color var(--transition), background-color var(--transition);
+}
+
+.sp-ticket:hover {
+    background-color: #FBF7FB;
+    border-color: var(--cor-secundaria);
+}
+
+.sp-ticket-active {
+    background-color: #F6EEF6;
+    border-color: var(--cor-secundaria);
+    border-left-color: var(--cor-primaria);
+    box-shadow: var(--shadow-sm);
+}
+
+.sp-ticket-top,
+.sp-ticket-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.sp-protocol {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+}
+
+.sp-ticket-cat {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.sp-ticket-meta {
+    font-size: 0.75rem;
+    color: var(--cor-texto-secundario);
+}
+
+/* Status */
+.sp-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sp-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.sp-status-open {
+    background-color: #FEF3D8;
+    color: #92600A;
+}
+
+.sp-status-progress {
+    background-color: #F1DEF0;
+    color: var(--cor-secundaria);
+}
+
+.sp-status-closed {
+    background-color: #DCF5E5;
+    color: #15803D;
+}
+
+/* Coluna direita */
+.sp-details-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sp-detail-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--cor-branco);
+    border-radius: var(--radius-lg);
+    border-top: 4px solid var(--cor-destaque);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+.sp-detail-card-closed {
+    border-top-color: var(--cor-sucesso);
+    box-shadow: var(--shadow-sm);
+}
+
+.sp-detail-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.sp-detail-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.sp-detail-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--cor-texto);
+}
+
+.sp-detail-cat {
+    font-size: 0.875rem;
+    color: var(--cor-texto-secundario);
+}
+
+.sp-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    padding-top: 12px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.sp-detail-meta dt {
+    font-size: 0.75rem;
+    color: var(--cor-texto-secundario);
+}
+
+.sp-detail-meta dd {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.sp-contract-link {
+    color: var(--cor-secundaria);
+}
+
+.sp-contract-link:hover {
+    color: var(--cor-primaria);
+    text-decoration: underline;
+}
+
+/* Histórico de mensagens */
+.sp-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 360px;
+    padding: 20px 24px;
+    overflow-y: auto;
+    background-color: #F8F9FA;
+}
+
+.sp-messages-compact {
+    max-height: 240px;
+}
+
+.sp-date-sep {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--cor-texto-secundario);
+}
+
+.sp-date-sep::before,
+.sp-date-sep::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--cor-borda);
+}
+
+.sp-message {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 75%;
+}
+
+.sp-message-team {
+    align-self: flex-start;
+    align-items: flex-start;
+}
+
+.sp-message-provider {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.sp-bubble {
+    padding: 10px 14px;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.sp-message-team .sp-bubble {
+    background-color: var(--cor-branco);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    border-radius: 4px var(--radius-lg) var(--radius-lg) var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.sp-message-provider .sp-bubble {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+    border-radius: var(--radius-lg) 4px var(--radius-lg) var(--radius-lg);
+}
+
+.sp-time {
+    font-size: 0.6875rem;
+    color: var(--cor-texto-secundario);
+}
+
+/* Resposta e aviso de encerramento */
+.sp-reply-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 24px;
+    background-color: var(--cor-branco);
+    border-top: 1px solid var(--cor-borda);
+}
+
+.sp-reply-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sp-closed-notice {
+    padding: 14px 24px;
+    border-top: 1px solid var(--cor-borda);
+    background-color: #F0FDF4;
+    color: #15803D;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Formulário de abertura de chamado */
+.sp-new-card {
+    border-top: 4px solid var(--cor-destaque);
+}
+
+.sp-new-note {
+    margin-top: 4px;
+    margin-bottom: 18px;
+    font-size: 0.875rem;
+    color: var(--cor-texto-secundario);
+}
+
+.sp-new-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.sp-new-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.sp-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sp-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.sp-optional {
+    font-weight: 400;
+    color: var(--cor-texto-secundario);
+}
+
+.sp-select,
+.sp-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-md);
+    background-color: #F8F9FA;
+    font-size: 0.875rem;
+    color: var(--cor-texto);
+    transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+.sp-select {
+    height: 42px;
+}
+
+.sp-textarea {
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.sp-select:focus,
+.sp-textarea:focus {
+    outline: none;
+    background-color: var(--cor-branco);
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 0 0 3px rgba(128, 41, 125, 0.12);
+}
+
+.sp-hint {
+    font-size: 0.75rem;
+    color: var(--cor-texto-secundario);
+}
+
+.sp-new-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 1120px) {
+    .sp-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .sp-kpis,
+    .sp-new-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 576px) {
+    .sp-banner {
+        padding: 20px 18px;
+    }
+
+    .sp-banner-btn {
+        width: 100%;
+    }
+
+    .sp-detail-header,
+    .sp-messages,
+    .sp-reply-form,
+    .sp-closed-notice {
+        padding-inline: 16px;
+    }
+
+    .sp-message {
+        max-width: 88%;
+    }
+
+    .sp-reply-footer .btn,
+    .sp-new-actions .btn {
+        width: 100%;
+    }
+}

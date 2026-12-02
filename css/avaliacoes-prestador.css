@@ -1,0 +1,354 @@
+/* =========================================
+   AVALIAÇÕES DO PRESTADOR - ESTILOS EXCLUSIVOS
+   (complementa prestador.css)
+========================================= */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* =========================================
+   CARD PRINCIPAL DE REPUTAÇÃO
+========================================= */
+
+.avp-reputation-card {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) minmax(0, 1.5fr);
+    gap: 28px 36px;
+    align-items: center;
+    margin-bottom: 28px;
+    border-top: 4px solid var(--cor-destaque);
+}
+
+.avp-reputation-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.avp-score-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.avp-score-value {
+    font-family: var(--font-titulo);
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--cor-primaria);
+}
+
+.avp-score-count {
+    font-size: 0.875rem;
+    color: var(--cor-texto-secundario);
+}
+
+.avp-score-count strong {
+    color: var(--cor-texto);
+}
+
+.avp-stars {
+    font-size: 1rem;
+    letter-spacing: 2px;
+    color: var(--cor-destaque);
+    text-shadow: 0 0 1px rgba(61, 26, 79, 0.35);
+}
+
+.avp-stars-lg {
+    font-size: 1.25rem;
+}
+
+.avp-star-empty {
+    color: var(--cor-borda);
+    text-shadow: none;
+}
+
+.avp-profile-link {
+    align-self: flex-start;
+}
+
+/* Barras de distribuição */
+.avp-distribution {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.avp-bar-row {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) 36px;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.8125rem;
+}
+
+.avp-bar-label {
+    color: var(--cor-texto);
+    font-weight: 500;
+}
+
+.avp-bar-track {
+    height: 10px;
+    border-radius: 999px;
+    background-color: var(--cor-borda);
+    overflow: hidden;
+}
+
+.avp-bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--gradiente-principal);
+}
+
+.avp-bar-count {
+    text-align: right;
+    font-weight: 600;
+    color: var(--cor-texto-secundario);
+}
+
+/* =========================================
+   CONTROLES E FILTROS
+========================================= */
+
+.avp-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    margin-bottom: 18px;
+}
+
+.avp-controls-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.avp-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.avp-filter {
+    padding: 7px 14px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 999px;
+    background-color: var(--cor-branco);
+    color: var(--cor-texto);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.avp-filter:hover {
+    border-color: var(--cor-secundaria);
+    color: var(--cor-secundaria);
+}
+
+.avp-filter-active,
+.avp-filter-active:hover {
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    color: var(--cor-branco);
+}
+
+.avp-select {
+    height: 36px;
+    padding: 4px 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-md);
+    background-color: var(--cor-branco);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--cor-texto);
+}
+
+.avp-select:focus {
+    outline: none;
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 0 0 3px rgba(128, 41, 125, 0.12);
+}
+
+.avp-filter:focus-visible,
+.avp-contract-link:focus-visible,
+.avp-page-btn:focus-visible {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+/* =========================================
+   LISTA DE AVALIAÇÕES
+========================================= */
+
+.avp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.avp-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 24px;
+    background-color: var(--cor-branco);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.avp-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.avp-client {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avp-avatar {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--gradiente-principal);
+    color: var(--cor-branco);
+    font-family: var(--font-titulo);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.avp-client-name {
+    font-family: var(--font-texto);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.avp-service {
+    font-size: 0.8125rem;
+    color: var(--cor-texto-secundario);
+}
+
+.avp-rating-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.avp-date {
+    font-size: 0.75rem;
+    color: var(--cor-texto-secundario);
+}
+
+.avp-comment {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--cor-texto);
+}
+
+.avp-card-footer {
+    padding-top: 12px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.avp-contract-link {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cor-secundaria);
+}
+
+.avp-contract-link:hover {
+    color: var(--cor-primaria);
+    text-decoration: underline;
+}
+
+/* =========================================
+   PAGINAÇÃO VISUAL
+========================================= */
+
+.avp-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.avp-page-btn {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-md);
+    background-color: var(--cor-branco);
+    color: var(--cor-texto);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.avp-page-btn:hover:not(:disabled) {
+    border-color: var(--cor-secundaria);
+    color: var(--cor-secundaria);
+}
+
+.avp-page-active,
+.avp-page-active:hover {
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    color: var(--cor-branco);
+}
+
+.avp-page-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 960px) {
+    .avp-reputation-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .avp-card {
+        padding: 16px;
+    }
+
+    .avp-profile-link {
+        width: 100%;
+    }
+
+    .avp-rating-meta {
+        align-items: flex-start;
+    }
+}

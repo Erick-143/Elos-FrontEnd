@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Saldo e Recebimentos | Área do Prestador Elos</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/prestador.css">
+    <link rel="stylesheet" href="../css/saldo.css">
+</head>
+
+<body class="prestador-body">
+
+    <div class="prestador-layout">
+
+        <!-- ========== MENU LATERAL ========== -->
+        <aside class="prestador-sidebar">
+            <div class="prestador-brand">
+                <a href="../index.html" class="prestador-logo" aria-label="Elos - Ir para a página inicial">
+                    <span class="prestador-logo-icon">
+                        <img src="../assets/images/logos/logo.png" alt="" class="prestador-logo-img">
+                    </span>
+                    <span class="prestador-logo-text">ELOS</span>
+                </a>
+                <span class="prestador-badge">Área do prestador</span>
+            </div>
+
+            <nav class="prestador-nav" aria-label="Navegação do prestador">
+                <ul class="prestador-nav-list">
+                    <li>
+                        <a href="./prestador.html" class="prestador-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                                <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                                <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                                <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+                            </svg>
+                            Visão geral
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./portfolio.html" class="prestador-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                            </svg>
+                            Meu portfólio
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./servicos.html" class="prestador-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                            </svg>
+                            Meus serviços
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./propostas.html" class="prestador-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="8" y1="13" x2="16" y2="13"></line>
+                                <line x1="8" y1="17" x2="14" y2="17"></line>
+                            </svg>
+                            Propostas
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./contratacoes-prestador.html" class="prestador-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 11l3 3L22 4"></path>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                            </svg>
+                            Contratações
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./saldo.html" class="prestador-nav-link" aria-current="page">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                            Recebimentos
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./avaliacoes-prestador.html" class="prestador-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                            Avaliações
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./suporte-prestador.html" class="prestador-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            Suporte
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Saída visual apenas; autenticação real ainda não implementada -->
+            <a href="./login.html" class="prestador-logout">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Sair
+            </a>
+        </aside>
+
+        <!-- ========== ÁREA PRINCIPAL ========== -->
+        <main class="prestador-main">
+
+            <div class="prestador-topbar">
+                <div>
+                    <h1 class="prestador-title">Saldo e recebimentos</h1>
+                    <p class="prestador-subtitle">
+                        Acompanhe os valores liberados na plataforma, os saldos previstos e o detalhamento por contratação.
+                    </p>
+                </div>
+
+                <div class="prestador-topbar-actions">
+                    <button type="button" class="prestador-notif-button" aria-label="Notificações (1 nova)">
+                        <img src="../assets/icons/sino.png" alt="" class="prestador-notif-icon">
+                    </button>
+
+                    <div class="prestador-user">
+                        <span class="prestador-user-avatar" aria-hidden="true">MC</span>
+                        <span class="prestador-user-info">
+                            <span class="prestador-user-name">Marcos Costa</span>
+                            <span class="prestador-user-role">Eletricista</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cards de saldo -->
+            <section class="saldo-cards" aria-label="Resumo de saldo">
+                <article class="saldo-card saldo-card-highlight">
+                    <div class="saldo-card-top">
+                        <span class="saldo-card-label">Saldo liberado na plataforma</span>
+                        <span class="saldo-card-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </span>
+                    </div>
+                    <strong class="saldo-card-value">R$ 1.250,00</strong>
+                    <p class="saldo-card-note">
+                        Valor contabilizado como liberado no histórico da plataforma (não representa transferência bancária concluída).
+                    </p>
+                </article>
+
+                <article class="saldo-card saldo-card-pending">
+                    <div class="saldo-card-top">
+                        <span class="saldo-card-label">Saldo a receber</span>
+                        <span class="saldo-card-icon saldo-card-icon-light" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </span>
+                    </div>
+                    <strong class="saldo-card-value">R$ 1.080,00</strong>
+                    <p class="saldo-card-note">
+                        Valores previstos de contratações em andamento ou etapas aguardando conclusão.
+                    </p>
+                </article>
+            </section>
+
+            <!-- Recebimentos por contratação e Detalhes financeiros -->
+            <div class="saldo-layout">
+
+                <!-- Coluna esquerda: lista de recebimentos -->
+                <section class="prestador-card" aria-labelledby="recebimentos-title">
+                    <h2 id="recebimentos-title" class="prestador-section-title saldo-section-title">Recebimentos por contratação</h2>
+
+                    <div class="saldo-toolbar">
+                        <!-- Pesquisa visual apenas -->
+                        <form class="saldo-search" action="#" method="get" role="search">
+                            <label for="saldo-busca" class="sr-only">Pesquisar recebimentos</label>
+                            <svg class="saldo-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                            </svg>
+                            <input type="search" id="saldo-busca" name="q" class="saldo-search-input"
+                                placeholder="Pesquisar por serviço ou contratação" autocomplete="off">
+                        </form>
+
+                        <!-- Filtros visuais por situação -->
+                        <div class="saldo-filters" role="group" aria-label="Filtrar recebimentos por situação">
+                            <button type="button" class="saldo-filter saldo-filter-active" aria-pressed="true">Todos</button>
+                            <button type="button" class="saldo-filter" aria-pressed="false">Liberados</button>
+                            <button type="button" class="saldo-filter" aria-pressed="false">Parciais</button>
+                            <button type="button" class="saldo-filter" aria-pressed="false">Pendentes</button>
+                        </div>
+                    </div>
+
+                    <ul class="saldo-list">
+                        <li class="saldo-item saldo-item-selected">
+                            <div class="saldo-item-top">
+                                <div>
+                                    <span class="saldo-item-id">#CT-2026-0042</span>
+                                    <h3 class="saldo-item-service">Instalação de quadro de força</h3>
+                                </div>
+                                <span class="saldo-status saldo-status-partial">Parcialmente liberado</span>
+                            </div>
+
+                            <div class="saldo-item-bottom">
+                                <dl class="saldo-values">
+                                    <div>
+                                        <dt>Valor bruto</dt>
+                                        <dd>R$ 850,00</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Valor líquido</dt>
+                                        <dd class="saldo-net">R$ 765,00</dd>
+                                    </div>
+                                </dl>
+                                <a href="#detalhes-financeiros" class="btn btn-outline saldo-detail-btn">Consultar detalhes</a>
+                            </div>
+                        </li>
+
+                        <li class="saldo-item">
+                            <div class="saldo-item-top">
+                                <div>
+                                    <span class="saldo-item-id">#CT-2026-0046</span>
+                                    <h3 class="saldo-item-service">Revisão elétrica residencial</h3>
+                                </div>
+                                <span class="saldo-status saldo-status-pending">Pendente</span>
+                            </div>
+
+                            <div class="saldo-item-bottom">
+                                <dl class="saldo-values">
+                                    <div>
+                                        <dt>Valor bruto</dt>
+                                        <dd>R$ 350,00</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Valor líquido</dt>
+                                        <dd class="saldo-net">R$ 315,00</dd>
+                                    </div>
+                                </dl>
+                                <a href="#detalhes-financeiros" class="btn btn-outline saldo-detail-btn">Consultar detalhes</a>
+                            </div>
+                        </li>
+
+                        <li class="saldo-item">
+                            <div class="saldo-item-top">
+                                <div>
+                                    <span class="saldo-item-id">#CT-2026-0035</span>
+                                    <h3 class="saldo-item-service">Instalação de iluminação</h3>
+                                </div>
+                                <span class="saldo-status saldo-status-released">Liberado</span>
+                            </div>
+
+                            <div class="saldo-item-bottom">
+                                <dl class="saldo-values">
+                                    <div>
+                                        <dt>Valor bruto</dt>
+                                        <dd>R$ 420,00</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Valor líquido</dt>
+                                        <dd class="saldo-net">R$ 378,00</dd>
+                                    </div>
+                                </dl>
+                                <a href="#detalhes-financeiros" class="btn btn-outline saldo-detail-btn">Consultar detalhes</a>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Coluna direita: detalhes financeiros da contratação selecionada -->
+                <aside id="detalhes-financeiros" class="prestador-card saldo-details-card" aria-labelledby="detalhes-title">
+                    <div class="saldo-details-header">
+                        <div>
+                            <h2 id="detalhes-title" class="prestador-section-title">Detalhes financeiros</h2>
+                            <p class="saldo-details-sub">Instalação de quadro de força • <strong>#CT-2026-0042</strong></p>
+                        </div>
+                        <span class="saldo-status saldo-status-partial">Parcialmente liberado</span>
+                    </div>
+
+                    <dl class="saldo-breakdown">
+                        <div class="saldo-breakdown-row">
+                            <dt>Valor total contratado</dt>
+                            <dd>R$ 850,00</dd>
+                        </div>
+                        <div class="saldo-breakdown-row">
+                            <dt>Percentual de comissão</dt>
+                            <dd>10%</dd>
+                        </div>
+                        <div class="saldo-breakdown-row">
+                            <dt>Valor da comissão</dt>
+                            <dd>- R$ 85,00</dd>
+                        </div>
+                        <div class="saldo-breakdown-row saldo-breakdown-total">
+                            <dt>Valor líquido</dt>
+                            <dd>R$ 765,00</dd>
+                        </div>
+                        <div class="saldo-breakdown-row">
+                            <dt>Forma de pagamento</dt>
+                            <dd>PIX</dd>
+                        </div>
+                        <div class="saldo-breakdown-row">
+                            <dt>Situação do pagamento</dt>
+                            <dd>Parcialmente liberado</dd>
+                        </div>
+                    </dl>
+
+                    <h3 class="saldo-stages-title">Etapas do recebimento</h3>
+                    <ol class="saldo-stages">
+                        <li class="saldo-stage saldo-stage-released">
+                            <div class="saldo-stage-top">
+                                <strong>Etapa inicial</strong>
+                                <span class="saldo-status saldo-status-released">Liberada</span>
+                            </div>
+                            <p class="saldo-stage-value">R$ 382,50</p>
+                            <p class="saldo-stage-date">Liberada em <time datetime="2026-11-24">24/11/2026</time></p>
+                        </li>
+
+                        <li class="saldo-stage saldo-stage-pending">
+                            <div class="saldo-stage-top">
+                                <strong>Etapa final</strong>
+                                <span class="saldo-status saldo-status-pending">Pendente</span>
+                            </div>
+                            <p class="saldo-stage-value">R$ 382,50</p>
+                            <p class="saldo-stage-date">Liberação prevista após a conclusão do serviço</p>
+                        </li>
+                    </ol>
+
+                    <a href="./detalhes-contratacao-prestador.html?id=CT-2026-0042" class="btn btn-primary saldo-contract-link">
+                        Ver detalhes da contratação
+                    </a>
+                </aside>
+
+            </div>
+
+        </main>
+    </div>
+
+</body>
+
+</html>

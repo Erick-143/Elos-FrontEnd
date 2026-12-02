@@ -1,0 +1,22 @@
+/* =========================================
+   CHAT DO PRESTADOR - AJUSTES ESPECÍFICOS
+   (complementa prestador.css e chat.css)
+========================================= */
+
+.chat-prestador-topbar {
+    margin-bottom: 20px;
+}
+
+.chat-prestador-card {
+    width: 100%;
+    max-width: none;
+    height: 75vh;
+    min-height: 480px;
+}
+
+@media (max-width: 640px) {
+    .chat-prestador-card {
+        height: 75vh;
+        min-height: 420px;
+    }
+}
