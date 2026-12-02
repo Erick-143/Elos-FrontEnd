@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Avaliar Serviço | Elos</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/contratacoes.css">
+    <link rel="stylesheet" href="../css/avaliacao.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-container">
+            <a href="../index.html" class="header-logo" aria-label="Elos - Ir para a página inicial">
+                <span class="header-logo-icon">
+                    <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="header-logo-img">
+                </span>
+                <span class="header-logo-text">ELOS</span>
+            </a>
+
+            <nav class="header-nav" aria-label="Navegação principal">
+                <ul class="header-nav-list">
+                    <li class="header-nav-item">
+                        <a href="./vitrine.html" class="header-nav-link">Buscar Profissionais</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="./contratacoes.html" class="header-nav-link active">Minhas Contratações</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="../index.html#como-funciona" class="header-nav-link">Como Funciona</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Área do usuário autenticado (visual apenas; autenticação real ainda não implementada) -->
+            <div class="header-actions contratacoes-user">
+                <button type="button" class="contratacoes-icon-button" aria-label="Notificações (1 nova)">
+                    <img src="../assets/icons/sino.png" alt="" class="contratacoes-icon-img">
+                </button>
+                <!-- TODO: Página de perfil do usuário -->
+                <a href="#" class="contratacoes-profile" aria-label="Meu perfil">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="contratacoes-main avaliacao-main">
+        <div class="container avaliacao-container">
+
+            <section class="avaliacao-card" aria-labelledby="avaliacao-title">
+                <h1 id="avaliacao-title" class="avaliacao-title">Avaliar serviço concluído</h1>
+                <p class="avaliacao-subtitle">
+                    Sua opinião ajuda outros clientes a escolherem profissionais qualificados na Elos.
+                </p>
+
+                <!-- Identificação do prestador e do serviço -->
+                <div class="avaliacao-service-box">
+                    <span class="avaliacao-avatar" aria-hidden="true">MC</span>
+                    <div class="avaliacao-service-info">
+                        <div class="avaliacao-service-top">
+                            <h2 class="avaliacao-service-name">Instalação de quadro de força</h2>
+                            <span class="contratacao-status contratacao-status-done">Concluída</span>
+                        </div>
+                        <p class="avaliacao-provider">Prestador: <strong>Marcos Costa</strong></p>
+                        <p class="contratacao-id">Contratação #CT-2026-0042</p>
+                    </div>
+                </div>
+
+                <form class="avaliacao-form" action="#" method="post">
+                    <!-- Seletor de 1 a 5 estrelas com radio buttons -->
+                    <fieldset class="avaliacao-rating-fieldset">
+                        <legend class="avaliacao-label">Qual nota você dá para o serviço?</legend>
+
+                        <div class="avaliacao-stars">
+                            <input type="radio" id="nota-5" name="nota" value="5" class="avaliacao-star-input" required>
+                            <label for="nota-5" class="avaliacao-star-label" aria-label="5 estrelas" title="5 estrelas">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.45l-5.87 3.09 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z" />
+                                </svg>
+                            </label>
+
+                            <input type="radio" id="nota-4" name="nota" value="4" class="avaliacao-star-input">
+                            <label for="nota-4" class="avaliacao-star-label" aria-label="4 estrelas" title="4 estrelas">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.45l-5.87 3.09 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z" />
+                                </svg>
+                            </label>
+
+                            <input type="radio" id="nota-3" name="nota" value="3" class="avaliacao-star-input">
+                            <label for="nota-3" class="avaliacao-star-label" aria-label="3 estrelas" title="3 estrelas">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.45l-5.87 3.09 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z" />
+                                </svg>
+                            </label>
+
+                            <input type="radio" id="nota-2" name="nota" value="2" class="avaliacao-star-input">
+                            <label for="nota-2" class="avaliacao-star-label" aria-label="2 estrelas" title="2 estrelas">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.45l-5.87 3.09 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z" />
+                                </svg>
+                            </label>
+
+                            <input type="radio" id="nota-1" name="nota" value="1" class="avaliacao-star-input">
+                            <label for="nota-1" class="avaliacao-star-label" aria-label="1 estrela" title="1 estrela">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.45l-5.87 3.09 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z" />
+                                </svg>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Comentário opcional -->
+                    <div class="avaliacao-field">
+                        <label for="comentario" class="avaliacao-label">
+                            Comentário <span class="avaliacao-optional">(opcional)</span>
+                        </label>
+                        <textarea
+                            id="comentario"
+                            name="comentario"
+                            class="avaliacao-textarea"
+                            rows="4"
+                            maxlength="500"
+                            placeholder="Conte como foi sua experiência com o prestador..."
+                        ></textarea>
+                        <p class="avaliacao-counter" aria-live="polite">0 / 500 caracteres</p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary avaliacao-submit">Enviar avaliação</button>
+                </form>
+
+                <p class="avaliacao-back">
+                    <a href="./contratacoes.html" class="avaliacao-back-link">
+                        <span aria-hidden="true">&larr;</span> Voltar para Minhas Contratações
+                    </a>
+                </p>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="footer-logo" aria-label="Elos - Ir para a página inicial">
+                    <span class="footer-logo-icon">
+                        <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="footer-logo-img">
+                    </span>
+                    <span class="footer-logo-text">ELOS</span>
+                </a>
+                <span class="footer-divider" aria-hidden="true"></span>
+                <p class="footer-text">ELOS - Conectando profissionais e clientes</p>
+            </div>
+
+            <nav class="footer-social" aria-label="Redes sociais">
+                <ul class="footer-social-list">
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do Facebook da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="Facebook da Elos">
+                            <img src="../assets/icons/facebook.png" alt="Facebook" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do X (Twitter) da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="X da Elos">
+                            <img src="../assets/icons/twitter.png" alt="X" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do Instagram da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="Instagram da Elos">
+                            <img src="../assets/icons/instagram.png" alt="Instagram" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do LinkedIn da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="LinkedIn da Elos">
+                            <img src="../assets/icons/linkedin.png" alt="LinkedIn" class="footer-social-icon">
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+
+</html>

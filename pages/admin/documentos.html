@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Análise de documentos | Painel Administrativo Elos</title>
+
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/admin/admin.css">
+    <link rel="stylesheet" href="../../css/admin/documentos.css">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-layout">
+
+        <!-- ========== MENU LATERAL ========== -->
+        <aside class="admin-sidebar">
+            <div class="admin-brand">
+                <a href="./dashboard.html" class="admin-logo" aria-label="Elos - Painel administrativo">
+                    <span class="admin-logo-icon">
+                        <img src="../../assets/images/logos/logo.png" alt="" class="admin-logo-img">
+                    </span>
+                    <span class="admin-logo-text">ELOS</span>
+                </a>
+                <span class="admin-badge">Painel Administrativo</span>
+            </div>
+
+            <nav class="admin-nav" aria-label="Navegação administrativa">
+                <ul class="admin-nav-list">
+                    <li>
+                        <a href="./dashboard.html" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                                <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                                <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                                <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+                            </svg>
+                            Visão geral
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./prestadores.html" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            Prestadores
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./documentos.html" class="admin-nav-link" aria-current="page">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="8" y1="13" x2="16" y2="13"></line>
+                                <line x1="8" y1="17" x2="14" y2="17"></line>
+                            </svg>
+                            Documentos
+                        </a>
+                    </li>
+                    <li>
+                        <!-- TODO: Página administrativa de categorias ainda não implementada -->
+                        <a href="#" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                            </svg>
+                            Categorias
+                        </a>
+                    </li>
+                    <li>
+                        <!-- TODO: Página administrativa de suporte ainda não implementada -->
+                        <a href="#" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            Suporte
+                        </a>
+                    </li>
+                    <li>
+                        <!-- TODO: Página administrativa de moderação ainda não implementada -->
+                        <a href="#" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                            Moderação
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Saída visual apenas; autenticação real ainda não implementada -->
+            <a href="../login.html" class="admin-logout">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Sair
+            </a>
+        </aside>
+
+        <!-- ========== ÁREA PRINCIPAL ========== -->
+        <main class="admin-main">
+
+            <a href="./prestadores.html" class="documentos-back">
+                <span aria-hidden="true">&larr;</span> Voltar para as candidaturas
+            </a>
+
+            <div class="admin-topbar">
+                <div>
+                    <h1 class="admin-title">Análise de documentos</h1>
+                    <p class="admin-subtitle">Verifique os documentos enviados e registre a decisão sobre a candidatura.</p>
+                </div>
+
+                <div class="admin-user">
+                    <span class="admin-user-avatar" aria-hidden="true">AD</span>
+                    <span class="admin-user-info">
+                        <span class="admin-user-name">Administrador Elos</span>
+                        <span class="admin-user-role">Administrador</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Identificação do prestador (dados fictícios) -->
+            <section class="admin-card documentos-provider" aria-labelledby="prestador-title">
+                <span class="documentos-provider-avatar" aria-hidden="true">CI</span>
+
+                <div class="documentos-provider-info">
+                    <div class="documentos-provider-top">
+                        <h2 id="prestador-title" class="documentos-provider-name">Costa Instalações Elétricas LTDA</h2>
+                        <span class="documentos-status documentos-status-pending">Candidatura pendente</span>
+                    </div>
+                    <p class="documentos-provider-meta">Candidatura <strong>PRE-0103</strong></p>
+                </div>
+
+                <dl class="documentos-provider-data">
+                    <div>
+                        <dt>Tipo de prestador</dt>
+                        <dd>Pessoa Jurídica (PJ)</dd>
+                    </div>
+                    <div>
+                        <dt>Documento de identificação</dt>
+                        <dd>CNPJ 12.345.***/0001-**</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <!-- Lista de documentos -->
+            <section class="admin-card documentos-list-card" aria-labelledby="docs-title">
+                <h2 id="docs-title" class="admin-section-title">Documentos enviados</h2>
+
+                <ul class="documentos-list">
+
+                    <li class="documentos-item documentos-item-approved">
+                        <span class="documentos-item-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                        </span>
+                        <div class="documentos-item-info">
+                            <h3 class="documentos-item-title">Documento de identidade</h3>
+                            <p class="documentos-item-meta">
+                                <code class="documentos-item-type">IDENTIDADE</code>
+                                <span>Enviado em <time datetime="2026-11-28">28/11/2026</time></span>
+                            </p>
+                        </div>
+                        <span class="documentos-status documentos-status-approved">Aprovado</span>
+                        <div class="documentos-item-actions">
+                            <a href="#" class="documentos-action documentos-action-view" aria-label="Visualizar documento IDENTIDADE">Visualizar</a>
+                            <button type="button" class="documentos-action documentos-action-approve" aria-label="Aprovar documento IDENTIDADE" disabled>Aprovar</button>
+                            <button type="button" class="documentos-action documentos-action-reject" aria-label="Rejeitar documento IDENTIDADE">Rejeitar</button>
+                        </div>
+                    </li>
+
+                    <li class="documentos-item documentos-item-pending">
+                        <span class="documentos-item-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                        </span>
+                        <div class="documentos-item-info">
+                            <h3 class="documentos-item-title">Comprovante de residência</h3>
+                            <p class="documentos-item-meta">
+                                <code class="documentos-item-type">COMPROVANTE_RESIDENCIA</code>
+                                <span>Enviado em <time datetime="2026-11-28">28/11/2026</time></span>
+                            </p>
+                        </div>
+                        <span class="documentos-status documentos-status-pending">Pendente</span>
+                        <div class="documentos-item-actions">
+                            <a href="#" class="documentos-action documentos-action-view" aria-label="Visualizar documento COMPROVANTE_RESIDENCIA">Visualizar</a>
+                            <button type="button" class="documentos-action documentos-action-approve" aria-label="Aprovar documento COMPROVANTE_RESIDENCIA">Aprovar</button>
+                            <button type="button" class="documentos-action documentos-action-reject" aria-label="Rejeitar documento COMPROVANTE_RESIDENCIA">Rejeitar</button>
+                        </div>
+                    </li>
+
+                    <li class="documentos-item documentos-item-approved">
+                        <span class="documentos-item-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                        </span>
+                        <div class="documentos-item-info">
+                            <h3 class="documentos-item-title">Cartão CNPJ</h3>
+                            <p class="documentos-item-meta">
+                                <code class="documentos-item-type">CNPJ</code>
+                                <span>Enviado em <time datetime="2026-11-29">29/11/2026</time></span>
+                            </p>
+                        </div>
+                        <span class="documentos-status documentos-status-approved">Aprovado</span>
+                        <div class="documentos-item-actions">
+                            <a href="#" class="documentos-action documentos-action-view" aria-label="Visualizar documento CNPJ">Visualizar</a>
+                            <button type="button" class="documentos-action documentos-action-approve" aria-label="Aprovar documento CNPJ" disabled>Aprovar</button>
+                            <button type="button" class="documentos-action documentos-action-reject" aria-label="Rejeitar documento CNPJ">Rejeitar</button>
+                        </div>
+                    </li>
+
+                    <li class="documentos-item documentos-item-rejected">
+                        <span class="documentos-item-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                        </span>
+                        <div class="documentos-item-info">
+                            <h3 class="documentos-item-title">Certificação profissional</h3>
+                            <p class="documentos-item-meta">
+                                <code class="documentos-item-type">CERTIFICACAO</code>
+                                <span>Enviado em <time datetime="2026-11-30">30/11/2026</time></span>
+                            </p>
+                        </div>
+                        <span class="documentos-status documentos-status-rejected">Rejeitado</span>
+                        <div class="documentos-item-actions">
+                            <a href="#" class="documentos-action documentos-action-view" aria-label="Visualizar documento CERTIFICACAO">Visualizar</a>
+                            <button type="button" class="documentos-action documentos-action-approve" aria-label="Aprovar documento CERTIFICACAO">Aprovar</button>
+                            <button type="button" class="documentos-action documentos-action-reject" aria-label="Rejeitar documento CERTIFICACAO" disabled>Rejeitar</button>
+                        </div>
+                    </li>
+
+                </ul>
+            </section>
+
+            <!-- Decisão final -->
+            <section class="admin-card documentos-decision" aria-labelledby="decisao-title">
+                <div class="documentos-decision-info">
+                    <h2 id="decisao-title" class="admin-section-title">Decisão final da candidatura</h2>
+                    <p class="documentos-decision-note">
+                        Para aprovar o prestador, é necessário ter pelo menos um documento aprovado e nenhum documento pendente.
+                    </p>
+                    <p class="documentos-decision-alert" role="note">
+                        Há 1 documento pendente de análise: a aprovação do prestador ainda não está disponível.
+                    </p>
+                </div>
+
+                <div class="documentos-decision-actions">
+                    <button type="button" class="btn btn-primary documentos-decision-button" disabled>Aprovar prestador</button>
+                    <button type="button" class="btn documentos-decision-reject">Rejeitar prestador</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+
+</html>

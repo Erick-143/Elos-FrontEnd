@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel Administrativo | Elos</title>
+
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/admin/admin.css">
+    <link rel="stylesheet" href="../../css/admin/dashboard.css">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-layout">
+
+        <!-- ========== MENU LATERAL ========== -->
+        <aside class="admin-sidebar">
+            <div class="admin-brand">
+                <a href="./dashboard.html" class="admin-logo" aria-label="Elos - Painel administrativo">
+                    <span class="admin-logo-icon">
+                        <img src="../../assets/images/logos/logo.png" alt="" class="admin-logo-img">
+                    </span>
+                    <span class="admin-logo-text">ELOS</span>
+                </a>
+                <span class="admin-badge">Painel Administrativo</span>
+            </div>
+
+            <nav class="admin-nav" aria-label="Navegação administrativa">
+                <ul class="admin-nav-list">
+                    <li>
+                        <a href="./dashboard.html" class="admin-nav-link" aria-current="page">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                                <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                                <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                                <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+                            </svg>
+                            Visão geral
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./prestadores.html" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            Prestadores
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./documentos.html" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="8" y1="13" x2="16" y2="13"></line>
+                                <line x1="8" y1="17" x2="14" y2="17"></line>
+                            </svg>
+                            Documentos
+                        </a>
+                    </li>
+                    <li>
+                        <!-- TODO: Página administrativa de categorias ainda não implementada -->
+                        <a href="#" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                            </svg>
+                            Categorias
+                        </a>
+                    </li>
+                    <li>
+                        <!-- TODO: Página administrativa de suporte ainda não implementada -->
+                        <a href="#" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            Suporte
+                        </a>
+                    </li>
+                    <li>
+                        <!-- TODO: Página administrativa de moderação ainda não implementada -->
+                        <a href="#" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                            Moderação
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Saída visual apenas; autenticação real ainda não implementada -->
+            <a href="../login.html" class="admin-logout">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Sair
+            </a>
+        </aside>
+
+        <!-- ========== ÁREA PRINCIPAL ========== -->
+        <main class="admin-main">
+
+            <div class="admin-topbar">
+                <div>
+                    <h1 class="admin-title">Visão geral</h1>
+                    <p class="admin-subtitle">Acompanhe os principais indicadores da plataforma.</p>
+                </div>
+
+                <div class="admin-user">
+                    <span class="admin-user-avatar" aria-hidden="true">AD</span>
+                    <span class="admin-user-info">
+                        <span class="admin-user-name">Administrador Elos</span>
+                        <span class="admin-user-role">Administrador</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Indicadores (dados fictícios) -->
+            <section aria-label="Indicadores">
+                <ul class="dashboard-kpis">
+                    <li class="dashboard-kpi">
+                        <span class="dashboard-kpi-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 11l3 3L22 4"></path>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                            </svg>
+                        </span>
+                        <div>
+                            <span class="dashboard-kpi-label">Total de contratações</span>
+                            <strong class="dashboard-kpi-value">248</strong>
+                        </div>
+                    </li>
+
+                    <li class="dashboard-kpi dashboard-kpi-success">
+                        <span class="dashboard-kpi-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="8 12 11 15 16 9"></polyline>
+                            </svg>
+                        </span>
+                        <div>
+                            <span class="dashboard-kpi-label">Contratações finalizadas</span>
+                            <strong class="dashboard-kpi-value">186</strong>
+                        </div>
+                    </li>
+
+                    <li class="dashboard-kpi dashboard-kpi-secondary">
+                        <span class="dashboard-kpi-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="19" y1="5" x2="5" y2="19"></line>
+                                <circle cx="6.5" cy="6.5" r="2.5"></circle>
+                                <circle cx="17.5" cy="17.5" r="2.5"></circle>
+                            </svg>
+                        </span>
+                        <div>
+                            <span class="dashboard-kpi-label">Taxa de finalização</span>
+                            <strong class="dashboard-kpi-value">75%</strong>
+                        </div>
+                    </li>
+
+                    <li class="dashboard-kpi dashboard-kpi-alert">
+                        <span class="dashboard-kpi-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </span>
+                        <div>
+                            <span class="dashboard-kpi-label">Chamados abertos</span>
+                            <strong class="dashboard-kpi-value">12</strong>
+                        </div>
+                    </li>
+
+                    <li class="dashboard-kpi dashboard-kpi-highlight">
+                        <span class="dashboard-kpi-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </span>
+                        <div>
+                            <span class="dashboard-kpi-label">Faturamento hoje</span>
+                            <strong class="dashboard-kpi-value">R$ 850,00</strong>
+                        </div>
+                    </li>
+
+                    <li class="dashboard-kpi">
+                        <span class="dashboard-kpi-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                                <polyline points="17 6 23 6 23 12"></polyline>
+                            </svg>
+                        </span>
+                        <div>
+                            <span class="dashboard-kpi-label">Faturamento total</span>
+                            <strong class="dashboard-kpi-value">R$ 24.580,00</strong>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Gráfico ilustrativo -->
+            <section class="admin-card dashboard-chart-card" aria-labelledby="grafico-title">
+                <div class="dashboard-chart-header">
+                    <div>
+                        <h2 id="grafico-title" class="admin-section-title">Faturamento dos últimos 30 dias</h2>
+                        <p class="dashboard-chart-note">Gráfico ilustrativo com dados fictícios.</p>
+                    </div>
+                    <span class="dashboard-chart-badge">03/11 a 02/12</span>
+                </div>
+
+                <div class="dashboard-chart-wrapper">
+                    <svg class="dashboard-chart" viewBox="0 0 800 270" role="img"
+                        aria-label="Gráfico de linha ilustrativo do faturamento diário nos últimos 30 dias, variando entre aproximadamente R$ 540 e R$ 1.360">
+                        <defs>
+                            <linearGradient id="dashboard-chart-gradient" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" style="stop-color: var(--cor-secundaria); stop-opacity: 0.35;"></stop>
+                                <stop offset="100%" style="stop-color: var(--cor-secundaria); stop-opacity: 0;"></stop>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Linhas de grade e rótulos do eixo Y -->
+                        <g>
+                            <line class="dashboard-chart-grid" x1="50" y1="230" x2="780" y2="230"></line>
+                            <line class="dashboard-chart-grid" x1="50" y1="177.5" x2="780" y2="177.5"></line>
+                            <line class="dashboard-chart-grid" x1="50" y1="125" x2="780" y2="125"></line>
+                            <line class="dashboard-chart-grid" x1="50" y1="72.5" x2="780" y2="72.5"></line>
+                            <line class="dashboard-chart-grid" x1="50" y1="20" x2="780" y2="20"></line>
+
+                            <text class="dashboard-chart-axis" x="42" y="234" text-anchor="end">R$ 0</text>
+                            <text class="dashboard-chart-axis" x="42" y="181.5" text-anchor="end">R$ 400</text>
+                            <text class="dashboard-chart-axis" x="42" y="129" text-anchor="end">R$ 800</text>
+                            <text class="dashboard-chart-axis" x="42" y="76.5" text-anchor="end">R$ 1.200</text>
+                            <text class="dashboard-chart-axis" x="42" y="24" text-anchor="end">R$ 1.600</text>
+                        </g>
+
+                        <!-- Rótulos do eixo X -->
+                        <g>
+                            <text class="dashboard-chart-axis" x="50" y="252" text-anchor="middle">03/11</text>
+                            <text class="dashboard-chart-axis" x="226.2" y="252" text-anchor="middle">10/11</text>
+                            <text class="dashboard-chart-axis" x="402.4" y="252" text-anchor="middle">17/11</text>
+                            <text class="dashboard-chart-axis" x="578.7" y="252" text-anchor="middle">24/11</text>
+                            <text class="dashboard-chart-axis" x="780" y="252" text-anchor="middle">02/12</text>
+                        </g>
+
+                        <!-- Área e linha -->
+                        <path class="dashboard-chart-area"
+                            d="M50,148.6 L75.2,159.1 L100.3,136.8 L125.5,140.7 L150.7,122.4 L175.9,130.2 L201,111.9 L226.2,118.4 L251.4,127.6 L276.6,104 L301.7,93.5 L326.9,101.4 L352.1,115.8 L377.3,109.2 L402.4,85.6 L427.6,75.1 L452.8,92.2 L478,100.1 L503.1,83 L528.3,67.2 L553.5,77.7 L578.7,88.2 L603.8,72.5 L629,58.1 L654.2,65.9 L679.4,76.4 L704.5,62 L729.7,51.5 L754.9,69.9 L780,118.4 L780,230 L50,230 Z"></path>
+                        <polyline class="dashboard-chart-line"
+                            points="50,148.6 75.2,159.1 100.3,136.8 125.5,140.7 150.7,122.4 175.9,130.2 201,111.9 226.2,118.4 251.4,127.6 276.6,104 301.7,93.5 326.9,101.4 352.1,115.8 377.3,109.2 402.4,85.6 427.6,75.1 452.8,92.2 478,100.1 503.1,83 528.3,67.2 553.5,77.7 578.7,88.2 603.8,72.5 629,58.1 654.2,65.9 679.4,76.4 704.5,62 729.7,51.5 754.9,69.9 780,118.4"></polyline>
+
+                        <!-- Ponto do dia atual -->
+                        <circle class="dashboard-chart-point" cx="780" cy="118.4" r="5"></circle>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- Acesso rápido -->
+            <section aria-labelledby="acesso-title">
+                <h2 id="acesso-title" class="admin-section-title dashboard-quick-title">Acesso rápido</h2>
+
+                <ul class="dashboard-quick-grid">
+                    <li>
+                        <!-- TODO: Página administrativa de prestadores ainda não implementada -->
+                        <a href="#" class="dashboard-quick-link">
+                            <span class="dashboard-quick-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                            </span>
+                            <span class="dashboard-quick-name">Analisar prestadores</span>
+                            <span class="dashboard-quick-desc">Revise cadastros e candidaturas de prestadores.</span>
+                            <span class="dashboard-quick-action">Acessar &rarr;</span>
+                        </a>
+                    </li>
+                    <li>
+                        <!-- TODO: Página administrativa de documentos ainda não implementada -->
+                        <a href="#" class="dashboard-quick-link">
+                            <span class="dashboard-quick-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="8" y1="13" x2="16" y2="13"></line>
+                                    <line x1="8" y1="17" x2="14" y2="17"></line>
+                                </svg>
+                            </span>
+                            <span class="dashboard-quick-name">Analisar documentos</span>
+                            <span class="dashboard-quick-desc">Verifique os documentos enviados para validação.</span>
+                            <span class="dashboard-quick-action">Acessar &rarr;</span>
+                        </a>
+                    </li>
+                    <li>
+                        <!-- TODO: Página administrativa de categorias ainda não implementada -->
+                        <a href="#" class="dashboard-quick-link">
+                            <span class="dashboard-quick-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                                    <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                                </svg>
+                            </span>
+                            <span class="dashboard-quick-name">Gerenciar categorias</span>
+                            <span class="dashboard-quick-desc">Organize as categorias de serviços da plataforma.</span>
+                            <span class="dashboard-quick-action">Acessar &rarr;</span>
+                        </a>
+                    </li>
+                    <li>
+                        <!-- TODO: Página administrativa de moderação ainda não implementada -->
+                        <a href="#" class="dashboard-quick-link">
+                            <span class="dashboard-quick-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                            </span>
+                            <span class="dashboard-quick-name">Moderação</span>
+                            <span class="dashboard-quick-desc">Acompanhe conteúdos e ocorrências a moderar.</span>
+                            <span class="dashboard-quick-action">Acessar &rarr;</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+
+</html>

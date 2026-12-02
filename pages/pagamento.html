@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pagamento da Contratação | Elos</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/contratacoes.css">
+    <link rel="stylesheet" href="../css/pagamento.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-container">
+            <a href="../index.html" class="header-logo" aria-label="Elos - Ir para a página inicial">
+                <span class="header-logo-icon">
+                    <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="header-logo-img">
+                </span>
+                <span class="header-logo-text">ELOS</span>
+            </a>
+
+            <nav class="header-nav" aria-label="Navegação principal">
+                <ul class="header-nav-list">
+                    <li class="header-nav-item">
+                        <a href="./vitrine.html" class="header-nav-link">Buscar Profissionais</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="./contratacoes.html" class="header-nav-link active">Minhas Contratações</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="../index.html#como-funciona" class="header-nav-link">Como Funciona</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Área do usuário autenticado (visual apenas; autenticação real ainda não implementada) -->
+            <div class="header-actions contratacoes-user">
+                <button type="button" class="contratacoes-icon-button" aria-label="Notificações (1 nova)">
+                    <img src="../assets/icons/sino.png" alt="" class="contratacoes-icon-img">
+                </button>
+                <!-- TODO: Página de perfil do usuário -->
+                <a href="#" class="contratacoes-profile" aria-label="Meu perfil">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="contratacoes-main pagamento-main">
+        <div class="container">
+
+            <a href="./detalhes-contratacao.html?id=CT-2026-0042" class="pagamento-back">
+                <span aria-hidden="true">&larr;</span> Voltar para os detalhes da contratação
+            </a>
+
+            <div class="contratacoes-heading pagamento-heading">
+                <h1 class="contratacoes-title">Pagamento da Contratação</h1>
+                <p class="contratacao-id pagamento-id">Contratação #CT-2026-0042</p>
+            </div>
+
+            <div class="pagamento-layout">
+
+                <!-- Coluna principal -->
+                <div class="pagamento-column">
+
+                    <!-- Informações do serviço -->
+                    <section class="pagamento-card pagamento-card-main" aria-labelledby="servico-title">
+                        <div class="contratacao-top">
+                            <h2 id="servico-title" class="pagamento-service">Instalação de quadro de força</h2>
+                            <span class="contratacao-status contratacao-status-progress">Em andamento</span>
+                        </div>
+                        <p class="contratacao-provider">Prestador: <strong>Marcos Costa</strong></p>
+
+                        <div class="pagamento-total-row">
+                            <span class="pagamento-total-label">Valor total da contratação</span>
+                            <strong class="pagamento-total-value">R$ 850,00</strong>
+                        </div>
+                    </section>
+
+                    <!-- Etapas de pagamento -->
+                    <section class="pagamento-card" aria-labelledby="etapas-title">
+                        <h2 id="etapas-title" class="pagamento-card-title">Etapas do pagamento</h2>
+                        <p class="pagamento-note">
+                            Exemplo ilustrativo de divisão em duas etapas combinadas entre cliente e prestador.
+                        </p>
+
+                        <div class="pagamento-progress-block">
+                            <div class="pagamento-progress-header">
+                                <span>Progresso do pagamento</span>
+                                <strong>50% concluído (R$ 425,00 de R$ 850,00)</strong>
+                            </div>
+                            <div class="pagamento-progress-bar" role="progressbar" aria-valuenow="50" aria-valuemin="0"
+                                aria-valuemax="100" aria-label="50% do pagamento concluído">
+                                <span class="pagamento-progress-fill" style="width: 50%;"></span>
+                            </div>
+                        </div>
+
+                        <ol class="pagamento-stages">
+                            <li class="pagamento-stage pagamento-stage-done">
+                                <div class="pagamento-stage-info">
+                                    <h3 class="pagamento-stage-title">1. Pagamento inicial</h3>
+                                    <p class="pagamento-stage-desc">Referente ao início do serviço</p>
+                                </div>
+                                <div class="pagamento-stage-right">
+                                    <strong class="pagamento-stage-value">R$ 425,00</strong>
+                                    <span class="contratacao-status contratacao-status-done">Pago</span>
+                                </div>
+                            </li>
+
+                            <li class="pagamento-stage pagamento-stage-pending">
+                                <div class="pagamento-stage-info">
+                                    <h3 class="pagamento-stage-title">2. Pagamento final</h3>
+                                    <p class="pagamento-stage-desc">Referente à entrega e conclusão do serviço</p>
+                                </div>
+                                <div class="pagamento-stage-right">
+                                    <strong class="pagamento-stage-value">R$ 425,00</strong>
+                                    <span class="contratacao-status contratacao-status-pending">Pendente</span>
+                                </div>
+                            </li>
+                        </ol>
+                    </section>
+
+                </div>
+
+                <!-- Coluna lateral -->
+                <aside class="pagamento-column" aria-label="Forma de pagamento e resumo">
+
+                    <form class="pagamento-card pagamento-form" action="#" method="post">
+                        <h2 class="pagamento-card-title">Forma de pagamento</h2>
+
+                        <fieldset class="pagamento-methods">
+                            <legend class="sr-only">Selecione a forma de pagamento</legend>
+
+                            <div class="pagamento-method-option">
+                                <input type="radio" id="metodo-pix" name="formaPagamento" value="PIX"
+                                    class="pagamento-method-input" checked>
+                                <label for="metodo-pix" class="pagamento-method-label">
+                                    <span class="pagamento-method-icon" aria-hidden="true">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                                            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                                            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                                            <path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 20h3"></path>
+                                        </svg>
+                                    </span>
+                                    <span class="pagamento-method-text">
+                                        <strong>PIX</strong>
+                                        <span>Aprovação imediata</span>
+                                    </span>
+                                </label>
+                            </div>
+
+                            <div class="pagamento-method-option">
+                                <input type="radio" id="metodo-cartao" name="formaPagamento" value="CARTAO"
+                                    class="pagamento-method-input">
+                                <label for="metodo-cartao" class="pagamento-method-label">
+                                    <span class="pagamento-method-icon" aria-hidden="true">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                                            <line x1="2" y1="10" x2="22" y2="10"></line>
+                                        </svg>
+                                    </span>
+                                    <span class="pagamento-method-text">
+                                        <strong>Cartão</strong>
+                                        <span>Crédito ou débito</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <div class="pagamento-summary">
+                            <h3 class="pagamento-summary-title">Resumo do pagamento</h3>
+                            <dl class="pagamento-summary-list">
+                                <div class="pagamento-summary-row">
+                                    <dt>Etapa selecionada</dt>
+                                    <dd>Pagamento final</dd>
+                                </div>
+                                <div class="pagamento-summary-row">
+                                    <dt>Valor já pago</dt>
+                                    <dd>R$ 425,00</dd>
+                                </div>
+                                <div class="pagamento-summary-row pagamento-summary-total">
+                                    <dt>Valor a pagar</dt>
+                                    <dd>R$ 425,00</dd>
+                                </div>
+                            </dl>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary pagamento-submit">Continuar pagamento</button>
+                    </form>
+
+                </aside>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="footer-logo" aria-label="Elos - Ir para a página inicial">
+                    <span class="footer-logo-icon">
+                        <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="footer-logo-img">
+                    </span>
+                    <span class="footer-logo-text">ELOS</span>
+                </a>
+                <span class="footer-divider" aria-hidden="true"></span>
+                <p class="footer-text">ELOS - Conectando profissionais e clientes</p>
+            </div>
+
+            <nav class="footer-social" aria-label="Redes sociais">
+                <ul class="footer-social-list">
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do Facebook da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="Facebook da Elos">
+                            <img src="../assets/icons/facebook.png" alt="Facebook" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do X (Twitter) da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="X da Elos">
+                            <img src="../assets/icons/twitter.png" alt="X" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do Instagram da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="Instagram da Elos">
+                            <img src="../assets/icons/instagram.png" alt="Instagram" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do LinkedIn da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="LinkedIn da Elos">
+                            <img src="../assets/icons/linkedin.png" alt="LinkedIn" class="footer-social-icon">
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+
+</html>

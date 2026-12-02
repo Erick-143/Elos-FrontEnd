@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Conversa com o prestador | Elos</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/contratacoes.css">
+    <link rel="stylesheet" href="../css/chat.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-container">
+            <a href="../index.html" class="header-logo" aria-label="Elos - Ir para a página inicial">
+                <span class="header-logo-icon">
+                    <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="header-logo-img">
+                </span>
+                <span class="header-logo-text">ELOS</span>
+            </a>
+
+            <nav class="header-nav" aria-label="Navegação principal">
+                <ul class="header-nav-list">
+                    <li class="header-nav-item">
+                        <a href="./vitrine.html" class="header-nav-link">Buscar Profissionais</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="./contratacoes.html" class="header-nav-link active">Minhas Contratações</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="../index.html#como-funciona" class="header-nav-link">Como Funciona</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Área do usuário autenticado (visual apenas; autenticação real ainda não implementada) -->
+            <div class="header-actions contratacoes-user">
+                <button type="button" class="contratacoes-icon-button" aria-label="Notificações (1 nova)">
+                    <img src="../assets/icons/sino.png" alt="" class="contratacoes-icon-img">
+                </button>
+                <!-- TODO: Página de perfil do usuário -->
+                <a href="#" class="contratacoes-profile" aria-label="Meu perfil">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="contratacoes-main chat-main">
+        <div class="container">
+
+            <a href="./detalhes-contratacao.html?id=CT-2026-0042" class="chat-back">
+                <span aria-hidden="true">&larr;</span> Voltar para os detalhes da contratação
+            </a>
+
+            <div class="contratacoes-heading chat-heading">
+                <h1 class="contratacoes-title">Conversa com o prestador</h1>
+            </div>
+
+            <section class="chat-card" aria-label="Conversa com Marcos Costa">
+
+                <!-- Cabeçalho do chat -->
+                <header class="chat-header">
+                    <span class="chat-avatar" aria-hidden="true">MC</span>
+                    <div class="chat-header-info">
+                        <h2 class="chat-provider-name">Marcos Costa</h2>
+                        <p class="chat-provider-role">Eletricista residencial</p>
+                    </div>
+                </header>
+
+                <!-- Faixa da contratação associada -->
+                <div class="chat-contract">
+                    <div class="chat-contract-info">
+                        <span class="chat-contract-service">Instalação de quadro de força</span>
+                        <span class="chat-contract-id">Contratação #CT-2026-0042</span>
+                    </div>
+                    <span class="contratacao-status contratacao-status-progress">Em andamento</span>
+                </div>
+
+                <!-- Mensagens -->
+                <div class="chat-messages" role="log" aria-label="Histórico de mensagens" tabindex="0">
+
+                    <p class="chat-date-separator"><time datetime="2026-11-24">24 de novembro de 2026</time></p>
+
+                    <div class="chat-message chat-message-received">
+                        <p class="chat-bubble">Olá! Recebi a confirmação da contratação. Posso iniciar a instalação do quadro de força amanhã pela manhã?</p>
+                        <p class="chat-time">Marcos Costa • <time datetime="2026-11-24T09:12">09:12</time></p>
+                    </div>
+
+                    <div class="chat-message chat-message-sent">
+                        <p class="chat-bubble">Olá, Marcos! Pode sim. Estarei em casa a partir das 8h.</p>
+                        <p class="chat-time"><time datetime="2026-11-24T09:20">09:20</time></p>
+                    </div>
+
+                    <div class="chat-message chat-message-received">
+                        <p class="chat-bubble">Perfeito. Vou levar os disjuntores e o material de proteção contra surtos que combinamos.</p>
+                        <p class="chat-time">Marcos Costa • <time datetime="2026-11-24T09:24">09:24</time></p>
+                    </div>
+
+                    <p class="chat-date-separator"><time datetime="2026-12-01">1 de dezembro de 2026</time></p>
+
+                    <div class="chat-message chat-message-received">
+                        <p class="chat-bubble">Bom dia! Segue o orçamento detalhado dos materiais para sua conferência.</p>
+                        <a href="#" class="chat-attachment chat-attachment-received" aria-label="Documento anexado: orcamento-materiais.pdf, 240 KB">
+                            <span class="chat-attachment-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="8" y1="13" x2="16" y2="13"></line>
+                                    <line x1="8" y1="17" x2="14" y2="17"></line>
+                                </svg>
+                            </span>
+                            <span class="chat-attachment-text">
+                                <span class="chat-attachment-name">orcamento-materiais.pdf</span>
+                                <span class="chat-attachment-size">PDF • 240 KB</span>
+                            </span>
+                        </a>
+                        <p class="chat-time">Marcos Costa • <time datetime="2026-12-01T08:45">08:45</time></p>
+                    </div>
+
+                    <div class="chat-message chat-message-sent">
+                        <p class="chat-bubble">Conferi tudo e está de acordo. Pode seguir com a execução.</p>
+                        <p class="chat-time"><time datetime="2026-12-01T10:02">10:02</time></p>
+                    </div>
+
+                    <div class="chat-message chat-message-sent">
+                        <p class="chat-bubble">Anexei uma foto do quadro atual para ajudar na identificação dos circuitos.</p>
+                        <a href="#" class="chat-attachment chat-attachment-sent" aria-label="Documento anexado: quadro-atual.pdf, 1,2 MB">
+                            <span class="chat-attachment-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="8" y1="13" x2="16" y2="13"></line>
+                                    <line x1="8" y1="17" x2="14" y2="17"></line>
+                                </svg>
+                            </span>
+                            <span class="chat-attachment-text">
+                                <span class="chat-attachment-name">quadro-atual.pdf</span>
+                                <span class="chat-attachment-size">PDF • 1,2 MB</span>
+                            </span>
+                        </a>
+                        <p class="chat-time"><time datetime="2026-12-01T10:05">10:05</time></p>
+                    </div>
+
+                    <div class="chat-message chat-message-received">
+                        <p class="chat-bubble">Recebido, obrigado! Continuo a instalação e aviso quando concluir cada etapa.</p>
+                        <p class="chat-time">Marcos Costa • <time datetime="2026-12-01T10:15">10:15</time></p>
+                    </div>
+                </div>
+
+                <!-- Campo de digitação (visual apenas; envio ainda não implementado) -->
+                <form class="chat-form" action="#" method="post">
+                    <input type="file" id="chat-arquivo" name="arquivo" class="sr-only">
+                    <label for="chat-arquivo" class="chat-icon-button" title="Anexar arquivo">
+                        <span class="sr-only">Anexar arquivo</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                        </svg>
+                    </label>
+
+                    <label for="chat-mensagem" class="sr-only">Digite sua mensagem</label>
+                    <input
+                        type="text"
+                        id="chat-mensagem"
+                        name="mensagem"
+                        class="chat-input"
+                        placeholder="Digite sua mensagem..."
+                        maxlength="1000"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" class="chat-send-button" aria-label="Enviar mensagem">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="footer-logo" aria-label="Elos - Ir para a página inicial">
+                    <span class="footer-logo-icon">
+                        <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="footer-logo-img">
+                    </span>
+                    <span class="footer-logo-text">ELOS</span>
+                </a>
+                <span class="footer-divider" aria-hidden="true"></span>
+                <p class="footer-text">ELOS - Conectando profissionais e clientes</p>
+            </div>
+
+            <nav class="footer-social" aria-label="Redes sociais">
+                <ul class="footer-social-list">
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do Facebook da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="Facebook da Elos">
+                            <img src="../assets/icons/facebook.png" alt="Facebook" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do X (Twitter) da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="X da Elos">
+                            <img src="../assets/icons/twitter.png" alt="X" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do Instagram da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="Instagram da Elos">
+                            <img src="../assets/icons/instagram.png" alt="Instagram" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do LinkedIn da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="LinkedIn da Elos">
+                            <img src="../assets/icons/linkedin.png" alt="LinkedIn" class="footer-social-icon">
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+
+</html>
