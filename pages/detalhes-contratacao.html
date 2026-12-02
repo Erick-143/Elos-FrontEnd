@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detalhes da Contratação | Elos</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/contratacoes.css">
+    <link rel="stylesheet" href="../css/detalhes-contratacao.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-container">
+            <a href="../index.html" class="header-logo" aria-label="Elos - Ir para a página inicial">
+                <span class="header-logo-icon">
+                    <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="header-logo-img">
+                </span>
+                <span class="header-logo-text">ELOS</span>
+            </a>
+
+            <nav class="header-nav" aria-label="Navegação principal">
+                <ul class="header-nav-list">
+                    <li class="header-nav-item">
+                        <a href="./vitrine.html" class="header-nav-link">Buscar Profissionais</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="./contratacoes.html" class="header-nav-link active">Minhas Contratações</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="../index.html#como-funciona" class="header-nav-link">Como Funciona</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Área do usuário autenticado (visual apenas; autenticação real ainda não implementada) -->
+            <div class="header-actions contratacoes-user">
+                <button type="button" class="contratacoes-icon-button" aria-label="Notificações (1 nova)">
+                    <img src="../assets/icons/sino.png" alt="" class="contratacoes-icon-img">
+                </button>
+                <!-- TODO: Página de perfil do usuário -->
+                <a href="#" class="contratacoes-profile" aria-label="Meu perfil">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="contratacoes-main detalhes-main">
+        <div class="container">
+
+            <a href="./contratacoes.html" class="detalhes-back">
+                <span aria-hidden="true">&larr;</span> Voltar para Minhas Contratações
+            </a>
+
+            <div class="contratacoes-heading detalhes-heading">
+                <h1 class="contratacoes-title">Detalhes da Contratação</h1>
+                <p class="contratacao-id detalhes-id">Contratação #CT-2026-0042</p>
+            </div>
+
+            <div class="detalhes-layout">
+
+                <!-- Coluna principal -->
+                <div class="detalhes-column">
+
+                    <section class="detalhes-card detalhes-card-main contratacao-card-progress" aria-labelledby="resumo-title">
+                        <div class="contratacao-top">
+                            <h2 id="resumo-title" class="detalhes-service">Instalação de quadro de força</h2>
+                            <span class="contratacao-status contratacao-status-progress">Em andamento</span>
+                        </div>
+                        <p class="contratacao-provider">Prestador: <strong>Marcos Costa</strong></p>
+
+                        <dl class="detalhes-info-grid">
+                            <div class="contratacao-info-item">
+                                <dt>Valor</dt>
+                                <dd class="contratacao-price">R$ 850,00</dd>
+                            </div>
+                            <div class="contratacao-info-item">
+                                <dt>Início</dt>
+                                <dd><time datetime="2026-11-24">24/11/2026</time></dd>
+                            </div>
+                            <div class="contratacao-info-item">
+                                <dt>Previsão de entrega</dt>
+                                <dd><time datetime="2026-12-10">10/12/2026</time></dd>
+                            </div>
+                        </dl>
+                    </section>
+
+                    <section class="detalhes-card" aria-labelledby="descricao-title">
+                        <h2 id="descricao-title" class="detalhes-card-title">Descrição do serviço</h2>
+                        <p class="detalhes-text">
+                            Instalação de quadro de força residencial com substituição da fiação principal, inclusão de disjuntores
+                            individuais por circuito e instalação de dispositivo de proteção contra surtos.
+                        </p>
+                        <p class="detalhes-text">
+                            O serviço contempla ainda a identificação dos circuitos, testes de funcionamento e emissão de laudo técnico
+                            ao final da execução.
+                        </p>
+                    </section>
+
+                    <section class="detalhes-card" aria-labelledby="timeline-title">
+                        <h2 id="timeline-title" class="detalhes-card-title">Andamento da contratação</h2>
+
+                        <ol class="detalhes-timeline">
+                            <li class="detalhes-timeline-item detalhes-timeline-done">
+                                <span class="detalhes-timeline-dot" aria-hidden="true"></span>
+                                <div>
+                                    <h3 class="detalhes-timeline-title">Contratação registrada <span class="sr-only">(concluído)</span></h3>
+                                    <time class="detalhes-timeline-date" datetime="2026-11-20">20/11/2026</time>
+                                </div>
+                            </li>
+                            <li class="detalhes-timeline-item detalhes-timeline-done">
+                                <span class="detalhes-timeline-dot" aria-hidden="true"></span>
+                                <div>
+                                    <h3 class="detalhes-timeline-title">Proposta aceita <span class="sr-only">(concluído)</span></h3>
+                                    <time class="detalhes-timeline-date" datetime="2026-11-22">22/11/2026</time>
+                                </div>
+                            </li>
+                            <li class="detalhes-timeline-item detalhes-timeline-done">
+                                <span class="detalhes-timeline-dot" aria-hidden="true"></span>
+                                <div>
+                                    <h3 class="detalhes-timeline-title">Serviço iniciado <span class="sr-only">(concluído)</span></h3>
+                                    <time class="detalhes-timeline-date" datetime="2026-11-24">24/11/2026</time>
+                                </div>
+                            </li>
+                            <li class="detalhes-timeline-item detalhes-timeline-current" aria-current="step">
+                                <span class="detalhes-timeline-dot" aria-hidden="true"></span>
+                                <div>
+                                    <h3 class="detalhes-timeline-title">Em execução <span class="sr-only">(etapa atual)</span></h3>
+                                    <p class="detalhes-timeline-date">Etapa atual</p>
+                                </div>
+                            </li>
+                            <li class="detalhes-timeline-item">
+                                <span class="detalhes-timeline-dot" aria-hidden="true"></span>
+                                <div>
+                                    <h3 class="detalhes-timeline-title">Entrega e conclusão <span class="sr-only">(pendente)</span></h3>
+                                    <p class="detalhes-timeline-date">Previsão: <time datetime="2026-12-10">10/12/2026</time></p>
+                                </div>
+                            </li>
+                        </ol>
+                    </section>
+                </div>
+
+                <!-- Coluna lateral -->
+                <aside class="detalhes-column" aria-label="Informações complementares">
+
+                    <section class="detalhes-card" aria-labelledby="prestador-title">
+                        <h2 id="prestador-title" class="detalhes-card-title">Prestador</h2>
+
+                        <div class="detalhes-provider">
+                            <span class="detalhes-avatar" aria-hidden="true">MC</span>
+                            <div>
+                                <p class="detalhes-provider-name">Marcos Costa</p>
+                                <p class="detalhes-provider-meta">Eletricista • Manutenção Residencial</p>
+                                <p class="detalhes-provider-rating">
+                                    <img src="../assets/icons/estrela.png" alt="" class="detalhes-star">
+                                    4.9 (120 avaliações)
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="detalhes-actions">
+                            <!-- TODO: Página de portfólio do prestador (responsabilidade de outra desenvolvedora) -->
+                            <a href="./vitrine.html" class="btn btn-outline">Ver portfólio</a>
+                            <!-- TODO: Página de chat ainda não implementada -->
+                            <a href="#" class="btn btn-primary">Abrir conversa</a>
+                        </div>
+                    </section>
+
+                    <section class="detalhes-card" aria-labelledby="financeiro-title">
+                        <h2 id="financeiro-title" class="detalhes-card-title">Resumo financeiro</h2>
+
+                        <dl class="detalhes-finance">
+                            <div class="detalhes-finance-row">
+                                <dt>Valor do serviço</dt>
+                                <dd>R$ 800,00</dd>
+                            </div>
+                            <div class="detalhes-finance-row">
+                                <dt>Taxa da plataforma</dt>
+                                <dd>R$ 50,00</dd>
+                            </div>
+                            <div class="detalhes-finance-row detalhes-finance-total">
+                                <dt>Total</dt>
+                                <dd>R$ 850,00</dd>
+                            </div>
+                        </dl>
+
+                        <!-- TODO: Página de pagamentos ainda não implementada -->
+                        <a href="#" class="btn btn-primary detalhes-full-button">Ver pagamento</a>
+                    </section>
+
+                    <section class="detalhes-card" aria-labelledby="gerenciar-title">
+                        <h2 id="gerenciar-title" class="detalhes-card-title">Gerenciar contratação</h2>
+
+                        <div class="detalhes-manage">
+                            <button type="button" class="btn btn-primary detalhes-full-button">Concluir serviço</button>
+                            <button type="button" class="btn detalhes-danger-button">Cancelar contratação</button>
+                            <!-- TODO: Página de suporte ainda não implementada -->
+                            <a href="#" class="detalhes-support-link">Falar com o suporte</a>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="footer-logo" aria-label="Elos - Ir para a página inicial">
+                    <span class="footer-logo-icon">
+                        <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="footer-logo-img">
+                    </span>
+                    <span class="footer-logo-text">ELOS</span>
+                </a>
+                <span class="footer-divider" aria-hidden="true"></span>
+                <p class="footer-text">ELOS - Conectando profissionais e clientes</p>
+            </div>
+
+            <nav class="footer-social" aria-label="Redes sociais">
+                <ul class="footer-social-list">
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do Facebook da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="Facebook da Elos">
+                            <img src="../assets/icons/facebook.png" alt="Facebook" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do X (Twitter) da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="X da Elos">
+                            <img src="../assets/icons/twitter.png" alt="X" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do Instagram da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="Instagram da Elos">
+                            <img src="../assets/icons/instagram.png" alt="Instagram" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do LinkedIn da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="LinkedIn da Elos">
+                            <img src="../assets/icons/linkedin.png" alt="LinkedIn" class="footer-social-icon">
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+
+</html>

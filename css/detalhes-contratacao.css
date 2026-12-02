@@ -1,0 +1,339 @@
+/* =========================================
+   DETALHES DA CONTRATAÇÃO - ESTILOS ESPECÍFICOS
+   (complementa contratacoes.css: header de usuário,
+   variáveis de situação e indicadores)
+========================================= */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Cabeçalho da página */
+.detalhes-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cor-secundaria);
+}
+
+.detalhes-back:hover {
+    color: var(--cor-primaria);
+    text-decoration: underline;
+}
+
+.detalhes-back:focus-visible,
+.detalhes-support-link:focus-visible {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+.detalhes-heading {
+    margin-bottom: 24px;
+}
+
+.detalhes-id {
+    font-size: 0.875rem;
+}
+
+/* Layout em duas colunas */
+.detalhes-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.detalhes-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Cards */
+.detalhes-card {
+    padding: 24px;
+    background-color: var(--cor-branco);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.detalhes-card-main {
+    border-left: 5px solid var(--status-andamento);
+}
+
+.detalhes-card-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+    margin-bottom: 14px;
+}
+
+.detalhes-service {
+    font-size: 1.375rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.detalhes-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.detalhes-text {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--cor-texto);
+}
+
+.detalhes-text + .detalhes-text {
+    margin-top: 10px;
+}
+
+/* Linha do tempo */
+.detalhes-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.detalhes-timeline-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+/* Linha vertical conectando os marcos */
+.detalhes-timeline-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 18px;
+    bottom: -22px;
+    width: 2px;
+    background-color: var(--cor-borda);
+}
+
+.detalhes-timeline-done:not(:last-child)::before {
+    background-color: var(--status-concluida);
+}
+
+.detalhes-timeline-dot {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    border-radius: 50%;
+    border: 2px solid var(--cor-borda);
+    background-color: var(--cor-branco);
+}
+
+.detalhes-timeline-done .detalhes-timeline-dot {
+    border-color: var(--status-concluida);
+    background-color: var(--status-concluida);
+}
+
+.detalhes-timeline-current .detalhes-timeline-dot {
+    border-color: var(--status-andamento);
+    background-color: var(--cor-branco);
+    box-shadow: 0 0 0 4px rgba(128, 41, 125, 0.18);
+}
+
+.detalhes-timeline-title {
+    font-family: var(--font-texto);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.detalhes-timeline-item:not(.detalhes-timeline-done):not(.detalhes-timeline-current) .detalhes-timeline-title {
+    color: var(--cor-texto-secundario);
+}
+
+.detalhes-timeline-current .detalhes-timeline-title {
+    color: var(--cor-secundaria);
+}
+
+.detalhes-timeline-date {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--cor-texto-secundario);
+}
+
+/* Prestador */
+.detalhes-provider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.detalhes-avatar {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--gradiente-principal);
+    color: var(--cor-branco);
+    font-family: var(--font-titulo);
+    font-weight: 600;
+}
+
+.detalhes-provider-name {
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.detalhes-provider-meta {
+    font-size: 0.8125rem;
+    color: var(--cor-texto-secundario);
+}
+
+.detalhes-provider-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+    font-size: 0.75rem;
+    color: var(--cor-texto);
+}
+
+.detalhes-star {
+    width: 12px;
+    height: 12px;
+}
+
+.detalhes-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.detalhes-actions .btn {
+    flex: 1 1 130px;
+}
+
+/* Financeiro */
+.detalhes-finance {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.detalhes-finance-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.875rem;
+}
+
+.detalhes-finance-row dt {
+    color: var(--cor-texto-secundario);
+}
+
+.detalhes-finance-row dd {
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.detalhes-finance-total {
+    padding-top: 12px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.detalhes-finance-total dt {
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.detalhes-finance-total dd {
+    font-family: var(--font-titulo);
+    font-size: 1.125rem;
+    color: var(--cor-primaria);
+}
+
+.detalhes-full-button {
+    width: 100%;
+}
+
+/* Gerenciamento */
+.detalhes-manage {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.detalhes-danger-button {
+    width: 100%;
+    background-color: var(--cor-branco);
+    border-color: var(--cor-erro);
+    color: var(--cor-erro);
+}
+
+.detalhes-danger-button:hover {
+    background-color: var(--cor-erro);
+    color: var(--cor-branco);
+}
+
+.detalhes-danger-button:focus-visible {
+    outline-color: var(--cor-erro);
+}
+
+.detalhes-support-link {
+    align-self: center;
+    margin-top: 4px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cor-secundaria);
+}
+
+.detalhes-support-link:hover {
+    color: var(--cor-primaria);
+    text-decoration: underline;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 960px) {
+    .detalhes-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .detalhes-card {
+        padding: 20px 16px;
+    }
+
+    .detalhes-service {
+        font-size: 1.125rem;
+    }
+
+    .detalhes-info-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

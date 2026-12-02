@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Elos | Encontre o Profissional Ideal</title>
+    <meta name="description" content="Encontre prestadores de serviços qualificados e verificados ou ofereça seus serviços na Elos.">
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="header-logo" aria-label="Elos - Ir para a página inicial">
+                <span class="header-logo-icon">
+                    <img src="assets/images/logos/logo.png" alt="Logomarca da Elos" class="header-logo-img">
+                </span>
+                <span class="header-logo-text">ELOS</span>
+            </a>
+
+            <nav class="header-nav" aria-label="Navegação principal">
+                <ul class="header-nav-list">
+                    <li class="header-nav-item">
+                        <!-- Página de vitrine será desenvolvida por outra pessoa da equipe -->
+                        <a href="pages/vitrine.html" class="header-nav-link">Buscar Profissionais</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="pages/cadastro.html" class="header-nav-link">Quero Ser Prestador</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="#como-funciona" class="header-nav-link">Como Funciona</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="pages/login.html" class="btn btn-primary">Entrar</a>
+                <a href="pages/cadastro.html" class="btn btn-outline">Cadastrar-se</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ========== BANNER PRINCIPAL ========== -->
+        <section class="home-hero" aria-labelledby="hero-title">
+            <div class="container home-hero-container">
+                <div class="home-hero-content">
+                    <h1 id="hero-title" class="home-hero-title">Encontre o Profissional Ideal</h1>
+                    <p class="home-hero-text">
+                        Encontre o serviço que você precisa e conecte-se com profissionais qualificados.
+                    </p>
+
+                    <form class="home-search" action="pages/vitrine.html" method="get" role="search">
+                        <label for="home-busca" class="sr-only">Buscar serviços</label>
+                        <svg class="home-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                        </svg>
+                        <input type="search" id="home-busca" name="q" class="home-search-input"
+                            placeholder="Buscar Serviços" autocomplete="off">
+                        <button type="submit" class="home-search-button">Buscar</button>
+                    </form>
+                </div>
+
+                <div class="home-hero-visual">
+                    <div class="home-hero-badge">
+                        <img src="assets/icons/sino.png" alt="" class="home-hero-badge-icon">
+                        <span>Profissionais Verificados</span>
+                    </div>
+                    <div class="home-hero-photo">
+                        <img src="assets/images/banners/homemhomePage.jpg"
+                            alt="Profissional sorrindo usando capacete de segurança vermelho" class="home-hero-photo-img">
+                    </div>
+                    <span class="home-hero-dots" aria-hidden="true"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== EMPRESAS PARCEIRAS ========== -->
+        <section class="home-partners" aria-label="Empresas parceiras">
+            <ul class="container home-partners-list">
+                <li class="home-partner"><img src="assets/icons/empresa.png" alt="" class="home-partner-icon"><span>Empresa</span></li>
+                <li class="home-partner"><img src="assets/icons/empresa.png" alt="" class="home-partner-icon"><span>Empresa</span></li>
+                <li class="home-partner"><img src="assets/icons/empresa.png" alt="" class="home-partner-icon"><span>Empresa</span></li>
+                <li class="home-partner"><img src="assets/icons/empresa.png" alt="" class="home-partner-icon"><span>Empresa</span></li>
+                <li class="home-partner"><img src="assets/icons/empresa.png" alt="" class="home-partner-icon"><span>Empresa</span></li>
+                <li class="home-partner"><img src="assets/icons/empresa.png" alt="" class="home-partner-icon"><span>Empresa</span></li>
+                <li class="home-partner"><img src="assets/icons/empresa.png" alt="" class="home-partner-icon"><span>Empresa</span></li>
+            </ul>
+        </section>
+
+        <!-- ========== CATÁLOGO EM DESTAQUE ========== -->
+        <section class="home-section" aria-labelledby="catalogo-title">
+            <div class="container">
+                <div class="home-section-header">
+                    <div>
+                        <p class="home-eyebrow">Catálogo de Serviços</p>
+                        <h2 id="catalogo-title" class="home-section-title">Profissionais em Destaque</h2>
+                    </div>
+
+                    <div class="home-filters" role="group" aria-label="Filtrar catálogo">
+                        <button type="button" class="home-filter home-filter-active" aria-pressed="true">Todas</button>
+                        <button type="button" class="home-filter" aria-pressed="false">Profissionais Verificados</button>
+                    </div>
+                </div>
+
+                <ul class="home-cards-grid home-cards-grid-3">
+                    <li class="home-service-card">
+                        <div class="home-service-top">
+                            <span class="home-service-avatar" aria-hidden="true"></span>
+                            <span class="home-tag home-tag-rating">
+                                <img src="assets/icons/estrela.png" alt="" class="home-tag-star">
+                                4.9 (120 avaliações)
+                            </span>
+                        </div>
+                        <h3 class="home-service-title">Marcos Costa | Eletricista</h3>
+                        <p class="home-service-meta">Manutenção Residencial • Perfil Validado</p>
+                        <p class="home-service-desc">Especialista em instalação de quadros de força, fiação completa e laudo técnico com CREA ativo.</p>
+                        <div class="home-service-footer">
+                            <div>
+                                <span class="home-service-price-label">Valor Base Estimado</span>
+                                <strong class="home-service-price">R$ 150/visita</strong>
+                            </div>
+                            <a href="pages/vitrine.html" class="home-service-button home-service-button-soft">Ver Portfólio</a>
+                        </div>
+                    </li>
+
+                    <li class="home-service-card">
+                        <div class="home-service-top">
+                            <span class="home-service-avatar home-service-avatar-yellow" aria-hidden="true"></span>
+                            <span class="home-tag home-tag-rating">
+                                <img src="assets/icons/estrela.png" alt="" class="home-tag-star">
+                                4.8 (95 avaliações)
+                            </span>
+                        </div>
+                        <h3 class="home-service-title">Lucas Mendes | Desenvolvedor Web</h3>
+                        <p class="home-service-meta">Tecnologia e Digital • Perfil Validado</p>
+                        <p class="home-service-desc">Desenvolvimento de sites institucionais, lojas virtuais responsivas e integração com sistemas de pagamento.</p>
+                        <div class="home-service-footer">
+                            <div>
+                                <span class="home-service-price-label">Projetos a partir de</span>
+                                <strong class="home-service-price">R$ 1.500</strong>
+                            </div>
+                            <a href="pages/vitrine.html" class="home-service-button home-service-button-yellow">Ver Portfólio</a>
+                        </div>
+                    </li>
+
+                    <li class="home-service-card">
+                        <div class="home-service-top">
+                            <span class="home-service-avatar" aria-hidden="true"></span>
+                            <span class="home-tag home-tag-mode">Atendimento Presencial</span>
+                        </div>
+                        <h3 class="home-service-title">Juliana Silva | Designer</h3>
+                        <p class="home-service-meta">Tecnologia e Digital • Perfil Validado</p>
+                        <p class="home-service-desc">Criação de identidades visuais, logos, banners para redes sociais e interfaces web (UI/UX).</p>
+                        <div class="home-service-footer">
+                            <div>
+                                <span class="home-service-price-label">Projetos a partir de</span>
+                                <strong class="home-service-price">R$ 500</strong>
+                            </div>
+                            <a href="pages/vitrine.html" class="home-service-button home-service-button-soft">Ver Portfólio</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ========== CATEGORIAS ========== -->
+        <section class="home-section" aria-labelledby="categorias-title">
+            <div class="container">
+                <div class="home-section-header">
+                    <div>
+                        <p class="home-eyebrow">Áreas de Atuação</p>
+                        <h2 id="categorias-title" class="home-section-title">Explore por Categoria</h2>
+                    </div>
+                    <a href="pages/vitrine.html" class="home-link-more">Ver todas as 24 categorias &rarr;</a>
+                </div>
+
+                <ul class="home-cards-grid home-cards-grid-4">
+                    <li class="home-category-card">
+                        <a href="pages/vitrine.html" class="home-category-link">
+                            <span class="home-category-icon" aria-hidden="true"></span>
+                            <h3 class="home-category-title">Construção e Reformas</h3>
+                            <p class="home-category-desc">Pedreiros, engenheiros, pintores, mestres de obras e eletricistas.</p>
+                            <p class="home-category-stats">142 serviços • 310 prestadores</p>
+                        </a>
+                    </li>
+                    <li class="home-category-card">
+                        <a href="pages/vitrine.html" class="home-category-link">
+                            <span class="home-category-icon" aria-hidden="true"></span>
+                            <h3 class="home-category-title">Tecnologia e Digital</h3>
+                            <p class="home-category-desc">Desenvolvedores, suporte técnico, designers e tráfego pago.</p>
+                            <p class="home-category-stats">89 serviços • 310 prestadores</p>
+                        </a>
+                    </li>
+                    <li class="home-category-card">
+                        <a href="pages/vitrine.html" class="home-category-link">
+                            <span class="home-category-icon" aria-hidden="true"></span>
+                            <h3 class="home-category-title">Administrativo e Finanças</h3>
+                            <p class="home-category-desc">Contadores, assistentes administrativos, consultores e analistas financeiros.</p>
+                            <p class="home-category-stats">142 serviços • 310 prestadores</p>
+                        </a>
+                    </li>
+                    <li class="home-category-card">
+                        <a href="pages/vitrine.html" class="home-category-link">
+                            <span class="home-category-icon" aria-hidden="true"></span>
+                            <h3 class="home-category-title">Manutenção e Serviços</h3>
+                            <p class="home-category-desc">Refrigeração, limpeza comercial, jardinagem, fretes e segurança.</p>
+                            <p class="home-category-stats">76 serviços • 420 prestadores</p>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ========== COMO FUNCIONA ========== -->
+        <section id="como-funciona" class="home-section home-how" aria-labelledby="como-title">
+            <div class="container">
+                <div class="home-how-header">
+                    <p class="home-how-eyebrow">Simples e Rápido</p>
+                    <h2 id="como-title" class="home-how-title">Como a ELOS conecta você</h2>
+                    <p class="home-how-subtitle">Em apenas 3 passos você encontra o profissional certo ou a oportunidade ideal.</p>
+                </div>
+
+                <ol class="home-steps">
+                    <li class="home-step-card">
+                        <span class="home-step-number">1</span>
+                        <h3 class="home-step-title">Vitrine e Validação</h3>
+                        <p class="home-step-text">Explore categorias. Todos os prestadores passam por triagem de documentos e exibem seus portfólios validados.</p>
+                    </li>
+                    <li class="home-step-card">
+                        <span class="home-step-number home-step-number-secondary">2</span>
+                        <h3 class="home-step-title">Chat Interno</h3>
+                        <p class="home-step-text">Negocie valores e formalize o acordo definindo a data de início e fim. A comunicação fica atrelada ao ID do serviço garantindo transparência.</p>
+                    </li>
+                    <li class="home-step-card">
+                        <span class="home-step-number home-step-number-yellow">3</span>
+                        <h3 class="home-step-title">Pagamento e Avaliação</h3>
+                        <p class="home-step-text">Conclua o serviço, finalize o pagamento combinado e avalie o profissional para fortalecer a comunidade.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ========== BANNER DE INCENTIVO ========== -->
+        <section class="home-cta-section" aria-labelledby="cta-title">
+            <div class="container">
+                <div class="home-cta">
+                    <div class="home-cta-content">
+                        <h2 id="cta-title" class="home-cta-title">Pronto para criar novos elos profissionais?</h2>
+                        <p class="home-cta-text">Conecte-se com profissionais e clientes para transformar demandas em parcerias reais.</p>
+                    </div>
+                    <div class="home-cta-actions">
+                        <a href="pages/cadastro.html" class="home-cta-button home-cta-button-yellow">Criar conta gratuita</a>
+                        <a href="pages/cadastro.html" class="home-cta-button home-cta-button-ghost">Anunciar um Serviço</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo" aria-label="Elos - Ir para a página inicial">
+                    <span class="footer-logo-icon">
+                        <img src="assets/images/logos/logo.png" alt="Logomarca da Elos" class="footer-logo-img">
+                    </span>
+                    <span class="footer-logo-text">ELOS</span>
+                </a>
+                <span class="footer-divider" aria-hidden="true"></span>
+                <p class="footer-text">ELOS - Conectando profissionais e clientes</p>
+            </div>
+
+            <nav class="footer-social" aria-label="Redes sociais">
+                <ul class="footer-social-list">
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do Facebook da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="Facebook da Elos">
+                            <img src="assets/icons/facebook.png" alt="Facebook" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do X (Twitter) da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="X da Elos">
+                            <img src="assets/icons/twitter.png" alt="X" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do Instagram da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="Instagram da Elos">
+                            <img src="assets/icons/instagram.png" alt="Instagram" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do LinkedIn da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="LinkedIn da Elos">
+                            <img src="assets/icons/linkedin.png" alt="LinkedIn" class="footer-social-icon">
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+
+</html>
