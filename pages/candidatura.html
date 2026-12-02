@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidatura - Elos</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/candidatura.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-container">
+            <a href="../index.html" class="header-logo" aria-label="Elos - Ir para a página inicial">
+                <span class="header-logo-icon">
+                    <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="header-logo-img">
+                </span>
+                <span class="header-logo-text">ELOS</span>
+            </a>
+            <a href="../index.html" class="link-voltar">Voltar para o início</a>
+        </div>
+    </header>
+
+    <main>
+        <h1 class="page-title">Seja um Prestador Elos</h1>
+        <p class="page-subtitle">Preencha os dados abaixo e envie seus documentos para análise. Nossa equipe avaliará seu perfil em até 48 horas.</p>
+
+        <div class="form-card">
+            <form id="form-candidatura">
+
+                <!-- SEÇÃO 1: TIPO DE PERFIL -->
+                <h2 class="section-title">1. Tipo de Perfil</h2>
+                <div class="form-group">
+                    <div class="radio-group">
+                        <label class="radio-label active" id="label-pf">
+                            <input type="radio" name="tipoPrestador" value="PF" checked>
+                            Pessoa Física (PF)
+                        </label>
+                        <label class="radio-label" id="label-pj">
+                            <input type="radio" name="tipoPrestador" value="PJ">
+                            Pessoa Jurídica (PJ)
+                        </label>
+                    </div>
+                </div>
+
+                <!-- SEÇÃO 2: DADOS PESSOAIS -->
+                <h2 class="section-title margin-top-lg">2. Dados Cadastrais</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo / Razão Social</label>
+                        <input type="text" id="nome" class="input-control" placeholder="Seu nome" required>
+                    </div>
+
+                    <!-- Campo CPF/CNPJ -->
+                    <div class="form-group" id="container-documento">
+                        <label for="documento" id="label-documento">CPF</label>
+                        <input type="text" id="documento" class="input-control" placeholder="000.000.000-00" required>
+                    </div>
+                </div>
+
+                <!-- SEÇÃO 3: DOCUMENTOS -->
+                <h2 class="section-title margin-top-lg">3. Documentos para Análise</h2>
+                <p class="subtitle-docs">
+                    Envie arquivos em PDF, JPG ou PNG (Máx. 5MB por arquivo).
+                </p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Documento de Identidade (RG/CNH)</label>
+                        <div class="upload-area" id="drop-identidade">
+                            <input type="file" accept=".pdf,.jpg,.jpeg,.png" id="file-identidade" required>
+                            <div class="upload-icon">📄</div>
+                            <div class="upload-text">Arraste ou <strong>clique para enviar</strong></div>
+                            <span class="file-name" id="name-identidade"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Comprovante de Residência</label>
+                        <div class="upload-area" id="drop-residencia">
+                            <input type="file" accept=".pdf,.jpg,.jpeg,.png" id="file-residencia" required>
+                            <div class="upload-icon">🏠</div>
+                            <div class="upload-text">Arraste ou <strong>clique para enviar</strong></div>
+                            <span class="file-name" id="name-residencia"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campo exclusivo PJ -->
+                <div class="form-group hidden" id="container-cnpj-file">
+                    <label>Cartão CNPJ</label>
+                    <div class="upload-area" id="drop-cnpj">
+                        <input type="file" accept=".pdf,.jpg,.jpeg,.png" id="file-cnpj">
+                        <div class="upload-icon">🏢</div>
+                        <div class="upload-text">Arraste ou <strong>clique para enviar</strong></div>
+                        <span class="file-name" id="name-cnpj"></span>
+                    </div>
+                </div>
+
+                <!-- AÇÕES -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="window.history.back()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btn-submit">Enviar Candidatura</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+     <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <!-- Link para a página inicial (index.html existente, conteúdo ainda não implementado) -->
+                <a href="../index.html" class="footer-logo" aria-label="Elos - Ir para a página inicial">
+                    <span class="footer-logo-icon">
+                        <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="footer-logo-img">
+                    </span>
+                    <span class="footer-logo-text">ELOS</span>
+                </a>
+                <span class="footer-divider" aria-hidden="true"></span>
+                <p class="footer-text">ELOS - Conectando profissionais e clientes</p>
+            </div>
+
+            <nav class="footer-social" aria-label="Redes sociais">
+                <ul class="footer-social-list">
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do Facebook da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="Facebook da Elos">
+                            <img src="../assets/icons/facebook.png" alt="Facebook" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do X (Twitter) da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="X da Elos">
+                            <img src="/assets/icons/twitter.png" alt="X" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do Instagram da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="Instagram da Elos">
+                            <img src="../assets/icons/instagram.png" alt="Instagram" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do LinkedIn da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="LinkedIn da Elos">
+                            <img src="../assets/icons/linkedin.png" alt="LinkedIn" class="footer-social-icon">
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- Link para o arquivo JavaScript -->
+    <script src="/js/candidatura.js"></script>
+</body>
+</html>
