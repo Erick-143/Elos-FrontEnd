@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Atendimento de chamados | Painel Administrativo Elos</title>
+
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/admin/admin.css">
+    <link rel="stylesheet" href="../../css/admin/suporte.css">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-layout">
+
+        <!-- ========== MENU LATERAL ========== -->
+        <aside class="admin-sidebar">
+            <div class="admin-brand">
+                <a href="./dashboard.html" class="admin-logo" aria-label="Elos - Painel administrativo">
+                    <span class="admin-logo-icon">
+                        <img src="../../assets/images/logos/logo.png" alt="" class="admin-logo-img">
+                    </span>
+                    <span class="admin-logo-text">ELOS</span>
+                </a>
+                <span class="admin-badge">Painel Administrativo</span>
+            </div>
+
+            <nav class="admin-nav" aria-label="Navegação administrativa">
+                <ul class="admin-nav-list">
+                    <li>
+                        <a href="./dashboard.html" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                                <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                                <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                                <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+                            </svg>
+                            Visão geral
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./prestadores.html" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            Prestadores
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./documentos.html" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="8" y1="13" x2="16" y2="13"></line>
+                                <line x1="8" y1="17" x2="14" y2="17"></line>
+                            </svg>
+                            Documentos
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./categorias.html" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                            </svg>
+                            Categorias
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./suporte.html" class="admin-nav-link" aria-current="page">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            Suporte
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./moderacao.html" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                            Moderação
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Saída visual apenas; autenticação real ainda não implementada -->
+            <a href="../login.html" class="admin-logout">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Sair
+            </a>
+        </aside>
+
+        <!-- ========== ÁREA PRINCIPAL ========== -->
+        <main class="admin-main">
+
+            <div class="admin-topbar">
+                <div>
+                    <h1 class="admin-title">Atendimento de chamados</h1>
+                    <p class="admin-subtitle">Acompanhe, responda e encerre os chamados abertos pelos usuários da plataforma.</p>
+                </div>
+
+                <div class="admin-user">
+                    <span class="admin-user-avatar" aria-hidden="true">AD</span>
+                    <span class="admin-user-info">
+                        <span class="admin-user-name">Administrador Elos</span>
+                        <span class="admin-user-role">Administrador</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Cards de resumo -->
+            <section aria-label="Resumo dos chamados">
+                <ul class="suporte-kpis">
+                    <li class="suporte-kpi">
+                        <span class="suporte-kpi-label">Total de chamados</span>
+                        <strong class="suporte-kpi-value">5</strong>
+                    </li>
+                    <li class="suporte-kpi suporte-kpi-open">
+                        <span class="suporte-kpi-label">Abertos</span>
+                        <strong class="suporte-kpi-value">3</strong>
+                    </li>
+                    <li class="suporte-kpi suporte-kpi-closed">
+                        <span class="suporte-kpi-label">Encerrados</span>
+                        <strong class="suporte-kpi-value">2</strong>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Área em duas colunas -->
+            <div class="suporte-layout">
+
+                <!-- Coluna esquerda: lista de chamados -->
+                <section class="admin-card suporte-list-card" aria-label="Lista de chamados">
+                    <!-- Pesquisa visual apenas -->
+                    <form class="suporte-search" action="#" method="get" role="search">
+                        <label for="suporte-busca" class="sr-only">Pesquisar chamados</label>
+                        <svg class="suporte-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                        </svg>
+                        <input type="search" id="suporte-busca" name="q" class="suporte-search-input"
+                            placeholder="Buscar por protocolo ou solicitante" autocomplete="off">
+                    </form>
+
+                    <!-- Filtros visuais por situação -->
+                    <div class="suporte-filters" role="group" aria-label="Filtrar chamados por situação">
+                        <button type="button" class="suporte-filter suporte-filter-active" aria-pressed="true">Todos</button>
+                        <button type="button" class="suporte-filter" aria-pressed="false">Abertos</button>
+                        <button type="button" class="suporte-filter" aria-pressed="false">Encerrados</button>
+                    </div>
+
+                    <ul class="suporte-ticket-list">
+                        <li>
+                            <a href="./suporte.html?protocolo=CH-2026-0114" class="suporte-ticket suporte-ticket-active" aria-current="true">
+                                <div class="suporte-ticket-top">
+                                    <span class="suporte-protocol">#CH-2026-0114</span>
+                                    <span class="suporte-status suporte-status-open">Aberto</span>
+                                </div>
+                                <p class="suporte-ticket-user">Ana Beatriz</p>
+                                <div class="suporte-ticket-bottom">
+                                    <span class="suporte-category">Desacordo contratual</span>
+                                    <time class="suporte-date" datetime="2026-12-01">01/12/2026</time>
+                                </div>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="./suporte.html?protocolo=CH-2026-0112" class="suporte-ticket">
+                                <div class="suporte-ticket-top">
+                                    <span class="suporte-protocol">#CH-2026-0112</span>
+                                    <span class="suporte-status suporte-status-open">Aberto</span>
+                                </div>
+                                <p class="suporte-ticket-user">Marcos Costa</p>
+                                <div class="suporte-ticket-bottom">
+                                    <span class="suporte-category">Dúvida técnica</span>
+                                    <time class="suporte-date" datetime="2026-11-30">30/11/2026</time>
+                                </div>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="./suporte.html?protocolo=CH-2026-0109" class="suporte-ticket">
+                                <div class="suporte-ticket-top">
+                                    <span class="suporte-protocol">#CH-2026-0109</span>
+                                    <span class="suporte-status suporte-status-open">Aberto</span>
+                                </div>
+                                <p class="suporte-ticket-user">Juliana Silva</p>
+                                <div class="suporte-ticket-bottom">
+                                    <span class="suporte-category">Denúncia de conduta</span>
+                                    <time class="suporte-date" datetime="2026-11-28">28/11/2026</time>
+                                </div>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="./suporte.html?protocolo=CH-2026-0104" class="suporte-ticket">
+                                <div class="suporte-ticket-top">
+                                    <span class="suporte-protocol">#CH-2026-0104</span>
+                                    <span class="suporte-status suporte-status-closed">Encerrado</span>
+                                </div>
+                                <p class="suporte-ticket-user">Lucas Mendes</p>
+                                <div class="suporte-ticket-bottom">
+                                    <span class="suporte-category">Outros</span>
+                                    <time class="suporte-date" datetime="2026-11-24">24/11/2026</time>
+                                </div>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="./suporte.html?protocolo=CH-2026-0098" class="suporte-ticket">
+                                <div class="suporte-ticket-top">
+                                    <span class="suporte-protocol">#CH-2026-0098</span>
+                                    <span class="suporte-status suporte-status-closed">Encerrado</span>
+                                </div>
+                                <p class="suporte-ticket-user">Rafael Almeida</p>
+                                <div class="suporte-ticket-bottom">
+                                    <span class="suporte-category">Dúvida técnica</span>
+                                    <time class="suporte-date" datetime="2026-11-19">19/11/2026</time>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Coluna direita: detalhes e histórico do chamado selecionado -->
+                <section class="suporte-detail-card" aria-labelledby="chamado-title">
+
+                    <!-- Cabeçalho de detalhes -->
+                    <header class="suporte-detail-header">
+                        <div class="suporte-detail-top">
+                            <div>
+                                <h2 id="chamado-title" class="suporte-detail-title">Chamado #CH-2026-0114</h2>
+                                <p class="suporte-detail-user">Solicitante: <strong>Ana Beatriz</strong></p>
+                            </div>
+                            <span class="suporte-status suporte-status-open">Aberto</span>
+                        </div>
+
+                        <dl class="suporte-detail-meta">
+                            <div>
+                                <dt>Categoria</dt>
+                                <dd>Desacordo contratual</dd>
+                            </div>
+                            <div>
+                                <dt>Aberto em</dt>
+                                <dd><time datetime="2026-12-01">01/12/2026 às 14:18</time></dd>
+                            </div>
+                            <div>
+                                <dt>Contratação associada</dt>
+                                <dd class="suporte-contract-ref">#CT-2026-0042</dd>
+                            </div>
+                        </dl>
+                    </header>
+
+                    <!-- Histórico de mensagens com rolagem interna -->
+                    <div class="suporte-messages" role="log" aria-label="Histórico de mensagens do chamado" tabindex="0">
+
+                        <p class="suporte-date-separator"><time datetime="2026-12-01">1 de dezembro de 2026</time></p>
+
+                        <div class="suporte-message suporte-message-user">
+                            <p class="suporte-bubble">
+                                Olá, equipe de suporte. Preciso de ajuda em relação à contratação #CT-2026-0042. O prazo inicial foi combinado para o dia 10/12, mas houve uma alteração nos materiais e gostaria de confirmar como registrar o novo ajuste no acordo.
+                            </p>
+                            <p class="suporte-time">Ana Beatriz • <time datetime="2026-12-01T14:18">14:18</time></p>
+                        </div>
+
+                        <div class="suporte-message suporte-message-admin">
+                            <p class="suporte-bubble">
+                                Olá, Ana Beatriz! Recebemos o seu chamado e já verificamos a contratação #CT-2026-0042. Você e o prestador já formalizaram a nova lista de materiais no chat interno da contratação?
+                            </p>
+                            <p class="suporte-time">Administrador Elos • <time datetime="2026-12-01T14:42">14:42</time></p>
+                        </div>
+
+                        <div class="suporte-message suporte-message-user">
+                            <p class="suporte-bubble">
+                                Sim, o orçamento atualizado foi enviado por lá hoje cedo e eu já confirmei o recebimento. Só queremos ter certeza de que o prazo e o valor permanecem registrados corretamente.
+                            </p>
+                            <p class="suporte-time">Ana Beatriz • <time datetime="2026-12-01T15:05">15:05</time></p>
+                        </div>
+
+                        <p class="suporte-date-separator"><time datetime="2026-12-02">2 de dezembro de 2026</time></p>
+
+                        <div class="suporte-message suporte-message-admin">
+                            <p class="suporte-bubble">
+                                Perfeito! Como a confirmação está registrada no histórico da contratação, o acordo segue válido com os termos combinados. Caso precise de mais algum auxílio, pode responder por aqui.
+                            </p>
+                            <p class="suporte-time">Administrador Elos • <time datetime="2026-12-02T09:10">09:10</time></p>
+                        </div>
+
+                    </div>
+
+                    <!-- Formulário de resposta -->
+                    <form class="suporte-reply-form" action="#" method="post">
+                        <label for="suporte-resposta" class="sr-only">Escreva sua resposta ao chamado</label>
+                        <textarea
+                            id="suporte-resposta"
+                            name="mensagem"
+                            class="suporte-textarea"
+                            rows="3"
+                            maxlength="2000"
+                            placeholder="Digite sua resposta ao solicitante (máx. 2000 caracteres)..."
+                            required
+                        ></textarea>
+
+                        <div class="suporte-reply-actions">
+                            <span class="suporte-char-hint">Limite de 2000 caracteres</span>
+                            <div class="suporte-reply-buttons">
+                                <button type="button" class="btn suporte-close-button">Encerrar chamado</button>
+                                <button type="submit" class="btn btn-primary">Enviar resposta</button>
+                            </div>
+                        </div>
+                    </form>
+
+                </section>
+
+            </div>
+
+        </main>
+    </div>
+
+</body>
+
+</html>

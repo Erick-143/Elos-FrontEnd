@@ -284,7 +284,7 @@ main {
     flex: 1;
     max-width: 900px;
     margin: 0 auto;
-    padding: 0 24px 60px;
+    padding: 40px 24px 60px;
     width: 100%;
 }
 
@@ -354,7 +354,15 @@ label {
     box-shadow: 0 0 0 3px rgba(128, 41, 125, 0.1);
 }
 
-/* Radio Buttons */
+/* Radio Buttons e alternância visual PF / PJ via CSS */
+.perfil-radio-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
 .radio-group { display: flex; gap: 16px; }
 
 .radio-label {
@@ -373,10 +381,36 @@ label {
 
 .radio-label input { display: none; }
 
-.radio-label.active {
+.radio-label.active,
+#tipo-pf:checked ~ .form-group .radio-label[for="tipo-pf"],
+#tipo-pj:checked ~ .form-group .radio-label[for="tipo-pj"] {
     border-color: var(--cor-secundaria);
     background-color: rgba(128, 41, 125, 0.05);
     color: var(--cor-secundaria);
+}
+
+#tipo-pf:focus-visible ~ .form-group .radio-label[for="tipo-pf"],
+#tipo-pj:focus-visible ~ .form-group .radio-label[for="tipo-pj"] {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 2px;
+}
+
+.perfil-pf-only,
+.perfil-pj-only {
+    display: none;
+}
+
+#tipo-pf:checked ~ .perfil-pf-only {
+    display: block;
+}
+
+#tipo-pj:checked ~ .perfil-pj-only {
+    display: block;
+}
+
+.label-optional {
+    font-weight: 400;
+    color: var(--cor-texto-secundario);
 }
 
 /* =========================================
@@ -411,7 +445,13 @@ label {
     cursor: pointer;
 }
 
-.upload-icon { font-size: 24px; margin-bottom: 8px; }
+.upload-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cor-secundaria);
+    margin-bottom: 10px;
+}
 .upload-text { font-size: 14px; color: var(--cor-texto-secundario); }
 .upload-text strong { color: var(--cor-secundaria); }
 

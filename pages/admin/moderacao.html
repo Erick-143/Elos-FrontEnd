@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Moderação | Painel Administrativo Elos</title>
+
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/admin/admin.css">
+    <link rel="stylesheet" href="../../css/admin/moderacao.css">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-layout">
+
+        <!-- ========== MENU LATERAL ========== -->
+        <aside class="admin-sidebar">
+            <div class="admin-brand">
+                <a href="./dashboard.html" class="admin-logo" aria-label="Elos - Painel administrativo">
+                    <span class="admin-logo-icon">
+                        <img src="../../assets/images/logos/logo.png" alt="" class="admin-logo-img">
+                    </span>
+                    <span class="admin-logo-text">ELOS</span>
+                </a>
+                <span class="admin-badge">Painel Administrativo</span>
+            </div>
+
+            <nav class="admin-nav" aria-label="Navegação administrativa">
+                <ul class="admin-nav-list">
+                    <li>
+                        <a href="./dashboard.html" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                                <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                                <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                                <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+                            </svg>
+                            Visão geral
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./prestadores.html" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            Prestadores
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./documentos.html" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="8" y1="13" x2="16" y2="13"></line>
+                                <line x1="8" y1="17" x2="14" y2="17"></line>
+                            </svg>
+                            Documentos
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./categorias.html" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                            </svg>
+                            Categorias
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./suporte.html" class="admin-nav-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            Suporte
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./moderacao.html" class="admin-nav-link" aria-current="page">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                            Moderação
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Saída visual apenas; autenticação real ainda não implementada -->
+            <a href="../login.html" class="admin-logout">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Sair
+            </a>
+        </aside>
+
+        <!-- ========== ÁREA PRINCIPAL ========== -->
+        <main class="admin-main">
+
+            <div class="admin-topbar">
+                <div>
+                    <h1 class="admin-title">Moderação</h1>
+                    <p class="admin-subtitle">Gerencie contas, avaliações e consulte o histórico de ações administrativas.</p>
+                </div>
+
+                <div class="admin-user">
+                    <span class="admin-user-avatar" aria-hidden="true">AD</span>
+                    <span class="admin-user-info">
+                        <span class="admin-user-name">Administrador Elos</span>
+                        <span class="admin-user-role">Administrador</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Abas com radio buttons e CSS puro -->
+            <div class="moderacao-tabs">
+                <input type="radio" id="tab-contas" name="moderacao-tab" class="moderacao-tab-input" checked>
+                <input type="radio" id="tab-avaliacoes" name="moderacao-tab" class="moderacao-tab-input">
+                <input type="radio" id="tab-historico" name="moderacao-tab" class="moderacao-tab-input">
+
+                <div class="moderacao-tab-nav" role="tablist" aria-label="Seções de moderação">
+                    <label for="tab-contas" class="moderacao-tab-label" role="tab">Moderação de contas</label>
+                    <label for="tab-avaliacoes" class="moderacao-tab-label" role="tab">Moderação de avaliações</label>
+                    <label for="tab-historico" class="moderacao-tab-label" role="tab">Histórico de moderação</label>
+                </div>
+
+                <!-- ========== ABA 1: MODERAÇÃO DE CONTAS ========== -->
+                <section id="panel-contas" class="moderacao-panel" aria-labelledby="contas-title">
+                    <div class="moderacao-grid">
+
+                        <!-- Busca e dados ilustrativos da conta -->
+                        <div class="admin-card">
+                            <h2 id="contas-title" class="admin-section-title">Identificar conta</h2>
+                            <p class="moderacao-note">Informe o identificador do usuário para consultar a situação atual da conta.</p>
+
+                            <form class="moderacao-lookup" action="#" method="get">
+                                <label for="usuario-id" class="moderacao-label">Identificador do usuário</label>
+                                <div class="moderacao-lookup-row">
+                                    <input type="text" id="usuario-id" name="usuarioId" class="moderacao-input"
+                                        value="USR-0412" placeholder="Ex.: USR-0412" required>
+                                    <button type="submit" class="btn btn-outline moderacao-lookup-btn">Consultar</button>
+                                </div>
+                            </form>
+
+                            <div class="moderacao-preview">
+                                <div class="moderacao-preview-top">
+                                    <div class="moderacao-preview-user">
+                                        <span class="moderacao-avatar" aria-hidden="true">CP</span>
+                                        <div>
+                                            <h3 class="moderacao-preview-name">Carlos Pereira</h3>
+                                            <p class="moderacao-preview-sub">carlos.pereira@email.com</p>
+                                        </div>
+                                    </div>
+                                    <span class="moderacao-status moderacao-status-active">Ativa</span>
+                                </div>
+
+                                <dl class="moderacao-preview-data">
+                                    <div>
+                                        <dt>Identificador</dt>
+                                        <dd>USR-0412</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Perfil</dt>
+                                        <dd>Prestador (PF)</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Cadastro</dt>
+                                        <dd><time datetime="2026-08-14">14/08/2026</time></dd>
+                                    </div>
+                                </dl>
+                            </div>
+                        </div>
+
+                        <!-- Ação sobre a conta -->
+                        <form class="admin-card moderacao-form" action="#" method="post">
+                            <h2 class="admin-section-title">Aplicar ação na conta</h2>
+
+                            <fieldset class="moderacao-action-group">
+                                <legend class="moderacao-label">Selecione a ação</legend>
+
+                                <div class="moderacao-action-options moderacao-action-options-3">
+                                    <div class="moderacao-option">
+                                        <input type="radio" id="acao-suspender" name="acaoConta" value="SUSPENDER"
+                                            class="moderacao-option-input" checked>
+                                        <label for="acao-suspender" class="moderacao-option-label moderacao-option-warn">
+                                            <strong>Suspender</strong>
+                                            <span>Bloqueio temporário de acesso</span>
+                                        </label>
+                                    </div>
+
+                                    <div class="moderacao-option">
+                                        <input type="radio" id="acao-banir" name="acaoConta" value="BANIR"
+                                            class="moderacao-option-input">
+                                        <label for="acao-banir" class="moderacao-option-label moderacao-option-danger">
+                                            <strong>Banir</strong>
+                                            <span>Ação restritiva severa</span>
+                                        </label>
+                                    </div>
+
+                                    <div class="moderacao-option">
+                                        <input type="radio" id="acao-reativar" name="acaoConta" value="REATIVAR"
+                                            class="moderacao-option-input">
+                                        <label for="acao-reativar" class="moderacao-option-label moderacao-option-success">
+                                            <strong>Reativar</strong>
+                                            <span>Restaura o acesso à conta</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <p class="moderacao-danger-alert" role="note">
+                                Atenção: o banimento impede o acesso do usuário à plataforma. Registre a justificativa detalhada antes de confirmar.
+                            </p>
+
+                            <div class="moderacao-field">
+                                <label for="justificativa-conta" class="moderacao-label">Justificativa obrigatória</label>
+                                <textarea
+                                    id="justificativa-conta"
+                                    name="justificativa"
+                                    class="moderacao-textarea"
+                                    rows="4"
+                                    maxlength="500"
+                                    placeholder="Descreva o motivo da ação de moderação (máx. 500 caracteres)..."
+                                    required
+                                ></textarea>
+                                <span class="moderacao-hint">Máximo de 500 caracteres</span>
+                            </div>
+
+                            <div class="moderacao-field">
+                                <label for="chamado-conta" class="moderacao-label">
+                                    Chamado associado <span class="moderacao-optional">(opcional)</span>
+                                </label>
+                                <input type="text" id="chamado-conta" name="chamadoId" class="moderacao-input"
+                                    placeholder="Ex.: CH-2026-0109">
+                            </div>
+
+                            <button type="submit" class="btn btn-primary moderacao-submit">Confirmar ação</button>
+                        </form>
+
+                    </div>
+                </section>
+
+                <!-- ========== ABA 2: MODERAÇÃO DE AVALIAÇÕES ========== -->
+                <section id="panel-avaliacoes" class="moderacao-panel" aria-labelledby="avaliacoes-title">
+                    <div class="moderacao-grid">
+
+                        <!-- Busca e dados ilustrativos da avaliação -->
+                        <div class="admin-card">
+                            <h2 id="avaliacoes-title" class="admin-section-title">Identificar avaliação</h2>
+                            <p class="moderacao-note">Informe o identificador da avaliação para visualizar seu conteúdo e situação.</p>
+
+                            <form class="moderacao-lookup" action="#" method="get">
+                                <label for="avaliacao-id" class="moderacao-label">Identificador da avaliação</label>
+                                <div class="moderacao-lookup-row">
+                                    <input type="text" id="avaliacao-id" name="avaliacaoId" class="moderacao-input"
+                                        value="AVL-0218" placeholder="Ex.: AVL-0218" required>
+                                    <button type="submit" class="btn btn-outline moderacao-lookup-btn">Consultar</button>
+                                </div>
+                            </form>
+
+                            <div class="moderacao-preview">
+                                <div class="moderacao-preview-top">
+                                    <div>
+                                        <p class="moderacao-eval-id">Avaliação #AVL-0218</p>
+                                        <p class="moderacao-eval-rating" aria-label="Nota 2 de 5 estrelas">
+                                            <span class="moderacao-stars" aria-hidden="true">&#9733;&#9733;&#9734;&#9734;&#9734;</span>
+                                            <strong>2,0 / 5</strong>
+                                        </p>
+                                    </div>
+                                    <span class="moderacao-status moderacao-status-active">Visível</span>
+                                </div>
+
+                                <blockquote class="moderacao-eval-comment">
+                                    "Comentário ilustrativo sinalizado por conter linguagem inadequada fora das diretrizes da plataforma."
+                                </blockquote>
+
+                                <dl class="moderacao-preview-data">
+                                    <div>
+                                        <dt>Autor</dt>
+                                        <dd>Ana Beatriz</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Contratação</dt>
+                                        <dd>#CT-2026-0042</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Publicada em</dt>
+                                        <dd><time datetime="2026-11-29">29/11/2026</time></dd>
+                                    </div>
+                                </dl>
+                            </div>
+                        </div>
+
+                        <!-- Ação sobre a avaliação -->
+                        <form class="admin-card moderacao-form" action="#" method="post">
+                            <h2 class="admin-section-title">Aplicar ação na avaliação</h2>
+
+                            <fieldset class="moderacao-action-group">
+                                <legend class="moderacao-label">Selecione a ação</legend>
+
+                                <div class="moderacao-action-options moderacao-action-options-2">
+                                    <div class="moderacao-option">
+                                        <input type="radio" id="acao-ocultar" name="acaoAvaliacao" value="OCULTAR"
+                                            class="moderacao-option-input" checked>
+                                        <label for="acao-ocultar" class="moderacao-option-label moderacao-option-warn">
+                                            <strong>Ocultar avaliação</strong>
+                                            <span>Remove da exibição pública sem excluir</span>
+                                        </label>
+                                    </div>
+
+                                    <div class="moderacao-option">
+                                        <input type="radio" id="acao-restaurar" name="acaoAvaliacao" value="RESTAURAR"
+                                            class="moderacao-option-input">
+                                        <label for="acao-restaurar" class="moderacao-option-label moderacao-option-success">
+                                            <strong>Restaurar avaliação</strong>
+                                            <span>Torna a avaliação visível novamente</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <div class="moderacao-field">
+                                <label for="justificativa-avaliacao" class="moderacao-label">Justificativa obrigatória</label>
+                                <textarea
+                                    id="justificativa-avaliacao"
+                                    name="justificativa"
+                                    class="moderacao-textarea"
+                                    rows="4"
+                                    maxlength="500"
+                                    placeholder="Descreva o motivo da moderação da avaliação (máx. 500 caracteres)..."
+                                    required
+                                ></textarea>
+                                <span class="moderacao-hint">Máximo de 500 caracteres</span>
+                            </div>
+
+                            <div class="moderacao-field">
+                                <label for="chamado-avaliacao" class="moderacao-label">
+                                    Chamado associado <span class="moderacao-optional">(opcional)</span>
+                                </label>
+                                <input type="text" id="chamado-avaliacao" name="chamadoId" class="moderacao-input"
+                                    placeholder="Ex.: CH-2026-0109">
+                            </div>
+
+                            <button type="submit" class="btn btn-primary moderacao-submit">Confirmar ação</button>
+                        </form>
+
+                    </div>
+                </section>
+
+                <!-- ========== ABA 3: HISTÓRICO DE MODERAÇÃO ========== -->
+                <section id="panel-historico" class="moderacao-panel" aria-labelledby="historico-title">
+                    <div class="admin-card">
+                        <h2 id="historico-title" class="admin-section-title moderacao-history-title">Histórico de ações de moderação</h2>
+
+                        <div class="moderacao-table-wrapper">
+                            <table class="moderacao-table">
+                                <caption class="sr-only">Histórico ilustrativo de ações de moderação realizadas na plataforma</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">ID</th>
+                                        <th scope="col">Administrador</th>
+                                        <th scope="col">Alvo</th>
+                                        <th scope="col">Ação</th>
+                                        <th scope="col">Justificativa</th>
+                                        <th scope="col">Chamado</th>
+                                        <th scope="col">Data e horário</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td data-label="ID"><span class="moderacao-id">MOD-0095</span></td>
+                                        <td data-label="Administrador">Administrador Elos</td>
+                                        <td data-label="Alvo">USR-0412 (Carlos Pereira)</td>
+                                        <td data-label="Ação"><span class="moderacao-action-badge moderacao-badge-warn">Suspensão</span></td>
+                                        <td data-label="Justificativa">Descumprimento reiterado de prazos combinados em chat.</td>
+                                        <td data-label="Chamado">#CH-2026-0109</td>
+                                        <td data-label="Data e horário"><time datetime="2026-12-01T16:40">01/12/2026 16:40</time></td>
+                                    </tr>
+                                    <tr>
+                                        <td data-label="ID"><span class="moderacao-id">MOD-0094</span></td>
+                                        <td data-label="Administrador">Administrador Elos</td>
+                                        <td data-label="Alvo">AVL-0218 (Avaliação)</td>
+                                        <td data-label="Ação"><span class="moderacao-action-badge moderacao-badge-warn">Ocultação de avaliação</span></td>
+                                        <td data-label="Justificativa">Comentário continha termos ofensivos em desacordo com as diretrizes.</td>
+                                        <td data-label="Chamado">#CH-2026-0107</td>
+                                        <td data-label="Data e horário"><time datetime="2026-11-30T11:15">30/11/2026 11:15</time></td>
+                                    </tr>
+                                    <tr>
+                                        <td data-label="ID"><span class="moderacao-id">MOD-0093</span></td>
+                                        <td data-label="Administrador">Administrador Elos</td>
+                                        <td data-label="Alvo">USR-0388 (Roberto Dias)</td>
+                                        <td data-label="Ação"><span class="moderacao-action-badge moderacao-badge-danger">Banimento</span></td>
+                                        <td data-label="Justificativa">Envio de documentos adulterados durante a verificação cadastral.</td>
+                                        <td data-label="Chamado">—</td>
+                                        <td data-label="Data e horário"><time datetime="2026-11-28T09:32">28/11/2026 09:32</time></td>
+                                    </tr>
+                                    <tr>
+                                        <td data-label="ID"><span class="moderacao-id">MOD-0092</span></td>
+                                        <td data-label="Administrador">Administrador Elos</td>
+                                        <td data-label="Alvo">AVL-0194 (Avaliação)</td>
+                                        <td data-label="Ação"><span class="moderacao-action-badge moderacao-badge-success">Restauração de avaliação</span></td>
+                                        <td data-label="Justificativa">Após revisão, confirmou-se que o relato estava dentro das regras.</td>
+                                        <td data-label="Chamado">#CH-2026-0101</td>
+                                        <td data-label="Data e horário"><time datetime="2026-11-25T15:08">25/11/2026 15:08</time></td>
+                                    </tr>
+                                    <tr>
+                                        <td data-label="ID"><span class="moderacao-id">MOD-0091</span></td>
+                                        <td data-label="Administrador">Administrador Elos</td>
+                                        <td data-label="Alvo">USR-0351 (Fernanda Lima)</td>
+                                        <td data-label="Ação"><span class="moderacao-action-badge moderacao-badge-success">Reativação</span></td>
+                                        <td data-label="Justificativa">Pendências regularizadas e encerramento do período de suspensão.</td>
+                                        <td data-label="Chamado">#CH-2026-0096</td>
+                                        <td data-label="Data e horário"><time datetime="2026-11-21T10:20">21/11/2026 10:20</time></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+
+</html>

@@ -25,64 +25,100 @@
 
     <main>
         <h1 class="page-title">Seja um Prestador Elos</h1>
-        <p class="page-subtitle">Preencha os dados abaixo e envie seus documentos para análise. Nossa equipe avaliará seu perfil em até 48 horas.</p>
+        <p class="page-subtitle">Preencha os dados abaixo e envie seus documentos para análise. Após o envio, você poderá acompanhar a situação da sua candidatura na plataforma.</p>
 
         <div class="form-card">
             <form id="form-candidatura">
+                <input type="radio" id="tipo-pf" name="tipoPrestador" value="PF" class="perfil-radio-input" checked>
+                <input type="radio" id="tipo-pj" name="tipoPrestador" value="PJ" class="perfil-radio-input">
 
                 <!-- SEÇÃO 1: TIPO DE PERFIL -->
                 <h2 class="section-title">1. Tipo de Perfil</h2>
                 <div class="form-group">
                     <div class="radio-group">
-                        <label class="radio-label active" id="label-pf">
-                            <input type="radio" name="tipoPrestador" value="PF" checked>
+                        <label for="tipo-pf" class="radio-label" id="label-pf">
                             Pessoa Física (PF)
                         </label>
-                        <label class="radio-label" id="label-pj">
-                            <input type="radio" name="tipoPrestador" value="PJ">
+                        <label for="tipo-pj" class="radio-label" id="label-pj">
                             Pessoa Jurídica (PJ)
                         </label>
                     </div>
                 </div>
 
-                <!-- SEÇÃO 2: DADOS PESSOAIS -->
+                <!-- SEÇÃO 2: DADOS CADASTRAIS -->
                 <h2 class="section-title margin-top-lg">2. Dados Cadastrais</h2>
+                <p class="subtitle-docs">
+                    A candidatura será vinculada ao nome já informado no seu cadastro.
+                </p>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="nome">Nome Completo / Razão Social</label>
-                        <input type="text" id="nome" class="input-control" placeholder="Seu nome" required>
-                    </div>
+                <!-- Campo CPF (Pessoa Física) -->
+                <div class="form-group perfil-pf-only" id="container-cpf">
+                    <label for="cpf">CPF</label>
+                    <input
+                        type="text"
+                        id="cpf"
+                        name="cpf"
+                        class="input-control"
+                        placeholder="000.000.000-00"
+                        maxlength="14"
+                        inputmode="numeric"
+                        pattern="^\d{3}\.?\d{3}\.?\d{3}-?\d{2}$"
+                        title="Informe um CPF válido com 11 dígitos"
+                    >
+                </div>
 
-                    <!-- Campo CPF/CNPJ -->
-                    <div class="form-group" id="container-documento">
-                        <label for="documento" id="label-documento">CPF</label>
-                        <input type="text" id="documento" class="input-control" placeholder="000.000.000-00" required>
-                    </div>
+                <!-- Campo CNPJ (Pessoa Jurídica) -->
+                <div class="form-group perfil-pj-only" id="container-cnpj">
+                    <label for="cnpj">CNPJ</label>
+                    <input
+                        type="text"
+                        id="cnpj"
+                        name="cnpj"
+                        class="input-control"
+                        placeholder="00.000.000/0000-00"
+                        maxlength="18"
+                        inputmode="numeric"
+                        pattern="^\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}$"
+                        title="Informe um CNPJ válido com 14 dígitos"
+                    >
                 </div>
 
                 <!-- SEÇÃO 3: DOCUMENTOS -->
                 <h2 class="section-title margin-top-lg">3. Documentos para Análise</h2>
                 <p class="subtitle-docs">
-                    Envie arquivos em PDF, JPG ou PNG (Máx. 5MB por arquivo).
+                    Envie arquivos nos formatos PDF, JPEG ou PNG.
                 </p>
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Documento de Identidade (RG/CNH)</label>
+                        <label for="file-identidade">Documento de Identidade (RG/CNH)</label>
                         <div class="upload-area" id="drop-identidade">
-                            <input type="file" accept=".pdf,.jpg,.jpeg,.png" id="file-identidade" required>
-                            <div class="upload-icon">📄</div>
+                            <input type="file" accept=".pdf,.jpg,.jpeg,.png" id="file-identidade" name="identidade" required>
+                            <div class="upload-icon" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="8" y1="13" x2="16" y2="13"></line>
+                                    <line x1="8" y1="17" x2="14" y2="17"></line>
+                                </svg>
+                            </div>
                             <div class="upload-text">Arraste ou <strong>clique para enviar</strong></div>
                             <span class="file-name" id="name-identidade"></span>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>Comprovante de Residência</label>
+                        <label for="file-residencia">Comprovante de Residência</label>
                         <div class="upload-area" id="drop-residencia">
-                            <input type="file" accept=".pdf,.jpg,.jpeg,.png" id="file-residencia" required>
-                            <div class="upload-icon">🏠</div>
+                            <input type="file" accept=".pdf,.jpg,.jpeg,.png" id="file-residencia" name="comprovanteResidencia" required>
+                            <div class="upload-icon" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                                </svg>
+                            </div>
                             <div class="upload-text">Arraste ou <strong>clique para enviar</strong></div>
                             <span class="file-name" id="name-residencia"></span>
                         </div>
@@ -90,13 +126,37 @@
                 </div>
 
                 <!-- Campo exclusivo PJ -->
-                <div class="form-group hidden" id="container-cnpj-file">
-                    <label>Cartão CNPJ</label>
+                <div class="form-group perfil-pj-only" id="container-cnpj-file">
+                    <label for="file-cnpj">Cartão CNPJ</label>
                     <div class="upload-area" id="drop-cnpj">
-                        <input type="file" accept=".pdf,.jpg,.jpeg,.png" id="file-cnpj">
-                        <div class="upload-icon">🏢</div>
+                        <input type="file" accept=".pdf,.jpg,.jpeg,.png" id="file-cnpj" name="cartaoCnpj">
+                        <div class="upload-icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                                <path d="M9 22V12h6v10"></path>
+                                <path d="M8 8h.01M12 8h.01M16 8h.01"></path>
+                            </svg>
+                        </div>
                         <div class="upload-text">Arraste ou <strong>clique para enviar</strong></div>
                         <span class="file-name" id="name-cnpj"></span>
+                    </div>
+                </div>
+
+                <!-- Campo opcional para PF e PJ -->
+                <div class="form-group" id="container-certificacao-file">
+                    <label for="file-certificacao">Certificação Profissional <span class="label-optional">(opcional)</span></label>
+                    <div class="upload-area" id="drop-certificacao">
+                        <input type="file" accept=".pdf,.jpg,.jpeg,.png" id="file-certificacao" name="certificacao">
+                        <div class="upload-icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="8" r="6"></circle>
+                                <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+                            </svg>
+                        </div>
+                        <div class="upload-text">Arraste ou <strong>clique para enviar</strong></div>
+                        <span class="file-name" id="name-certificacao"></span>
                     </div>
                 </div>
 
@@ -134,7 +194,7 @@
                     <li class="footer-social-item">
                         <!-- TODO: Link oficial do X (Twitter) da Elos -->
                         <a href="#" class="footer-social-link" aria-label="X da Elos">
-                            <img src="/assets/icons/twitter.png" alt="X" class="footer-social-icon">
+                            <img src="../assets/icons/twitter.png" alt="X" class="footer-social-icon">
                         </a>
                     </li>
                     <li class="footer-social-item">

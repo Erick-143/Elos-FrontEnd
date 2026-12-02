@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Minha Candidatura | Elos</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/contratacoes.css">
+    <link rel="stylesheet" href="../css/documentos.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-container">
+            <a href="../index.html" class="header-logo" aria-label="Elos - Ir para a página inicial">
+                <span class="header-logo-icon">
+                    <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="header-logo-img">
+                </span>
+                <span class="header-logo-text">ELOS</span>
+            </a>
+
+            <nav class="header-nav" aria-label="Navegação principal">
+                <ul class="header-nav-list">
+                    <li class="header-nav-item">
+                        <a href="./vitrine.html" class="header-nav-link">Buscar Profissionais</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="./contratacoes.html" class="header-nav-link">Minhas Contratações</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="../index.html#como-funciona" class="header-nav-link">Como Funciona</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Área do usuário autenticado (visual apenas; autenticação real ainda não implementada) -->
+            <div class="header-actions contratacoes-user">
+                <button type="button" class="contratacoes-icon-button" aria-label="Notificações (1 nova)">
+                    <img src="../assets/icons/sino.png" alt="" class="contratacoes-icon-img">
+                </button>
+                <a href="./perfil.html" class="contratacoes-profile" aria-label="Meu perfil">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="contratacoes-main docs-main">
+        <div class="container">
+
+            <a href="../index.html" class="docs-back">
+                <span aria-hidden="true">&larr;</span> Voltar para a página inicial
+            </a>
+
+            <div class="contratacoes-heading docs-heading">
+                <h1 class="contratacoes-title">Minha candidatura</h1>
+                <p class="contratacoes-subtitle">
+                    Acompanhe a situação da sua candidatura de prestador e o andamento da verificação dos seus documentos.
+                </p>
+            </div>
+
+            <!-- =====================================================
+                 SITUAÇÃO GERAL DA CANDIDATURA
+                 Estado inicial exibido: PENDENTE.
+                 Os blocos APROVADO e REJEITADO estão preparados abaixo
+                 com a classe .hidden para reutilização futura.
+            ====================================================== -->
+
+            <!-- Estado: PENDENTE (exibido inicialmente) -->
+            <section class="docs-card docs-status-card docs-status-card-pending" data-status="PENDENTE"
+                aria-labelledby="status-pendente-title">
+                <div class="docs-status-header">
+                    <div>
+                        <h2 id="status-pendente-title" class="docs-status-title">Candidatura em análise</h2>
+                        <p class="docs-status-text">
+                            Sua candidatura está em análise pela equipe da Elos. Acompanhe o andamento dos documentos abaixo e envie documentos complementares caso necessário.
+                        </p>
+                    </div>
+                    <span class="docs-badge docs-badge-pending">Pendente</span>
+                </div>
+
+                <dl class="docs-meta">
+                    <div>
+                        <dt>Identificador</dt>
+                        <dd class="docs-id">PRE-0103</dd>
+                    </div>
+                    <div>
+                        <dt>Tipo de prestador</dt>
+                        <dd>Pessoa Jurídica (PJ)</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <!-- Estado reutilizável: APROVADO (oculto inicialmente) -->
+            <section class="docs-card docs-status-card docs-status-card-approved hidden" data-status="APROVADO"
+                aria-labelledby="status-aprovado-title">
+                <div class="docs-status-header">
+                    <div>
+                        <h2 id="status-aprovado-title" class="docs-status-title">Candidatura aprovada</h2>
+                        <p class="docs-status-text">
+                            Sua candidatura foi aprovada. Você já pode acessar a área do prestador para configurar seus serviços na plataforma.
+                        </p>
+                    </div>
+                    <span class="docs-badge docs-badge-approved">Aprovado</span>
+                </div>
+
+                <div class="docs-status-footer">
+                    <dl class="docs-meta">
+                        <div>
+                            <dt>Identificador</dt>
+                            <dd class="docs-id">PRE-0103</dd>
+                        </div>
+                        <div>
+                            <dt>Tipo de prestador</dt>
+                            <dd>Pessoa Jurídica (PJ)</dd>
+                        </div>
+                    </dl>
+                    <a href="./prestador.html" class="btn btn-primary">Ir para área do prestador</a>
+                </div>
+            </section>
+
+            <!-- Estado reutilizável: REJEITADO (oculto inicialmente) -->
+            <section class="docs-card docs-status-card docs-status-card-rejected hidden" data-status="REJEITADO"
+                aria-labelledby="status-rejeitado-title">
+                <div class="docs-status-header">
+                    <div>
+                        <h2 id="status-rejeitado-title" class="docs-status-title">Candidatura rejeitada</h2>
+                        <p class="docs-status-text">
+                            Sua candidatura não foi aprovada nesta avaliação. Revise os documentos enviados e realize uma nova candidatura quando desejar.
+                        </p>
+                    </div>
+                    <span class="docs-badge docs-badge-rejected">Rejeitado</span>
+                </div>
+
+                <div class="docs-status-footer">
+                    <dl class="docs-meta">
+                        <div>
+                            <dt>Identificador</dt>
+                            <dd class="docs-id">PRE-0103</dd>
+                        </div>
+                        <div>
+                            <dt>Tipo de prestador</dt>
+                            <dd>Pessoa Jurídica (PJ)</dd>
+                        </div>
+                    </dl>
+                    <a href="./candidatura.html" class="btn btn-primary">Enviar nova candidatura</a>
+                </div>
+            </section>
+
+            <div class="docs-layout">
+
+                <!-- Lista de documentos enviados (dados fictícios) -->
+                <section class="docs-card" aria-labelledby="enviados-title">
+                    <h2 id="enviados-title" class="docs-card-title">Documentos enviados</h2>
+
+                    <ul class="docs-list">
+                        <li class="docs-item docs-item-approved">
+                            <span class="docs-item-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="8" y1="13" x2="16" y2="13"></line>
+                                    <line x1="8" y1="17" x2="14" y2="17"></line>
+                                </svg>
+                            </span>
+                            <div class="docs-item-info">
+                                <h3 class="docs-item-name">Documento de identidade (CNH)</h3>
+                                <p class="docs-item-meta">
+                                    <code class="docs-item-type">IDENTIDADE</code>
+                                    <span>Enviado em <time datetime="2026-11-28">28/11/2026</time></span>
+                                </p>
+                            </div>
+                            <span class="docs-badge docs-badge-approved">Aprovado</span>
+                        </li>
+
+                        <li class="docs-item docs-item-pending">
+                            <span class="docs-item-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                                </svg>
+                            </span>
+                            <div class="docs-item-info">
+                                <h3 class="docs-item-name">Comprovante de residência</h3>
+                                <p class="docs-item-meta">
+                                    <code class="docs-item-type">COMPROVANTE_RESIDENCIA</code>
+                                    <span>Enviado em <time datetime="2026-11-28">28/11/2026</time></span>
+                                </p>
+                            </div>
+                            <span class="docs-badge docs-badge-pending">Pendente</span>
+                        </li>
+
+                        <li class="docs-item docs-item-approved">
+                            <span class="docs-item-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                                    <path d="M9 22V12h6v10"></path>
+                                    <path d="M8 8h.01M12 8h.01M16 8h.01"></path>
+                                </svg>
+                            </span>
+                            <div class="docs-item-info">
+                                <h3 class="docs-item-name">Cartão CNPJ</h3>
+                                <p class="docs-item-meta">
+                                    <code class="docs-item-type">CNPJ</code>
+                                    <span>Enviado em <time datetime="2026-11-29">29/11/2026</time></span>
+                                </p>
+                            </div>
+                            <span class="docs-badge docs-badge-approved">Aprovado</span>
+                        </li>
+
+                        <li class="docs-item docs-item-rejected">
+                            <span class="docs-item-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="8" r="6"></circle>
+                                    <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+                                </svg>
+                            </span>
+                            <div class="docs-item-info">
+                                <h3 class="docs-item-name">Certificação profissional</h3>
+                                <p class="docs-item-meta">
+                                    <code class="docs-item-type">CERTIFICACAO</code>
+                                    <span>Enviado em <time datetime="2026-11-30">30/11/2026</time></span>
+                                </p>
+                            </div>
+                            <span class="docs-badge docs-badge-rejected">Rejeitado</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Área de envio de documentos complementares (ativa no estado PENDENTE) -->
+                <aside class="docs-card docs-upload-card" aria-labelledby="upload-title">
+                    <h2 id="upload-title" class="docs-card-title">Enviar documento complementar</h2>
+                    <p class="docs-upload-note">
+                        Envie um novo arquivo ou substitua um documento rejeitado nos formatos PDF, JPEG ou PNG.
+                    </p>
+
+                    <form class="docs-upload-form" action="#" method="post">
+                        <div class="docs-field">
+                            <label for="tipo-documento" class="docs-label">Tipo de documento</label>
+                            <select id="tipo-documento" name="tipoDocumento" class="docs-select" required>
+                                <option value="">Selecione o tipo</option>
+                                <option value="IDENTIDADE">Identidade (IDENTIDADE)</option>
+                                <option value="COMPROVANTE_RESIDENCIA">Comprovante de residência (COMPROVANTE_RESIDENCIA)</option>
+                                <option value="CNPJ">Cartão CNPJ (CNPJ)</option>
+                                <option value="CERTIFICACAO">Certificação profissional (CERTIFICACAO)</option>
+                            </select>
+                        </div>
+
+                        <div class="docs-field">
+                            <label for="arquivo-complementar" class="docs-label">Arquivo do documento</label>
+                            <div class="docs-dropzone">
+                                <input type="file" id="arquivo-complementar" name="arquivo"
+                                    accept=".pdf,.jpg,.jpeg,.png" class="docs-file-input" required>
+                                <span class="docs-dropzone-icon" aria-hidden="true">
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="17 8 12 3 7 8"></polyline>
+                                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                                    </svg>
+                                </span>
+                                <span class="docs-dropzone-text">Arraste ou <strong>clique para selecionar</strong></span>
+                                <span class="docs-dropzone-hint">PDF, JPEG ou PNG</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary docs-submit">Enviar documento</button>
+                    </form>
+                </aside>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="footer-logo" aria-label="Elos - Ir para a página inicial">
+                    <span class="footer-logo-icon">
+                        <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="footer-logo-img">
+                    </span>
+                    <span class="footer-logo-text">ELOS</span>
+                </a>
+                <span class="footer-divider" aria-hidden="true"></span>
+                <p class="footer-text">ELOS - Conectando profissionais e clientes</p>
+            </div>
+
+            <nav class="footer-social" aria-label="Redes sociais">
+                <ul class="footer-social-list">
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do Facebook da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="Facebook da Elos">
+                            <img src="../assets/icons/facebook.png" alt="Facebook" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do X (Twitter) da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="X da Elos">
+                            <img src="../assets/icons/twitter.png" alt="X" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do Instagram da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="Instagram da Elos">
+                            <img src="../assets/icons/instagram.png" alt="Instagram" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do LinkedIn da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="LinkedIn da Elos">
+                            <img src="../assets/icons/linkedin.png" alt="LinkedIn" class="footer-social-icon">
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+
+</html>

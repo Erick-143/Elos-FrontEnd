@@ -1,0 +1,353 @@
+/* =========================================
+   MINHA CANDIDATURA / DOCUMENTOS - ESTILOS
+   (complementa contratacoes.css: header de usuário)
+========================================= */
+
+.docs-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cor-secundaria);
+}
+
+.docs-back:hover {
+    color: var(--cor-primaria);
+    text-decoration: underline;
+}
+
+.docs-back:focus-visible {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+.docs-heading {
+    margin-bottom: 24px;
+}
+
+/* Cards */
+.docs-card {
+    padding: 24px;
+    background-color: var(--cor-branco);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.docs-card-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+    margin-bottom: 14px;
+}
+
+/* Indicadores de situação */
+.docs-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.docs-badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.docs-badge-pending {
+    background-color: #FEF3D8;
+    color: #92600A;
+}
+
+.docs-badge-approved {
+    background-color: #DCF5E5;
+    color: #15803D;
+}
+
+.docs-badge-rejected {
+    background-color: #FBE0E0;
+    color: #B91C1C;
+}
+
+/* Card de situação geral */
+.docs-status-card {
+    margin-bottom: 24px;
+    border-left: 5px solid var(--cor-alerta);
+}
+
+.docs-status-card-pending { border-left-color: var(--cor-alerta); }
+.docs-status-card-approved { border-left-color: var(--cor-sucesso); }
+.docs-status-card-rejected { border-left-color: var(--cor-erro); }
+
+.docs-status-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-bottom: 18px;
+}
+
+.docs-status-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cor-texto);
+    margin-bottom: 4px;
+}
+
+.docs-status-text {
+    max-width: 680px;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--cor-texto-secundario);
+}
+
+.docs-status-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.docs-status-card > .docs-meta {
+    padding-top: 16px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.docs-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+}
+
+.docs-meta dt {
+    font-size: 0.75rem;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 2px;
+}
+
+.docs-meta dd {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.docs-id {
+    color: var(--cor-primaria);
+}
+
+/* Layout principal em duas colunas */
+.docs-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+/* Lista de documentos */
+.docs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.docs-item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    padding: 16px;
+    border: 1px solid var(--cor-borda);
+    border-left-width: 4px;
+    border-radius: var(--radius-md);
+    background-color: #F8F9FA;
+}
+
+.docs-item-approved { border-left-color: var(--cor-sucesso); }
+.docs-item-pending { border-left-color: var(--cor-alerta); }
+.docs-item-rejected { border-left-color: var(--cor-erro); }
+
+.docs-item-icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background-color: #F1DEF0;
+    color: var(--cor-primaria);
+}
+
+.docs-item-info {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+.docs-item-name {
+    font-family: var(--font-texto);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+    margin-bottom: 4px;
+}
+
+.docs-item-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: 0.8125rem;
+    color: var(--cor-texto-secundario);
+}
+
+.docs-item-type {
+    padding: 1px 8px;
+    border-radius: var(--radius-sm);
+    background-color: var(--cor-branco);
+    border: 1px solid var(--cor-borda);
+    font-family: var(--font-texto);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--cor-primaria);
+}
+
+/* Área de envio complementar */
+.docs-upload-card {
+    border-top: 4px solid var(--cor-destaque);
+}
+
+.docs-upload-note {
+    font-size: 0.875rem;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 18px;
+}
+
+.docs-upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.docs-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.docs-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.docs-select {
+    width: 100%;
+    height: 42px;
+    padding: 8px 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-md);
+    background-color: #F8F9FA;
+    font-size: 0.875rem;
+    color: var(--cor-texto);
+    transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+.docs-select:focus {
+    outline: none;
+    background-color: var(--cor-branco);
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 0 0 3px rgba(128, 41, 125, 0.12);
+}
+
+.docs-dropzone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 24px 16px;
+    border: 2px dashed var(--cor-borda);
+    border-radius: var(--radius-md);
+    background-color: #F8F9FA;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color var(--transition), background-color var(--transition);
+}
+
+.docs-dropzone:hover,
+.docs-dropzone:focus-within {
+    border-color: var(--cor-secundaria);
+    background-color: #FBF7FB;
+}
+
+.docs-file-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.docs-dropzone-icon {
+    display: inline-flex;
+    color: var(--cor-secundaria);
+}
+
+.docs-dropzone-text {
+    font-size: 0.875rem;
+    color: var(--cor-texto-secundario);
+}
+
+.docs-dropzone-text strong {
+    color: var(--cor-secundaria);
+}
+
+.docs-dropzone-hint {
+    font-size: 0.75rem;
+    color: var(--cor-texto-secundario);
+}
+
+.docs-submit {
+    width: 100%;
+    min-height: 44px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 960px) {
+    .docs-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .docs-card {
+        padding: 20px 16px;
+    }
+
+    .docs-status-title {
+        font-size: 1.125rem;
+    }
+
+    .docs-status-footer .btn {
+        width: 100%;
+    }
+}
