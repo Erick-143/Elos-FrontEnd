@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recuperar Senha | Elos</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/recuperacao.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-container">
+            <!-- Link para a página inicial (index.html existente, conteúdo ainda não implementado) -->
+            <a href="../index.html" class="header-logo" aria-label="Elos - Ir para a página inicial">
+                <span class="header-logo-icon">
+                    <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="header-logo-img">
+                </span>
+                <span class="header-logo-text">ELOS</span>
+            </a>
+
+            <nav class="header-nav" aria-label="Navegação principal">
+                <ul class="header-nav-list">
+                    <li class="header-nav-item">
+                        <!-- TODO: Página "Buscar Profissionais" ainda não implementada -->
+                        <a href="#" class="header-nav-link">Buscar Profissionais</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <!-- TODO: Página "Quero Ser Prestador" ainda não implementada -->
+                        <a href="#" class="header-nav-link">Quero Ser Prestador</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <!-- TODO: Página/seção "Como Funciona" ainda não implementada -->
+                        <a href="#" class="header-nav-link">Como Funciona</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="./login.html" class="btn btn-primary">Entrar</a>
+                <a href="./cadastro.html" class="btn btn-outline">Cadastrar-se</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="recuperacao-main">
+        <div class="container recuperacao-container">
+            <section class="recuperacao-card" aria-labelledby="recuperar-title">
+                <h1 id="recuperar-title" class="recuperacao-title">Esqueceu sua senha?</h1>
+                <p class="recuperacao-subtitle">
+                    Informe o e-mail cadastrado na sua conta e enviaremos um link para você redefinir sua senha.
+                </p>
+
+                <form class="recuperacao-form" action="#" method="post">
+                    <div class="recuperacao-field">
+                        <label for="email" class="recuperacao-label">E-mail</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="recuperacao-input"
+                            placeholder="seu@email.com"
+                            maxlength="120"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-primary recuperacao-submit">Enviar link</button>
+                </form>
+
+                <p class="recuperacao-back">
+                    Lembrou sua senha?
+                    <a href="./login.html" class="recuperacao-back-link">Voltar para o login</a>
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <!-- Link para a página inicial (index.html existente, conteúdo ainda não implementado) -->
+                <a href="../index.html" class="footer-logo" aria-label="Elos - Ir para a página inicial">
+                    <span class="footer-logo-icon">
+                        <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="footer-logo-img">
+                    </span>
+                    <span class="footer-logo-text">ELOS</span>
+                </a>
+                <span class="footer-divider" aria-hidden="true"></span>
+                <p class="footer-text">ELOS - Conectando profissionais e clientes</p>
+            </div>
+
+            <nav class="footer-social" aria-label="Redes sociais">
+                <ul class="footer-social-list">
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do Facebook da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="Facebook da Elos">
+                            <img src="../assets/icons/facebook.png" alt="Facebook" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do X (Twitter) da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="X da Elos">
+                            <img src="../assets/icons/twitter.png" alt="X" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do Instagram da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="Instagram da Elos">
+                            <img src="../assets/icons/instagram.png" alt="Instagram" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <!-- TODO: Link oficial do LinkedIn da Elos -->
+                        <a href="#" class="footer-social-link" aria-label="LinkedIn da Elos">
+                            <img src="../assets/icons/linkedin.png" alt="LinkedIn" class="footer-social-icon">
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+
+</html>

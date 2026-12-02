@@ -1,0 +1,142 @@
+/* =========================================
+   ÁREA PRINCIPAL - RECUPERAÇÃO E REDEFINIÇÃO
+========================================= */
+
+.recuperacao-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 48px;
+}
+
+.recuperacao-container {
+    display: flex;
+    justify-content: center;
+}
+
+/* =========================================
+   CARD CENTRALIZADO
+========================================= */
+
+.recuperacao-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 40px 44px;
+    background-color: var(--cor-branco);
+    border-radius: var(--radius-lg);
+    border-top: 4px solid var(--cor-destaque);
+    box-shadow: var(--shadow-md);
+}
+
+.recuperacao-title {
+    font-family: var(--font-titulo);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cor-texto);
+    margin-bottom: 8px;
+}
+
+.recuperacao-subtitle {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 24px;
+}
+
+/* Formulário */
+.recuperacao-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.recuperacao-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.recuperacao-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.recuperacao-input {
+    width: 100%;
+    height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-md);
+    background-color: #F8F9FA;
+    font-size: 0.875rem;
+    color: var(--cor-texto);
+    transition:
+        border-color var(--transition),
+        background-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.recuperacao-input::placeholder {
+    color: var(--cor-texto-secundario);
+}
+
+.recuperacao-input:focus {
+    outline: none;
+    background-color: var(--cor-branco);
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 0 0 3px rgba(128, 41, 125, 0.12);
+}
+
+.recuperacao-submit {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 4px;
+}
+
+/* Link de retorno ao login */
+.recuperacao-back {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--cor-texto-secundario);
+}
+
+.recuperacao-back-link {
+    font-weight: 600;
+    color: var(--cor-secundaria);
+    transition: color var(--transition);
+}
+
+.recuperacao-back-link:hover {
+    color: var(--cor-primaria);
+    text-decoration: underline;
+}
+
+.recuperacao-back-link:focus-visible {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 576px) {
+    .recuperacao-main {
+        padding-block: 32px;
+    }
+
+    .recuperacao-container {
+        padding-inline: 16px;
+    }
+
+    .recuperacao-card {
+        padding: 32px 24px;
+    }
+
+    .recuperacao-title {
+        font-size: 1.375rem;
+    }
+}
