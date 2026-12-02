@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar Profissionais | Elos</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="/css/vitrine.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-container">
+            <a href="../index.html" class="header-logo" aria-label="Elos - Ir para a página inicial">
+                <span class="header-logo-icon">
+                    <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="header-logo-img">
+                </span>
+                <span class="header-logo-text">ELOS</span>
+            </a>
+
+            <nav class="header-nav" aria-label="Navegação principal">
+                <ul class="header-nav-list">
+                    <li class="header-nav-item">
+                        <a href="./buscar-profissionais.html" class="header-nav-link active" aria-current="page">Buscar Profissionais</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="./candidatura.html" class="header-nav-link">Quero Ser Prestador/Oferecer Serviços</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="./login.html" class="btn btn-primary">Entrar</a>
+                <a href="./cadastro.html" class="btn btn-outline">Cadastrar-se</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="search-bar-section" aria-label="Pesquisa de profissionais">
+        <div class="container search-bar-container">
+            <form class="search-form" action="#" method="get">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                    type="search"
+                    name="q"
+                    class="search-input"
+                    value="Eletricista"
+                    placeholder="Buscar serviço ou profissional..."
+                    aria-label="Buscar serviço ou profissional"
+                >
+                <button type="submit" class="search-submit-btn">Buscar</button>
+            </form>
+
+            <div class="search-meta">
+                <span>Exibindo <strong>12 resultados</strong></span>
+                <div class="sort-control">
+                    <label for="ordenar">Ordenar:</label>
+                    <select id="ordenar" name="ordenar" class="sort-select">
+                        <option value="nota" selected>Melhor avaliados</option>
+                        <option value="menor-preco">Menor preço</option>
+                        <option value="mais-avaliacoes">Mais avaliações</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="busca-main">
+        <div class="container busca-layout">
+
+            <!-- Sidebar de Filtros -->
+            <aside class="filters-card" aria-label="Filtros de busca">
+                <div class="filters-header">
+                    <h2 class="filters-title">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#80297D" stroke-width="2.2" aria-hidden="true">
+                            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                        </svg>
+                        Filtros
+                    </h2>
+                    <button type="button" class="filters-clear">Limpar</button>
+                </div>
+
+                <!-- Categorias -->
+                <div class="filter-group">
+                    <h3 class="filter-group-title">Categorias</h3>
+                    <ul class="filter-list">
+                        <li>
+                            <label class="filter-option">
+                                <span class="filter-option-left">
+                                    <input type="checkbox" class="filter-checkbox" checked>
+                                    <span>Manutenção e Obras</span>
+                                </span>
+                                <span class="filter-count">8</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="filter-option">
+                                <span class="filter-option-left">
+                                    <input type="checkbox" class="filter-checkbox">
+                                    <span>Tecnologia e Digital</span>
+                                </span>
+                                <span class="filter-count">3</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="filter-option">
+                                <span class="filter-option-left">
+                                    <input type="checkbox" class="filter-checkbox">
+                                    <span>Limpeza e Conservação</span>
+                                </span>
+                                <span class="filter-count">1</span>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Avaliação Mínima -->
+                <div class="filter-group">
+                    <h3 class="filter-group-title">Avaliação Mínima</h3>
+                    <ul class="filter-list">
+                        <li>
+                            <label class="filter-option">
+                                <span class="filter-option-left">
+                                    <input type="checkbox" class="filter-checkbox">
+                                    <span class="star-icon" aria-hidden="true">★</span>
+                                    <span>5.0 estrelas</span>
+                                </span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="filter-option">
+                                <span class="filter-option-left">
+                                    <input type="checkbox" class="filter-checkbox" checked>
+                                    <span class="star-icon" aria-hidden="true">★</span>
+                                    <span>4.5 ou mais</span>
+                                </span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="filter-option">
+                                <span class="filter-option-left">
+                                    <input type="checkbox" class="filter-checkbox">
+                                    <span class="star-icon" aria-hidden="true">★</span>
+                                    <span>4.0 ou mais</span>
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tipo de Perfil -->
+                <div class="filter-group">
+                    <h3 class="filter-group-title">Tipo de Perfil</h3>
+                    <ul class="filter-list">
+                        <li>
+                            <label class="filter-option">
+                                <span class="filter-option-left">
+                                    <input type="checkbox" class="filter-checkbox" checked>
+                                    <span>Perfil Validado <span class="verified-check">✓</span></span>
+                                </span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="filter-option">
+                                <span class="filter-option-left">
+                                    <input type="checkbox" class="filter-checkbox">
+                                    <span>Empresa / PJ</span>
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Faixa de Preço -->
+                <div class="filter-group">
+                    <h3 class="filter-group-title">Faixa de Preço (Base)</h3>
+                    <div class="price-range-inputs">
+                        <div class="price-input-box">
+                            <span>R$</span>
+                            <input type="number" min="0" placeholder="Mín" aria-label="Preço mínimo">
+                        </div>
+                        <span class="price-separator">-</span>
+                        <div class="price-input-box">
+                            <span>R$</span>
+                            <input type="number" min="0" placeholder="Máx" aria-label="Preço máximo">
+                        </div>
+                    </div>
+                    <button type="button" class="btn-apply-price">Aplicar Preço</button>
+                </div>
+            </aside>
+
+            <!-- Grid de Resultados + Paginação -->
+            <section class="results-area" aria-label="Resultados de profissionais">
+                <div class="providers-grid">
+
+                    <!-- Card 1: Marcos Costa -->
+                    <article class="provider-card">
+                        <div>
+                            <div class="provider-card-top">
+                                <div class="provider-avatar avatar-dark-purple" aria-hidden="true">MC</div>
+                                <div class="rating-badge" aria-label="Nota 4.9 de 120 avaliações">
+                                    <span>★ 4.9</span>
+                                    <span class="reviews-count">(120)</span>
+                                </div>
+                            </div>
+
+                            <h3 class="provider-name">Marcos Costa</h3>
+                            <div class="provider-meta">
+                                <span>Eletricista Predial &amp; Residencial</span>
+                                <span class="meta-dot">•</span>
+                                <span class="badge-validated">✓ Validado</span>
+                            </div>
+
+                            <p class="provider-bio">
+                                Especialista em instalação de quadros de força, fiação completa, reparos emergenciais e laudos técnicos.
+                            </p>
+                        </div>
+
+                        <div class="provider-card-footer">
+                            <div>
+                                <span class="price-label">A partir de</span>
+                                <span class="price-value">R$ 150 <span class="price-unit">/visita</span></span>
+                            </div>
+                            <a href="./perfil-prestador.html?id=1" class="btn-portfolio">Ver Portfólio</a>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Carlos Eduardo -->
+                    <article class="provider-card">
+                        <div>
+                            <div class="provider-card-top">
+                                <div class="provider-avatar avatar-soft-lavender" aria-hidden="true">CE</div>
+                                <div class="rating-badge" aria-label="Nota 5.0 de 84 avaliações">
+                                    <span>★ 5.0</span>
+                                    <span class="reviews-count">(84)</span>
+                                </div>
+                            </div>
+
+                            <h3 class="provider-name">Carlos Eduardo</h3>
+                            <div class="provider-meta">
+                                <span>Eletricista Industrial &amp; Comercial</span>
+                                <span class="meta-dot">•</span>
+                                <span class="badge-validated">✓ Validado</span>
+                            </div>
+
+                            <p class="provider-bio">
+                                Instalação de sistemas trifásicos, geradores e manutenção preventiva comercial com certificação NR-10.
+                            </p>
+                        </div>
+
+                        <div class="provider-card-footer">
+                            <div>
+                                <span class="price-label">A partir de</span>
+                                <span class="price-value">R$ 220 <span class="price-unit">/visita</span></span>
+                            </div>
+                            <a href="./perfil-prestador.html?id=2" class="btn-portfolio">Ver Portfólio</a>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Amanda Ribeiro -->
+                    <article class="provider-card">
+                        <div>
+                            <div class="provider-card-top">
+                                <div class="provider-avatar avatar-yellow" aria-hidden="true">AR</div>
+                                <div class="rating-badge" aria-label="Nota 4.8 de 63 avaliações">
+                                    <span>★ 4.8</span>
+                                    <span class="reviews-count">(63)</span>
+                                </div>
+                            </div>
+
+                            <h3 class="provider-name">Amanda Ribeiro</h3>
+                            <div class="provider-meta">
+                                <span>Eletrotécnica &amp; Iluminação LED</span>
+                                <span class="meta-dot">•</span>
+                                <span class="badge-validated">✓ Validado</span>
+                            </div>
+
+                            <p class="provider-bio">
+                                Projetos luminotécnicos residenciais, automação básica, troca de fiação antiga e instalação de lustres finos.
+                            </p>
+                        </div>
+
+                        <div class="provider-card-footer">
+                            <div>
+                                <span class="price-label">A partir de</span>
+                                <span class="price-value">R$ 180 <span class="price-unit">/visita</span></span>
+                            </div>
+                            <a href="./perfil-prestador.html?id=3" class="btn-portfolio">Ver Portfólio</a>
+                        </div>
+                    </article>
+
+                    <!-- Card 4: VoltMax Soluções -->
+                    <article class="provider-card">
+                        <div>
+                            <div class="provider-card-top">
+                                <div class="provider-avatar avatar-navy" aria-hidden="true">VM</div>
+                                <div class="rating-badge" aria-label="Nota 4.9 de 215 avaliações">
+                                    <span>★ 4.9</span>
+                                    <span class="reviews-count">(215)</span>
+                                </div>
+                            </div>
+
+                            <h3 class="provider-name">VoltMax Soluções</h3>
+                            <div class="provider-meta">
+                                <span>Equipe de Instalação e Laudos</span>
+                                <span class="meta-dot">•</span>
+                                <span class="badge-pj">Empresa PJ</span>
+                            </div>
+
+                            <p class="provider-bio">
+                                Atendimento corporativo e predial com equipe técnica qualificada, atendimento 24h para emergências.
+                            </p>
+                        </div>
+
+                        <div class="provider-card-footer">
+                            <div>
+                                <span class="price-label">A partir de</span>
+                                <span class="price-value">R$ 250 <span class="price-unit">/visita</span></span>
+                            </div>
+                            <a href="./perfil-prestador.html?id=4" class="btn-portfolio">Ver Portfólio</a>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Paginação -->
+                <nav class="pagination" aria-label="Paginação de resultados">
+                    <button type="button" class="pagination-nav disabled" disabled>Anterior</button>
+                    <button type="button" class="pagination-page active" aria-current="page">1</button>
+                    <button type="button" class="pagination-page">2</button>
+                    <button type="button" class="pagination-page">3</button>
+                    <button type="button" class="pagination-nav next">Próxima</button>
+                </nav>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="footer-logo" aria-label="Elos - Ir para a página inicial">
+                    <span class="footer-logo-icon">
+                        <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="footer-logo-img">
+                    </span>
+                    <span class="footer-logo-text">ELOS</span>
+                </a>
+                <span class="footer-divider" aria-hidden="true"></span>
+                <p class="footer-text">ELOS - Conectando profissionais e clientes</p>
+            </div>
+
+            <nav class="footer-social" aria-label="Redes sociais">
+                <ul class="footer-social-list">
+                    <li class="footer-social-item">
+                        <a href="#" class="footer-social-link" aria-label="Facebook da Elos">
+                            <img src="../assets/icons/facebook.png" alt="Facebook" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <a href="#" class="footer-social-link" aria-label="X da Elos">
+                            <img src="../assets/icons/twitter.png" alt="X" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <a href="#" class="footer-social-link" aria-label="Instagram da Elos">
+                            <img src="../assets/icons/instagram.png" alt="Instagram" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <a href="#" class="footer-social-link" aria-label="LinkedIn da Elos">
+                            <img src="../assets/icons/linkedin.png" alt="LinkedIn" class="footer-social-icon">
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+
+</html>
