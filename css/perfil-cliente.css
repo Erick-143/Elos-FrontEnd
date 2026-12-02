@@ -1,0 +1,544 @@
+/* =========================================
+   ÁREA PRINCIPAL - PERFIL DO USUÁRIO
+========================================= */
+
+.perfil-usuario-main {
+    padding-block: 20px 56px;
+}
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
+.breadcrumb {
+    margin-bottom: 20px;
+}
+
+.breadcrumb-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: #6B7280;
+}
+
+.breadcrumb-item a:hover {
+    color: var(--cor-secundaria);
+    text-decoration: underline;
+}
+
+.breadcrumb-separator {
+    color: #9CA3AF;
+}
+
+.breadcrumb-item.current {
+    font-weight: 700;
+    color: var(--cor-texto);
+}
+
+/* =========================================
+   CARD HERO DO USUÁRIO
+========================================= */
+
+.user-hero-card {
+    background-color: var(--cor-branco);
+    border-radius: var(--radius-lg);
+    border-top: 4px solid var(--cor-destaque);
+    padding: 28px 36px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.user-hero-left {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.user-avatar-wrapper {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    flex-shrink: 0;
+}
+
+.user-avatar-initials {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--gradiente-principal);
+    color: var(--cor-branco);
+    font-family: var(--font-titulo);
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-status-dot {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--cor-sucesso);
+    border: 2px solid var(--cor-branco);
+}
+
+.user-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.user-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.user-name {
+    font-family: var(--font-titulo);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+}
+
+.badge-account-type {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background-color: #EFE6F4;
+    color: var(--cor-primaria);
+    font-size: 0.6875rem;
+    font-weight: 700;
+}
+
+.badge-account-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background-color: #ECFDF5;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #15803D;
+}
+
+.user-email {
+    font-size: 0.875rem;
+    color: var(--cor-texto-secundario);
+}
+
+.user-details-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 2px;
+    font-size: 0.75rem;
+    color: var(--cor-texto-secundario);
+}
+
+.user-detail-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.user-detail-item svg {
+    color: #9CA3AF;
+    flex-shrink: 0;
+}
+
+.user-detail-dot {
+    color: #D1D5DB;
+}
+
+.user-hero-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.btn-become-provider {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: var(--radius-md);
+    background-color: var(--cor-destaque);
+    color: var(--cor-texto);
+    font-family: var(--font-titulo);
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: filter var(--transition), transform var(--transition);
+}
+
+.btn-become-provider:hover {
+    filter: brightness(0.96);
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   GRID PRINCIPAL EM 2 COLUNAS
+========================================= */
+
+.user-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+    align-items: start;
+}
+
+.user-main-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.perfil-card {
+    background-color: var(--cor-branco);
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+    box-shadow: var(--shadow-sm);
+}
+
+.card-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.perfil-card-title {
+    font-family: var(--font-titulo);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+}
+
+.btn-edit-link {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cor-secundaria);
+    transition: color var(--transition);
+}
+
+.btn-edit-link:hover {
+    color: var(--cor-primaria);
+    text-decoration: underline;
+}
+
+.header-meta-count {
+    font-size: 0.75rem;
+    color: var(--cor-texto-secundario);
+}
+
+/* =========================================
+   CARD: DADOS DA CONTA
+========================================= */
+
+.dados-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 24px;
+}
+
+.dado-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background-color: #F8F9FA;
+    border: 1px solid #F0F1F3;
+}
+
+.dado-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--cor-texto-secundario);
+}
+
+.dado-value {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+/* =========================================
+   CARD: ÚLTIMAS CONTRATAÇÕES
+========================================= */
+
+.contratacoes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.contratacao-item {
+    padding: 16px 18px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color var(--transition);
+}
+
+.contratacao-item:hover {
+    border-color: var(--cor-secundaria);
+}
+
+.contratacao-item-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.contratacao-title {
+    font-family: var(--font-titulo);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--cor-texto);
+    margin-bottom: 2px;
+}
+
+.contratacao-meta {
+    font-size: 0.75rem;
+    color: var(--cor-texto-secundario);
+}
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-andamento {
+    background-color: #FEF3C7;
+    color: #B45309;
+}
+
+.status-concluida {
+    background-color: #DCFCE7;
+    color: #15803D;
+}
+
+.contratacao-item-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid #F3F4F6;
+}
+
+.contratacao-valor {
+    font-family: var(--font-titulo);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+}
+
+.contratacao-link {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cor-secundaria);
+}
+
+.contratacao-link:hover {
+    text-decoration: underline;
+}
+
+.btn-ver-todas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 38px;
+    border-radius: var(--radius-md);
+    background-color: #E7D5E8;
+    color: var(--cor-primaria);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition: background-color var(--transition);
+}
+
+.btn-ver-todas:hover {
+    background-color: #DBC2DD;
+}
+
+/* =========================================
+   COLUNA LATERAL: REPUTAÇÃO COMO CLIENTE
+========================================= */
+
+.reputacao-summary-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    margin-top: 16px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background-color: #F8F9FA;
+}
+
+.reputacao-score {
+    font-family: var(--font-titulo);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--cor-primaria);
+    line-height: 1;
+}
+
+.reputacao-stars-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stars-row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    color: #FACC15;
+    font-size: 0.95rem;
+    line-height: 1;
+}
+
+.reputacao-total {
+    font-size: 0.6875rem;
+    color: var(--cor-texto-secundario);
+}
+
+.user-stats-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #F0F0F0;
+}
+
+.user-stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8125rem;
+    color: var(--cor-texto-secundario);
+}
+
+.user-stat-row strong {
+    color: var(--cor-texto);
+    font-weight: 700;
+}
+
+.section-micro-title {
+    font-family: var(--font-texto);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #9CA3AF;
+    margin-bottom: 14px;
+}
+
+.avaliacao-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.avaliacao-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.avaliacao-autor {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--cor-texto);
+}
+
+.avaliacao-stars {
+    color: #FACC15;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+.avaliacao-comentario {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: #4B5563;
+}
+
+.avaliacao-data {
+    font-size: 0.6875rem;
+    color: #9CA3AF;
+}
+
+/* =========================================
+   ACESSIBILIDADE & RESPONSIVIDADE
+========================================= */
+
+.btn-become-provider:focus-visible,
+.btn-edit-link:focus-visible,
+.contratacao-link:focus-visible,
+.btn-ver-todas:focus-visible {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 2px;
+}
+
+@media (max-width: 960px) {
+    .user-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .user-hero-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+    }
+
+    .user-hero-right {
+        width: 100%;
+        padding-top: 16px;
+        border-top: 1px solid #F0F0F0;
+    }
+}
+
+@media (max-width: 640px) {
+    .user-hero-left {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dados-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-become-provider {
+        width: 100%;
+    }
+
+    .perfil-card {
+        padding: 22px 20px;
+    }
+}
