@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central de Suporte | Elos</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/suporte-usuario.css">
+</head>
+
+<body>
+
+    <!-- Header Padronizado -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="../index.html" class="header-logo" aria-label="Elos - Ir para a página inicial">
+                <span class="header-logo-icon">
+                    <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="header-logo-img">
+                </span>
+                <span class="header-logo-text">ELOS</span>
+            </a>
+
+            <nav class="header-nav" aria-label="Navegação principal">
+                <ul class="header-nav-list">
+                    <li class="header-nav-item">
+                        <a href="./buscar-profissionais.html" class="header-nav-link">Buscar Profissionais</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="./contratacoes.html" class="header-nav-link">Minhas Contratações</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="./suporte.html" class="header-nav-link active" aria-current="page">Suporte</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="./perfil-usuario.html" class="btn btn-primary">Meu Perfil</a>
+                <a href="./login.html" class="btn btn-outline">Sair</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="suporte-main">
+        <div class="container">
+
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb" aria-label="Caminho de navegação">
+                <ol class="breadcrumb-list">
+                    <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+                    <li class="breadcrumb-separator" aria-hidden="true">/</li>
+                    <li class="breadcrumb-item"><a href="./perfil-usuario.html">Meu Perfil</a></li>
+                    <li class="breadcrumb-separator" aria-hidden="true">/</li>
+                    <li class="breadcrumb-item current" aria-current="page">Central de Suporte</li>
+                </ol>
+            </nav>
+
+            <!-- Cabeçalho da Página -->
+            <div class="suporte-page-header">
+                <div>
+                    <h1 class="suporte-page-title">Central de Suporte</h1>
+                    <p class="suporte-page-subtitle">
+                        Abra um chamado para tirar dúvidas, relatar problemas em contratações ou acompanhar seus atendimentos.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Grid Principal em 2 Colunas -->
+            <div class="suporte-grid">
+
+                <!-- Coluna Esquerda: Formulário de Novo Ticket -->
+                <section class="suporte-card suporte-form-card" aria-labelledby="novo-ticket-title">
+                    <div class="card-header-border">
+                        <h2 id="novo-ticket-title" class="suporte-card-title">Abrir Novo Chamado</h2>
+                        <p class="suporte-card-desc">Nossa equipe responde em até 24 horas úteis.</p>
+                    </div>
+
+                    <form class="ticket-form" action="#" method="post">
+                        <!-- Categoria do Problema (Alinhado ao enum/regex de TicketRequest) -->
+                        <div class="form-field">
+                            <label for="categoriaProblema" class="form-label">Categoria do Problema</label>
+                            <select id="categoriaProblema" name="categoriaProblema" class="form-select" required>
+                                <option value="" disabled selected>Selecione o motivo do contato</option>
+                                <option value="DUVIDA_TECNICA">Dúvida Técnica na Plataforma</option>
+                                <option value="DESACORDO_CONTRATUAL">Desacordo Contratual / Prazo</option>
+                                <option value="DENUNCIA_CONDUTA">Denúncia de Conduta</option>
+                                <option value="OUTRO">Outro Assunto</option>
+                            </select>
+                        </div>
+
+                        <!-- Contratação Relacionada (Opcional - idContratacao) -->
+                        <div class="form-field">
+                            <label for="idContratacao" class="form-label">
+                                Contratação Relacionada <span class="label-optional">(Opcional)</span>
+                            </label>
+                            <select id="idContratacao" name="idContratacao" class="form-select">
+                                <option value="" selected>Nenhuma contratação específica</option>
+                                <option value="42">CT-2026-0042 — Instalação de quadro de força (Marcos Costa)</option>
+                                <option value="19">CT-2026-0019 — Instalação de luminárias LED (Amanda Ribeiro)</option>
+                            </select>
+                        </div>
+
+                        <!-- Descrição / Mensagem -->
+                        <div class="form-field">
+                            <label for="mensagem" class="form-label">Descrição detalhada</label>
+                            <textarea
+                                id="mensagem"
+                                name="mensagem"
+                                class="form-textarea"
+                                rows="5"
+                                maxlength="2000"
+                                placeholder="Explique o ocorrido com o máximo de detalhes possível..."
+                                required
+                            ></textarea>
+                            <span class="field-hint">Máximo de 2.000 caracteres.</span>
+                        </div>
+
+                        <button type="submit" class="btn-submit-ticket">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                            <span>Enviar Chamado</span>
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Coluna Direita: Meus Chamados & Conversa do Ticket Selecionado -->
+                <div class="suporte-tickets-column">
+
+                    <!-- Lista de Tickets -->
+                    <section class="suporte-card" aria-labelledby="meus-tickets-title">
+                        <div class="tickets-list-header">
+                            <h2 id="meus-tickets-title" class="suporte-card-title">Meus Chamados</h2>
+                            <span class="tickets-total-badge">2 registros</span>
+                        </div>
+
+                        <div class="tickets-list">
+                            <!-- Ticket 1 (Ativo / Selecionado) -->
+                            <article class="ticket-item active">
+                                <div class="ticket-item-top">
+                                    <div class="ticket-ids">
+                                        <span class="ticket-protocol">#TK-2026-018</span>
+                                        <span class="ticket-category-tag">Desacordo Contratual</span>
+                                    </div>
+                                    <span class="ticket-status status-aberto">Em atendimento</span>
+                                </div>
+
+                                <p class="ticket-preview">
+                                    Solicitação de ajuste na data prevista de entrega da contratação CT-2026-0042.
+                                </p>
+
+                                <div class="ticket-item-footer">
+                                    <span>Aberto em 01/12/2026 • Ref: <strong>CT-2026-0042</strong></span>
+                                    <a href="#detalhe-ticket-18" class="ticket-open-link">Visualizar conversa</a>
+                                </div>
+                            </article>
+
+                            <!-- Ticket 2 (Encerrado) -->
+                            <article class="ticket-item">
+                                <div class="ticket-item-top">
+                                    <div class="ticket-ids">
+                                        <span class="ticket-protocol">#TK-2026-009</span>
+                                        <span class="ticket-category-tag">Dúvida Técnica</span>
+                                    </div>
+                                    <span class="ticket-status status-encerrado">Encerrado</span>
+                                </div>
+
+                                <p class="ticket-preview">
+                                    Dúvida sobre liberação do pagamento após a conclusão do serviço.
+                                </p>
+
+                                <div class="ticket-item-footer">
+                                    <span>Aberto em 14/11/2026</span>
+                                    <a href="#detalhe-ticket-09" class="ticket-open-link">Ver histórico</a>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <!-- Card de Detalhe / Mensagens do Ticket #TK-2026-018 -->
+                    <section id="detalhe-ticket-18" class="suporte-card" aria-labelledby="conversa-ticket-title">
+                        <div class="thread-header">
+                            <div>
+                                <div class="thread-title-row">
+                                    <h2 id="conversa-ticket-title" class="suporte-card-title">Protocolo #TK-2026-018</h2>
+                                    <span class="ticket-status status-aberto">Em atendimento</span>
+                                </div>
+                                <p class="thread-subtitle">Categoria: Desacordo Contratual • Contratação CT-2026-0042</p>
+                            </div>
+                        </div>
+
+                        <!-- Histórico de Mensagens -->
+                        <div class="messages-thread">
+                            <!-- Mensagem do Usuário -->
+                            <div class="message-bubble user-message">
+                                <div class="message-meta">
+                                    <strong>Você (Ana Beatriz)</strong>
+                                    <span>01/12/2026 às 14:20</span>
+                                </div>
+                                <p class="message-text">
+                                    Olá! Gostaria de confirmar se a plataforma registra automaticamente o novo prazo combinado no chat com o prestador Marcos Costa para a instalação do quadro de força (CT-2026-0042).
+                                </p>
+                            </div>
+
+                            <!-- Resposta do Suporte Elos -->
+                            <div class="message-bubble admin-message">
+                                <div class="message-meta">
+                                    <strong>Suporte Elos • Atendimento</strong>
+                                    <span>01/12/2026 às 16:05</span>
+                                </div>
+                                <p class="message-text">
+                                    Olá, Ana Beatriz! Sim, todo acordo registrado no chat oficial da contratação fica vinculado ao histórico do pedido. Caso precise de alguma alteração formal ou mediação, basta responder por aqui.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Formulário de Nova Resposta no Ticket -->
+                        <form class="reply-form" action="#" method="post">
+                            <label for="respostaTicket" class="sr-only">Escrever resposta ao suporte</label>
+                            <textarea
+                                id="respostaTicket"
+                                name="mensagem"
+                                class="reply-textarea"
+                                rows="2"
+                                maxlength="2000"
+                                placeholder="Escreva uma resposta para este chamado..."
+                                required
+                            ></textarea>
+                            <div class="reply-actions">
+                                <button type="submit" class="btn btn-primary btn-reply">Enviar Resposta</button>
+                            </div>
+                        </form>
+                    </section>
+
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Padronizado -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="footer-logo" aria-label="Elos - Ir para a página inicial">
+                    <span class="footer-logo-icon">
+                        <img src="../assets/images/logos/logo.png" alt="Logomarca da Elos" class="footer-logo-img">
+                    </span>
+                    <span class="footer-logo-text">ELOS</span>
+                </a>
+                <span class="footer-divider" aria-hidden="true"></span>
+                <p class="footer-text">ELOS - Conectando profissionais e clientes</p>
+            </div>
+
+            <nav class="footer-social" aria-label="Redes sociais">
+                <ul class="footer-social-list">
+                    <li class="footer-social-item">
+                        <a href="#" class="footer-social-link" aria-label="Facebook da Elos">
+                            <img src="../assets/icons/facebook.png" alt="Facebook" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <a href="#" class="footer-social-link" aria-label="X da Elos">
+                            <img src="../assets/icons/twitter.png" alt="X" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <a href="#" class="footer-social-link" aria-label="Instagram da Elos">
+                            <img src="../assets/icons/instagram.png" alt="Instagram" class="footer-social-icon">
+                        </a>
+                    </li>
+                    <li class="footer-social-item">
+                        <a href="#" class="footer-social-link" aria-label="LinkedIn da Elos">
+                            <img src="../assets/icons/linkedin.png" alt="LinkedIn" class="footer-social-icon">
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+
+</html>
