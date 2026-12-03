@@ -1792,9 +1792,11 @@
             }
         });
 
-        const linkPublico = document.querySelector('a[href*="perfil-prestador.html"]');
-        if (linkPublico && usuario.id) {
-            linkPublico.href = './perfil-prestador.html?id=' + encodeURIComponent(usuario.id);
+        if (ehIdPositivo(usuario.idPrestador)) {
+            const hrefPublico = './perfil-prestador.html?id=' + encodeURIComponent(String(usuario.idPrestador));
+            document.querySelectorAll('a[href*="perfil-prestador.html"]').forEach((link) => {
+                link.href = hrefPublico;
+            });
         }
     }
 

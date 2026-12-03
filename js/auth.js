@@ -685,6 +685,44 @@
         }
     }
 
+    function configurarCabecalhoPublico() {
+        const actions = document.querySelector('.header-actions');
+        if (!actions || !estaAutenticado()) return;
+
+        const rotaAtual = extrairRotaRelativa(global.location.pathname);
+        if (classificarRota(rotaAtual) !== 'PUBLICA') return;
+
+        const usuario = getUsuario();
+        if (!usuario) return;
+
+        const destinoArea = obterDestinoPosLogin(usuario);
+        const rotuloArea = ehAdmin(usuario)
+            ? 'Painel Admin'
+            : ehPrestadorAprovado(usuario)
+                ? 'Área do Prestador'
+                : ehCandidatoPrestador(usuario)
+                    ? 'Minha Candidatura'
+                    : 'Minha Área';
+
+        actions.textContent = '';
+
+        const linkArea = document.createElement('a');
+        linkArea.href = destinoArea;
+        linkArea.className = 'btn btn-outline';
+        linkArea.textContent = rotuloArea;
+
+        const linkSair = document.createElement('a');
+        linkSair.href = `${obterPrefixoPages()}login.html`;
+        linkSair.className = 'btn btn-primary elos-public-logout';
+        linkSair.textContent = 'Sair';
+        linkSair.addEventListener('click', () => {
+            limparSessao();
+        });
+
+        actions.appendChild(linkArea);
+        actions.appendChild(linkSair);
+    }
+
     function configurarBotoesSair() {
         const linksSair = document.querySelectorAll(
             '.admin-logout, .prestador-logout, a[href$="login.html"]'
@@ -974,6 +1012,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         verificarProtecaoDeRota();
+        configurarCabecalhoPublico();
         configurarBotoesSair();
         configurarLogin();
         configurarCadastro();
@@ -991,6 +1030,8 @@
         validarDestinoRedirect,
         rotaAutorizadaParaUsuario,
         obterDestinoPosLogin,
+        construirUrlLogin,
+        configurarCabecalhoPublico,
         ehPrestadorAprovado,
         consultarCandidaturaUsuario,
         revalidarHabilitacaoPrestador,

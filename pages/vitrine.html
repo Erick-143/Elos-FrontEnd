@@ -57,20 +57,18 @@
                     id="busca-vitrine"
                     name="q"
                     class="search-input"
-                    value="Eletricista"
                     placeholder="Buscar serviço ou profissional..."
                 >
                 <button type="submit" class="search-submit-btn">Buscar</button>
             </form>
 
             <div class="search-meta">
-                <span>Exibindo <strong>12 resultados</strong></span>
+                <span>Exibindo <strong>Carregando...</strong></span>
                 <div class="sort-control">
                     <label for="ordenar">Ordenar:</label>
                     <select id="ordenar" name="ordenar" class="sort-select">
                         <option value="nota" selected>Melhor avaliados</option>
                         <option value="menor-preco">Menor preço</option>
-                        <option value="mais-avaliacoes">Mais avaliações</option>
                     </select>
                 </div>
             </div>
@@ -96,35 +94,7 @@
                 <!-- Categorias -->
                 <div class="filter-group">
                     <h3 class="filter-group-title">Categorias</h3>
-                    <ul class="filter-list">
-                        <li>
-                            <label for="cat-manutencao" class="filter-option">
-                                <span class="filter-option-left">
-                                    <input type="checkbox" id="cat-manutencao" name="categoria" value="manutencao-obras" class="filter-checkbox" checked>
-                                    <span>Manutenção e Obras</span>
-                                </span>
-                                <span class="filter-count">8</span>
-                            </label>
-                        </li>
-                        <li>
-                            <label for="cat-tecnologia" class="filter-option">
-                                <span class="filter-option-left">
-                                    <input type="checkbox" id="cat-tecnologia" name="categoria" value="tecnologia-digital" class="filter-checkbox">
-                                    <span>Tecnologia e Digital</span>
-                                </span>
-                                <span class="filter-count">3</span>
-                            </label>
-                        </li>
-                        <li>
-                            <label for="cat-limpeza" class="filter-option">
-                                <span class="filter-option-left">
-                                    <input type="checkbox" id="cat-limpeza" name="categoria" value="limpeza-conservacao" class="filter-checkbox">
-                                    <span>Limpeza e Conservação</span>
-                                </span>
-                                <span class="filter-count">1</span>
-                            </label>
-                        </li>
-                    </ul>
+                    <ul class="filter-list" id="vitrine-categorias-list"></ul>
                 </div>
 
                 <!-- Avaliação Mínima -->
@@ -143,7 +113,7 @@
                         <li>
                             <label for="nota-min-45" class="filter-option">
                                 <span class="filter-option-left">
-                                    <input type="checkbox" id="nota-min-45" name="avaliacaoMinima" value="4.5" class="filter-checkbox" checked>
+                                    <input type="checkbox" id="nota-min-45" name="avaliacaoMinima" value="4.5" class="filter-checkbox">
                                     <span class="star-icon" aria-hidden="true">★</span>
                                     <span>4.5 ou mais</span>
                                 </span>
@@ -160,192 +130,18 @@
                         </li>
                     </ul>
                 </div>
-
-                <!-- Tipo de Perfil -->
-                <div class="filter-group">
-                    <h3 class="filter-group-title">Tipo de Perfil</h3>
-                    <ul class="filter-list">
-                        <li>
-                            <label for="perfil-validado" class="filter-option">
-                                <span class="filter-option-left">
-                                    <input type="checkbox" id="perfil-validado" name="tipoPerfil" value="validado" class="filter-checkbox" checked>
-                                    <span>Perfil Validado <span class="verified-check">✓</span></span>
-                                </span>
-                            </label>
-                        </li>
-                        <li>
-                            <label for="perfil-pj" class="filter-option">
-                                <span class="filter-option-left">
-                                    <input type="checkbox" id="perfil-pj" name="tipoPerfil" value="PJ" class="filter-checkbox">
-                                    <span>Empresa / PJ</span>
-                                </span>
-                            </label>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Faixa de Preço -->
-                <div class="filter-group">
-                    <h3 class="filter-group-title">Faixa de Preço (Base)</h3>
-                    <div class="price-range-inputs">
-                        <div class="price-input-box">
-                            <label for="preco-min" class="sr-only">Preço mínimo (R$)</label>
-                            <span aria-hidden="true">R$</span>
-                            <input type="number" id="preco-min" name="precoMin" min="0" step="10" placeholder="Mín">
-                        </div>
-                        <span class="price-separator" aria-hidden="true">-</span>
-                        <div class="price-input-box">
-                            <label for="preco-max" class="sr-only">Preço máximo (R$)</label>
-                            <span aria-hidden="true">R$</span>
-                            <input type="number" id="preco-max" name="precoMax" min="0" step="10" placeholder="Máx">
-                        </div>
-                    </div>
-                    <button type="button" class="btn-apply-price">Aplicar Preço</button>
-                </div>
             </aside>
 
             <!-- Grid de Resultados + Paginação -->
             <section class="results-area" aria-labelledby="resultados-vitrine-title">
                 <h2 id="resultados-vitrine-title" class="sr-only">Profissionais encontrados</h2>
-                <div class="providers-grid">
-
-                    <!-- Card 1: Marcos Costa -->
-                    <article class="provider-card">
-                        <div>
-                            <div class="provider-card-top">
-                                <div class="provider-avatar avatar-dark-purple" aria-hidden="true">MC</div>
-                                <div class="rating-badge" aria-label="Nota 4.9 de 120 avaliações">
-                                    <span>★ 4.9</span>
-                                    <span class="reviews-count">(120)</span>
-                                </div>
-                            </div>
-
-                            <h3 class="provider-name">Marcos Costa</h3>
-                            <div class="provider-meta">
-                                <span>Eletricista Predial &amp; Residencial</span>
-                                <span class="meta-dot">•</span>
-                                <span class="badge-validated">✓ Validado</span>
-                            </div>
-
-                            <p class="provider-bio">
-                                Especialista em instalação de quadros de força, fiação completa, reparos emergenciais e laudos técnicos.
-                            </p>
-                        </div>
-
-                        <div class="provider-card-footer">
-                            <div>
-                                <span class="price-label">A partir de</span>
-                                <span class="price-value">R$ 150 <span class="price-unit">/visita</span></span>
-                            </div>
-                            <a href="./perfil-prestador.html?id=1" class="btn-portfolio">Ver Portfólio</a>
-                        </div>
-                    </article>
-
-                    <!-- Card 2: Carlos Eduardo -->
-                    <article class="provider-card">
-                        <div>
-                            <div class="provider-card-top">
-                                <div class="provider-avatar avatar-soft-lavender" aria-hidden="true">CE</div>
-                                <div class="rating-badge" aria-label="Nota 5.0 de 84 avaliações">
-                                    <span>★ 5.0</span>
-                                    <span class="reviews-count">(84)</span>
-                                </div>
-                            </div>
-
-                            <h3 class="provider-name">Carlos Eduardo</h3>
-                            <div class="provider-meta">
-                                <span>Eletricista Industrial &amp; Comercial</span>
-                                <span class="meta-dot">•</span>
-                                <span class="badge-validated">✓ Validado</span>
-                            </div>
-
-                            <p class="provider-bio">
-                                Instalação de sistemas trifásicos, geradores e manutenção preventiva comercial com certificação NR-10.
-                            </p>
-                        </div>
-
-                        <div class="provider-card-footer">
-                            <div>
-                                <span class="price-label">A partir de</span>
-                                <span class="price-value">R$ 220 <span class="price-unit">/visita</span></span>
-                            </div>
-                            <a href="./perfil-prestador.html?id=2" class="btn-portfolio">Ver Portfólio</a>
-                        </div>
-                    </article>
-
-                    <!-- Card 3: Amanda Ribeiro -->
-                    <article class="provider-card">
-                        <div>
-                            <div class="provider-card-top">
-                                <div class="provider-avatar avatar-yellow" aria-hidden="true">AR</div>
-                                <div class="rating-badge" aria-label="Nota 4.8 de 63 avaliações">
-                                    <span>★ 4.8</span>
-                                    <span class="reviews-count">(63)</span>
-                                </div>
-                            </div>
-
-                            <h3 class="provider-name">Amanda Ribeiro</h3>
-                            <div class="provider-meta">
-                                <span>Eletrotécnica &amp; Iluminação LED</span>
-                                <span class="meta-dot">•</span>
-                                <span class="badge-validated">✓ Validado</span>
-                            </div>
-
-                            <p class="provider-bio">
-                                Projetos luminotécnicos residenciais, automação básica, troca de fiação antiga e instalação de lustres finos.
-                            </p>
-                        </div>
-
-                        <div class="provider-card-footer">
-                            <div>
-                                <span class="price-label">A partir de</span>
-                                <span class="price-value">R$ 180 <span class="price-unit">/visita</span></span>
-                            </div>
-                            <a href="./perfil-prestador.html?id=3" class="btn-portfolio">Ver Portfólio</a>
-                        </div>
-                    </article>
-
-                    <!-- Card 4: VoltMax Soluções -->
-                    <article class="provider-card">
-                        <div>
-                            <div class="provider-card-top">
-                                <div class="provider-avatar avatar-navy" aria-hidden="true">VM</div>
-                                <div class="rating-badge" aria-label="Nota 4.9 de 215 avaliações">
-                                    <span>★ 4.9</span>
-                                    <span class="reviews-count">(215)</span>
-                                </div>
-                            </div>
-
-                            <h3 class="provider-name">VoltMax Soluções</h3>
-                            <div class="provider-meta">
-                                <span>Equipe de Instalação e Laudos</span>
-                                <span class="meta-dot">•</span>
-                                <span class="badge-pj">Empresa PJ</span>
-                            </div>
-
-                            <p class="provider-bio">
-                                Atendimento corporativo e predial com equipe técnica qualificada, atendimento 24h para emergências.
-                            </p>
-                        </div>
-
-                        <div class="provider-card-footer">
-                            <div>
-                                <span class="price-label">A partir de</span>
-                                <span class="price-value">R$ 250 <span class="price-unit">/visita</span></span>
-                            </div>
-                            <a href="./perfil-prestador.html?id=4" class="btn-portfolio">Ver Portfólio</a>
-                        </div>
-                    </article>
-
-                </div>
+                <div class="providers-grid"></div>
 
                 <!-- Paginação -->
                 <nav class="pagination" aria-label="Paginação de resultados">
-                    <button type="button" class="pagination-nav disabled" disabled>Anterior</button>
-                    <button type="button" class="pagination-page active" aria-current="page">1</button>
-                    <button type="button" class="pagination-page">2</button>
-                    <button type="button" class="pagination-page">3</button>
-                    <button type="button" class="pagination-nav next">Próxima</button>
+                    <button type="button" class="pagination-nav pagination-prev disabled" disabled>Anterior</button>
+                    <span class="pagination-page active" aria-current="page">1</span>
+                    <button type="button" class="pagination-nav pagination-next disabled" disabled>Próxima</button>
                 </nav>
             </section>
 
