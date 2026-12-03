@@ -159,15 +159,15 @@
                 <ul class="servicos-kpis">
                     <li class="servicos-kpi">
                         <span class="servicos-kpi-label">Total de serviços</span>
-                        <strong class="servicos-kpi-value">5</strong>
+                        <strong class="servicos-kpi-value">0</strong>
                     </li>
                     <li class="servicos-kpi servicos-kpi-active">
                         <span class="servicos-kpi-label">Ativos</span>
-                        <strong class="servicos-kpi-value">4</strong>
+                        <strong class="servicos-kpi-value">0</strong>
                     </li>
                     <li class="servicos-kpi servicos-kpi-inactive">
                         <span class="servicos-kpi-label">Inativos</span>
-                        <strong class="servicos-kpi-value">1</strong>
+                        <strong class="servicos-kpi-value">0</strong>
                     </li>
                 </ul>
             </section>
@@ -198,101 +198,9 @@
                 <a href="#form-servico" class="btn btn-primary">Novo serviço</a>
             </div>
 
-            <!-- Lista de serviços cadastrados (dados fictícios) -->
+            <!-- Lista de serviços cadastrados -->
             <section aria-label="Lista de serviços cadastrados">
-                <ul class="servicos-list">
-
-                    <li class="servico-card">
-                        <div class="servico-card-main">
-                            <div class="servico-card-top">
-                                <span class="servico-type-tag">Eletricista</span>
-                                <span class="servico-status servico-status-active">Ativo</span>
-                            </div>
-                            <h2 class="servico-desc">Instalação de quadro de força</h2>
-                        </div>
-                        <div class="servico-card-side">
-                            <strong class="servico-price">R$ 850,00</strong>
-                            <div class="servico-actions">
-                                <a href="#form-servico" class="servico-btn servico-btn-edit">Editar</a>
-                                <button type="button" class="servico-btn servico-btn-toggle">Desativar</button>
-                                <button type="button" class="servico-btn servico-btn-delete">Excluir</button>
-                            </div>
-                        </div>
-                    </li>
-
-                    <li class="servico-card">
-                        <div class="servico-card-main">
-                            <div class="servico-card-top">
-                                <span class="servico-type-tag">Eletricista</span>
-                                <span class="servico-status servico-status-active">Ativo</span>
-                            </div>
-                            <h2 class="servico-desc">Revisão elétrica residencial</h2>
-                        </div>
-                        <div class="servico-card-side">
-                            <strong class="servico-price">R$ 350,00</strong>
-                            <div class="servico-actions">
-                                <a href="#form-servico" class="servico-btn servico-btn-edit">Editar</a>
-                                <button type="button" class="servico-btn servico-btn-toggle">Desativar</button>
-                                <button type="button" class="servico-btn servico-btn-delete">Excluir</button>
-                            </div>
-                        </div>
-                    </li>
-
-                    <li class="servico-card">
-                        <div class="servico-card-main">
-                            <div class="servico-card-top">
-                                <span class="servico-type-tag">Eletricista</span>
-                                <span class="servico-status servico-status-active">Ativo</span>
-                            </div>
-                            <h2 class="servico-desc">Instalação de iluminação</h2>
-                        </div>
-                        <div class="servico-card-side">
-                            <strong class="servico-price">R$ 420,00</strong>
-                            <div class="servico-actions">
-                                <a href="#form-servico" class="servico-btn servico-btn-edit">Editar</a>
-                                <button type="button" class="servico-btn servico-btn-toggle">Desativar</button>
-                                <button type="button" class="servico-btn servico-btn-delete">Excluir</button>
-                            </div>
-                        </div>
-                    </li>
-
-                    <li class="servico-card">
-                        <div class="servico-card-main">
-                            <div class="servico-card-top">
-                                <span class="servico-type-tag">Eletricista</span>
-                                <span class="servico-status servico-status-active">Ativo</span>
-                            </div>
-                            <h2 class="servico-desc">Manutenção de tomadas</h2>
-                        </div>
-                        <div class="servico-card-side">
-                            <strong class="servico-price">R$ 150,00</strong>
-                            <div class="servico-actions">
-                                <a href="#form-servico" class="servico-btn servico-btn-edit">Editar</a>
-                                <button type="button" class="servico-btn servico-btn-toggle">Desativar</button>
-                                <button type="button" class="servico-btn servico-btn-delete">Excluir</button>
-                            </div>
-                        </div>
-                    </li>
-
-                    <li class="servico-card servico-card-inactive">
-                        <div class="servico-card-main">
-                            <div class="servico-card-top">
-                                <span class="servico-type-tag">Eletricista</span>
-                                <span class="servico-status servico-status-inactive">Inativo</span>
-                            </div>
-                            <h2 class="servico-desc">Instalação de chuveiro</h2>
-                        </div>
-                        <div class="servico-card-side">
-                            <strong class="servico-price">R$ 120,00</strong>
-                            <div class="servico-actions">
-                                <a href="#form-servico" class="servico-btn servico-btn-edit">Editar</a>
-                                <button type="button" class="servico-btn servico-btn-activate">Ativar</button>
-                                <button type="button" class="servico-btn servico-btn-delete">Excluir</button>
-                            </div>
-                        </div>
-                    </li>
-
-                </ul>
+                <ul class="servicos-list"></ul>
             </section>
 
             <!-- Formulário de cadastro e edição (estrutura preparada para futura exibição como modal via JS) -->
@@ -313,10 +221,6 @@
                                 <label for="categoria" class="servicos-label">Categoria</label>
                                 <select id="categoria" name="categoria" class="servicos-select">
                                     <option value="">Selecione uma categoria</option>
-                                    <option value="CAT-001" selected>Construção e Reformas</option>
-                                    <option value="CAT-002">Tecnologia e Digital</option>
-                                    <option value="CAT-003">Administrativo e Finanças</option>
-                                    <option value="CAT-004">Manutenção e Serviços</option>
                                 </select>
                             </div>
 
@@ -324,10 +228,6 @@
                                 <label for="tipo-servico" class="servicos-label">Tipo de serviço</label>
                                 <select id="tipo-servico" name="tipoServicoId" class="servicos-select" required>
                                     <option value="">Selecione o tipo de serviço</option>
-                                    <option value="eletricista" selected>Eletricista</option>
-                                    <option value="pedreiro">Pedreiro</option>
-                                    <option value="pintor">Pintor</option>
-                                    <option value="encanador">Encanador</option>
                                 </select>
                             </div>
                         </div>

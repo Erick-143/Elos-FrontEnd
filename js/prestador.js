@@ -6,7 +6,7 @@
     'use strict';
 
     const TAMANHO_MAXIMO_IMAGEM = 5 * 1024 * 1024; // 5 MB
-    const TIPOS_IMAGEM = ['image/jpeg', 'image/png'];
+    const TIPOS_IMAGEM = ['image/jpeg', 'image/png', 'image/webp'];
 
     // ---------- Utilitários ----------
     function aviso(alvo, mensagem, tipo) {
@@ -176,161 +176,623 @@
         };
     }
 
-    // ---------- 1. Meus serviços (/servicos) ----------
+    function ehIdPositivo(valor) {
+        if (valor === null || valor === undefined || valor === '') return false;
+        const num = Number(valor);
+        return Number.isSafeInteger(num) && num > 0;
+    }
+
+    // ---------- 1. Meus serviços (/servicos, /categorias, /categorias/{id}/tipos) ----------
     async function configurarServicos() {
         const lista = document.querySelector('.servicos-list');
         const form = document.querySelector('.servicos-form');
-        if (!lista || !document.querySelector('.servico-card')) return;
+        if (!lista || !form) return;
+
+        const inputBusca = document.getElementById('servicos-busca');
+        const botoesFiltro = Array.from(document.querySelectorAll('.servicos-filter'));
+        const selectCategoria = form.querySelector('#categoria');
+        const selectTipo = form.querySelector('#tipo-servico');
+        const inputDescricao = form.querySelector('#descricao');
+        const inputValor = form.querySelector('#valor');
+        const selectSituacao = form.querySelector('#situacao');
 
         let servicoEmEdicaoId = null;
+        let filtroAtual = 'todos';
+        let cardsAtuais = [];
+        const mapaTipos = new Map(); // idTipo -> { id, nome, idCategoria }
+        const tiposPorServico = new Map(); // idServico -> idTipoServico (preenchido quando conhecido na sessão/API)
 
-        const filtro = configurarListaFiltravel({
-            busca: '#servicos-busca',
-            filtros: '.servicos-filter',
-            classeAtiva: 'servicos-filter-active',
-            itens: '.servico-card',
-            texto: (card) => card.querySelector('.servico-card-main').textContent,
-            corresponde: (card, f) => {
-                const inativo = card.classList.contains('servico-card-inactive');
-                if (f === 'ativos') return !inativo;
-                if (f === 'inativos') return inativo;
-                return true;
+        const avisoVazioBusca = document.createElement('p');
+        avisoVazioBusca.className = 'empty-state-message';
+        avisoVazioBusca.setAttribute('role', 'status');
+        avisoVazioBusca.setAttribute('aria-live', 'polite');
+        avisoVazioBusca.textContent = 'Nenhum serviço encontrado para o filtro informado.';
+        avisoVazioBusca.style.display = 'none';
+        if (lista.parentElement) {
+            lista.parentElement.insertBefore(avisoVazioBusca, lista.nextSibling);
+        }
+
+        const avisoLimitacaoLocal = document.createElement('p');
+        avisoLimitacaoLocal.className = 'servicos-hint';
+        avisoLimitacaoLocal.setAttribute('role', 'note');
+        avisoLimitacaoLocal.textContent = 'Exibindo serviços vinculados a este prestador neste navegador. Serviços cadastrados em outros navegadores dependem da identificação de propriedade na API.';
+        avisoLimitacaoLocal.style.marginTop = '12px';
+        avisoLimitacaoLocal.style.display = 'none';
+        if (lista.parentElement) {
+            lista.parentElement.appendChild(avisoLimitacaoLocal);
+        }
+
+        function obterIdPrestadorAtual() {
+            const usuario = global.ElosAuth && typeof global.ElosAuth.getUsuario === 'function'
+                ? global.ElosAuth.getUsuario()
+                : null;
+            return usuario && ehIdPositivo(usuario.idPrestador) ? Number(usuario.idPrestador) : null;
+        }
+
+        function obterChaveServicosLocais(idPrestador) {
+            const base = global.ElosApi && typeof global.ElosApi.getBaseUrl === 'function'
+                ? global.ElosApi.getBaseUrl()
+                : 'default';
+            return `elos_servicos_prestador::${base}::${idPrestador}`;
+        }
+
+        function lerAssociacoesLocais(idPrestador) {
+            const mapa = new Map();
+            if (!ehIdPositivo(idPrestador) || typeof localStorage === 'undefined') return mapa;
+            try {
+                const raw = localStorage.getItem(obterChaveServicosLocais(idPrestador));
+                if (!raw) return mapa;
+                const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== 'object') return mapa;
+                Object.keys(parsed).forEach((chave) => {
+                    const reg = parsed[chave];
+                    if (
+                        reg &&
+                        ehIdPositivo(reg.idServico) &&
+                        Number(reg.idPrestador) === Number(idPrestador) &&
+                        ehIdPositivo(reg.idTipoServico)
+                    ) {
+                        mapa.set(Number(reg.idServico), {
+                            idServico: Number(reg.idServico),
+                            idPrestador: Number(idPrestador),
+                            idTipoServico: Number(reg.idTipoServico)
+                        });
+                    }
+                });
+            } catch (_err) {
+                // Ignora dados locais inválidos
             }
-        });
+            return mapa;
+        }
 
-        function atualizarIndicadores() {
+        function persistirAssociacoesLocais(idPrestador, mapa) {
+            if (!ehIdPositivo(idPrestador) || typeof localStorage === 'undefined') return;
+            try {
+                const obj = {};
+                mapa.forEach((reg, idServ) => {
+                    obj[String(idServ)] = reg;
+                });
+                localStorage.setItem(obterChaveServicosLocais(idPrestador), JSON.stringify(obj));
+            } catch (_err) {
+                // Ignora indisponibilidade de storage
+            }
+        }
+
+        function salvarAssociacaoLocal(idPrestador, idServico, idTipoServico) {
+            if (!ehIdPositivo(idPrestador) || !ehIdPositivo(idServico) || !ehIdPositivo(idTipoServico)) return;
+            const mapa = lerAssociacoesLocais(idPrestador);
+            mapa.set(Number(idServico), {
+                idServico: Number(idServico),
+                idPrestador: Number(idPrestador),
+                idTipoServico: Number(idTipoServico)
+            });
+            persistirAssociacoesLocais(idPrestador, mapa);
+        }
+
+        function removerAssociacaoLocal(idPrestador, idServico) {
+            if (!ehIdPositivo(idPrestador) || !ehIdPositivo(idServico)) return;
+            const mapa = lerAssociacoesLocais(idPrestador);
+            if (mapa.delete(Number(idServico))) {
+                persistirAssociacoesLocais(idPrestador, mapa);
+            }
+        }
+
+        function atualizarIndicadores(total, ativos, inativos) {
             const valores = document.querySelectorAll('.servicos-kpi-value');
-            const cards = document.querySelectorAll('.servico-card');
-            const inativos = document.querySelectorAll('.servico-card.servico-card-inactive').length;
             if (valores.length >= 3) {
-                valores[0].textContent = String(cards.length);
-                valores[1].textContent = String(cards.length - inativos);
+                valores[0].textContent = String(total);
+                valores[1].textContent = String(ativos);
                 valores[2].textContent = String(inativos);
             }
         }
 
-        function definirSituacao(card, ativo) {
-            const status = card.querySelector('.servico-status');
-            const botao = card.querySelector('.servico-btn-toggle, .servico-btn-activate');
-            card.classList.toggle('servico-card-inactive', !ativo);
-            if (status) {
-                status.className = 'servico-status ' + (ativo ? 'servico-status-active' : 'servico-status-inactive');
-                status.textContent = ativo ? 'Ativo' : 'Inativo';
+        function aplicarFiltros() {
+            const termo = inputBusca ? normalizar(inputBusca.value) : '';
+            let visiveis = 0;
+            cardsAtuais.forEach((card) => {
+                const inativo = card.classList.contains('servico-card-inactive');
+                const bateFiltro = filtroAtual === 'ativos'
+                    ? !inativo
+                    : filtroAtual === 'inativos'
+                        ? inativo
+                        : true;
+                const main = card.querySelector('.servico-card-main');
+                const bateBusca = !termo || normalizar(main ? main.textContent : card.textContent).includes(termo);
+                const mostrar = bateFiltro && bateBusca;
+                card.style.display = mostrar ? '' : 'none';
+                if (mostrar) visiveis += 1;
+            });
+            avisoVazioBusca.style.display = cardsAtuais.length > 0 && visiveis === 0 ? '' : 'none';
+        }
+
+        function preencherSelect(selectEl, placeholder, opcoes, valorSelecionado) {
+            if (!selectEl) return;
+            selectEl.textContent = '';
+            const optPadrao = document.createElement('option');
+            optPadrao.value = '';
+            optPadrao.textContent = placeholder;
+            selectEl.appendChild(optPadrao);
+
+            opcoes.forEach((op) => {
+                const option = document.createElement('option');
+                option.value = String(op.id);
+                option.textContent = String(op.nome || '').trim();
+                selectEl.appendChild(option);
+            });
+
+            if (valorSelecionado != null && opcoes.some((o) => Number(o.id) === Number(valorSelecionado))) {
+                selectEl.value = String(valorSelecionado);
             }
-            if (botao) {
-                botao.className = 'servico-btn ' + (ativo ? 'servico-btn-toggle' : 'servico-btn-activate');
-                botao.textContent = ativo ? 'Desativar' : 'Ativar';
+        }
+
+        async function carregarTiposPorCategoria(idCategoria, idTipoSelecionar) {
+            if (!selectTipo) return;
+            if (!ehIdPositivo(idCategoria)) {
+                preencherSelect(selectTipo, 'Selecione uma categoria primeiro', [], null);
+                selectTipo.disabled = true;
+                return;
             }
+
+            selectTipo.disabled = true;
+            preencherSelect(selectTipo, 'Carregando tipos de serviço...', [], null);
+            try {
+                const resp = await global.ElosApi.get(
+                    global.ElosApi.endpoints.catalogo.tiposCategoria(Number(idCategoria))
+                );
+                const tipos = Array.isArray(resp) ? resp.filter((t) => t && ehIdPositivo(t.id)) : [];
+                tipos.forEach((t) => {
+                    mapaTipos.set(Number(t.id), {
+                        id: Number(t.id),
+                        nome: String(t.nome || '').trim(),
+                        idCategoria: Number(idCategoria)
+                    });
+                });
+
+                if (!tipos.length) {
+                    preencherSelect(selectTipo, 'Nenhum tipo de serviço ativo nesta categoria', [], null);
+                    selectTipo.disabled = true;
+                    return;
+                }
+
+                preencherSelect(selectTipo, 'Selecione o tipo de serviço', tipos, idTipoSelecionar);
+                selectTipo.disabled = false;
+            } catch (err) {
+                preencherSelect(selectTipo, 'Erro ao carregar tipos de serviço', [], null);
+                selectTipo.disabled = true;
+                aviso(form, (err && err.message) || 'Não foi possível carregar os tipos de serviço.', 'erro');
+            }
+        }
+
+        async function carregarCategorias() {
+            if (!selectCategoria || !global.ElosApi) return;
+            selectCategoria.disabled = true;
+            preencherSelect(selectCategoria, 'Carregando categorias...', [], null);
+            if (selectTipo) {
+                selectTipo.disabled = true;
+                preencherSelect(selectTipo, 'Selecione uma categoria primeiro', [], null);
+            }
+
+            try {
+                const resp = await global.ElosApi.get(global.ElosApi.endpoints.catalogo.categorias);
+                const categorias = Array.isArray(resp) ? resp.filter((c) => c && ehIdPositivo(c.id)) : [];
+                if (!categorias.length) {
+                    preencherSelect(selectCategoria, 'Nenhuma categoria ativa disponível', [], null);
+                    selectCategoria.disabled = true;
+                    return;
+                }
+
+                preencherSelect(selectCategoria, 'Selecione uma categoria', categorias, null);
+                selectCategoria.disabled = false;
+            } catch (err) {
+                preencherSelect(selectCategoria, 'Erro ao carregar categorias', [], null);
+                selectCategoria.disabled = true;
+                aviso(form, (err && err.message) || 'Não foi possível carregar as categorias.', 'erro');
+            }
+        }
+
+        function renderizarEstadoLista(mensagem, incluirTentarNovamente) {
+            lista.textContent = '';
+            cardsAtuais = [];
+            avisoVazioBusca.style.display = 'none';
+
+            const li = document.createElement('li');
+            li.className = 'servico-card';
+            li.style.justifyContent = 'center';
+            li.textContent = mensagem;
+
+            if (incluirTentarNovamente) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'btn btn-primary';
+                btn.textContent = 'Tentar novamente';
+                btn.style.marginLeft = '12px';
+                btn.addEventListener('click', () => carregarServicos());
+                li.appendChild(btn);
+            }
+
+            lista.appendChild(li);
+        }
+
+        function criarCardServico(servico) {
+            const idServico = Number(servico.id);
+            const ativo = String(servico.status || '').trim().toUpperCase() === 'ATIVO';
+            const tipoIdApi = ehIdPositivo(servico.idTipoServico) ? Number(servico.idTipoServico) : null;
+            const tipoId = tipoIdApi || tiposPorServico.get(idServico) || null;
+            if (tipoIdApi) tiposPorServico.set(idServico, tipoIdApi);
+
+            const infoTipo = tipoId ? mapaTipos.get(tipoId) : null;
+            const rotuloTipo = (servico.nomeTipoServico && String(servico.nomeTipoServico).trim())
+                || (infoTipo && infoTipo.nome)
+                || `Serviço #${idServico}`;
+
+            const li = document.createElement('li');
+            li.className = ativo ? 'servico-card' : 'servico-card servico-card-inactive';
+            li.dataset.id = String(idServico);
+            li.dataset.valor = String(Number(servico.valor) || 0);
+            if (tipoId) li.dataset.tipoId = String(tipoId);
+
+            const mainDiv = document.createElement('div');
+            mainDiv.className = 'servico-card-main';
+
+            const topDiv = document.createElement('div');
+            topDiv.className = 'servico-card-top';
+
+            const tagSpan = document.createElement('span');
+            tagSpan.className = 'servico-type-tag';
+            tagSpan.textContent = rotuloTipo;
+
+            const statusSpan = document.createElement('span');
+            statusSpan.className = `servico-status ${ativo ? 'servico-status-active' : 'servico-status-inactive'}`;
+            statusSpan.textContent = ativo ? 'Ativo' : 'Inativo';
+
+            topDiv.appendChild(tagSpan);
+            topDiv.appendChild(statusSpan);
+
+            const h2 = document.createElement('h2');
+            h2.className = 'servico-desc';
+            h2.textContent = String(servico.descricao || '').trim();
+
+            mainDiv.appendChild(topDiv);
+            mainDiv.appendChild(h2);
+
+            const sideDiv = document.createElement('div');
+            sideDiv.className = 'servico-card-side';
+
+            const priceEl = document.createElement('strong');
+            priceEl.className = 'servico-price';
+            priceEl.textContent = formatarMoeda(servico.valor);
+
+            const actionsDiv = document.createElement('div');
+            actionsDiv.className = 'servico-actions';
+
+            const editLink = document.createElement('a');
+            editLink.href = '#form-servico';
+            editLink.className = 'servico-btn servico-btn-edit';
+            editLink.textContent = 'Editar';
+
+            const toggleBtn = document.createElement('button');
+            toggleBtn.type = 'button';
+            toggleBtn.className = `servico-btn ${ativo ? 'servico-btn-toggle' : 'servico-btn-activate'}`;
+            toggleBtn.textContent = ativo ? 'Desativar' : 'Ativar';
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.className = 'servico-btn servico-btn-delete';
+            deleteBtn.textContent = 'Excluir';
+
+            actionsDiv.appendChild(editLink);
+            actionsDiv.appendChild(toggleBtn);
+            actionsDiv.appendChild(deleteBtn);
+
+            sideDiv.appendChild(priceEl);
+            sideDiv.appendChild(actionsDiv);
+
+            li.appendChild(mainDiv);
+            li.appendChild(sideDiv);
+            return li;
+        }
+
+        function prepararEdicao(card, statusForcado, avisoExtra) {
+            const idServico = ehIdPositivo(card.dataset.id) ? Number(card.dataset.id) : null;
+            if (!idServico) return;
+
+            servicoEmEdicaoId = idServico;
+            const descEl = card.querySelector('.servico-desc');
+            const valorNum = Number(card.dataset.valor);
+
+            if (inputDescricao && descEl) inputDescricao.value = descEl.textContent.trim();
+            if (inputValor && Number.isFinite(valorNum) && valorNum > 0) {
+                inputValor.value = valorNum.toFixed(2);
+            }
+            if (selectSituacao) {
+                selectSituacao.value = statusForcado
+                    || (card.classList.contains('servico-card-inactive') ? 'INATIVO' : 'ATIVO');
+            }
+
+            const tipoId = ehIdPositivo(card.dataset.tipoId) ? Number(card.dataset.tipoId) : null;
+            const infoTipo = tipoId ? mapaTipos.get(tipoId) : null;
+            if (infoTipo && selectCategoria) {
+                selectCategoria.value = String(infoTipo.idCategoria);
+                carregarTiposPorCategoria(infoTipo.idCategoria, infoTipo.id);
+            } else if (selectTipo && tipoId && Array.from(selectTipo.options).some((o) => Number(o.value) === tipoId)) {
+                selectTipo.value = String(tipoId);
+            } else if (selectTipo) {
+                selectTipo.value = '';
+            }
+
+            if (avisoExtra) {
+                aviso(form, avisoExtra, 'info');
+            } else if (global.ElosAuth) {
+                global.ElosAuth.limparAvisoForm(form);
+            }
+
+            if (inputDescricao) setTimeout(() => inputDescricao.focus(), 0);
+        }
+
+        async function carregarServicos() {
+            if (!global.ElosApi || !global.ElosAuth || !global.ElosAuth.estaAutenticado()) return;
+            atualizarIndicadores('—', '—', '—');
+            renderizarEstadoLista('Carregando serviços...', false);
+
+            try {
+                const resp = await global.ElosApi.get(global.ElosApi.endpoints.catalogo.servicos);
+                const todos = Array.isArray(resp) ? resp.filter((s) => s && ehIdPositivo(s.id)) : [];
+                const idPrestadorAtual = obterIdPrestadorAtual();
+
+                // Prioriza propriedade vinda da API quando disponível; caso contrário, cruza apenas
+                // serviços associados localmente ao prestador autenticado neste ambiente.
+                const apiInformaPropriedade = todos.some((s) => ehIdPositivo(s.idPrestador));
+                const associacoesLocais = lerAssociacoesLocais(idPrestadorAtual);
+                let servicos = [];
+
+                if (apiInformaPropriedade) {
+                    avisoLimitacaoLocal.style.display = 'none';
+                    servicos = idPrestadorAtual
+                        ? todos.filter((s) => Number(s.idPrestador) === idPrestadorAtual)
+                        : [];
+                } else {
+                    avisoLimitacaoLocal.style.display = '';
+                    servicos = idPrestadorAtual
+                        ? todos.filter((s) => associacoesLocais.has(Number(s.id)))
+                        : [];
+                }
+
+                servicos.forEach((s) => {
+                    const idServ = Number(s.id);
+                    if (ehIdPositivo(s.idTipoServico)) {
+                        tiposPorServico.set(idServ, Number(s.idTipoServico));
+                    } else if (associacoesLocais.has(idServ)) {
+                        tiposPorServico.set(idServ, associacoesLocais.get(idServ).idTipoServico);
+                    }
+                });
+
+                if (!servicos.length) {
+                    atualizarIndicadores(0, 0, 0);
+                    renderizarEstadoLista('Nenhum serviço cadastrado para este prestador.', false);
+                    return;
+                }
+
+                lista.textContent = '';
+                let ativos = 0;
+                cardsAtuais = servicos.map((s) => {
+                    if (String(s.status || '').trim().toUpperCase() === 'ATIVO') ativos += 1;
+                    const card = criarCardServico(s);
+                    lista.appendChild(card);
+                    return card;
+                });
+
+                atualizarIndicadores(servicos.length, ativos, servicos.length - ativos);
+                aplicarFiltros();
+            } catch (err) {
+                atualizarIndicadores(0, 0, 0);
+                renderizarEstadoLista(
+                    (err && err.message) || 'Não foi possível carregar os serviços.',
+                    true
+                );
+            }
+        }
+
+        if (inputBusca) {
+            const formBusca = inputBusca.closest('form');
+            if (formBusca) formBusca.addEventListener('submit', (e) => e.preventDefault());
+            inputBusca.addEventListener('input', aplicarFiltros);
+        }
+
+        botoesFiltro.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                filtroAtual = normalizar(btn.textContent);
+                botoesFiltro.forEach((b) => {
+                    const ativo = b === btn;
+                    b.classList.toggle('servicos-filter-active', ativo);
+                    b.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+                });
+                aplicarFiltros();
+            });
+        });
+
+        if (selectCategoria) {
+            selectCategoria.addEventListener('change', () => {
+                carregarTiposPorCategoria(selectCategoria.value, null);
+            });
         }
 
         lista.addEventListener('click', async (event) => {
             const alvo = event.target.closest('button, a');
             if (!alvo) return;
             const card = alvo.closest('.servico-card');
-            if (!card) return;
+            if (!card || !ehIdPositivo(card.dataset.id)) return;
 
-            const idServico = extrairIdNumerico(card.dataset.id, null);
+            const idServico = Number(card.dataset.id);
 
-            if (alvo.classList.contains('servico-btn-edit') && form) {
-                servicoEmEdicaoId = idServico;
-                const descricao = form.querySelector('#descricao');
-                const valor = form.querySelector('#valor');
-                const situacao = form.querySelector('#situacao');
-                const tipo = form.querySelector('#tipo-servico');
-                const tag = card.querySelector('.servico-type-tag');
-
-                if (descricao) descricao.value = card.querySelector('.servico-desc').textContent.trim();
-                if (valor) valor.value = lerMoeda(card.querySelector('.servico-price').textContent).toFixed(2);
-                if (situacao) situacao.value = card.classList.contains('servico-card-inactive') ? 'INATIVO' : 'ATIVO';
-                if (tipo && tag) {
-                    const opcao = Array.from(tipo.options).find((o) => o.value === normalizar(tag.textContent));
-                    if (opcao) tipo.value = opcao.value;
-                }
-                if (global.ElosAuth) global.ElosAuth.limparAvisoForm(form);
-                if (descricao) setTimeout(() => descricao.focus(), 0);
+            if (alvo.classList.contains('servico-btn-edit')) {
+                const tipoId = ehIdPositivo(card.dataset.tipoId) ? Number(card.dataset.tipoId) : null;
+                prepararEdicao(
+                    card,
+                    null,
+                    tipoId ? null : 'Selecione a categoria e o tipo de serviço antes de salvar a edição.'
+                );
                 return;
             }
 
             if (alvo.classList.contains('servico-btn-toggle') || alvo.classList.contains('servico-btn-activate')) {
                 const ativar = alvo.classList.contains('servico-btn-activate');
                 const novoStatus = ativar ? 'ATIVO' : 'INATIVO';
-                if (global.ElosApi && idServico) {
-                    try {
-                        await global.ElosApi.put(global.ElosApi.endpoints.catalogo.servicoPorId(idServico), {
-                            idTipoServico: extrairIdNumerico(card.dataset.tipoId, 1),
-                            descricao: card.querySelector('.servico-desc').textContent.trim(),
-                            valor: lerMoeda(card.querySelector('.servico-price').textContent) || 100,
-                            status: novoStatus
-                        });
-                    } catch (err) {
-                        aviso(card, (err && err.message) || 'Erro ao atualizar status do serviço.', 'erro');
-                        return;
-                    }
+                const tipoId = ehIdPositivo(card.dataset.tipoId) ? Number(card.dataset.tipoId) : null;
+
+                // PUT /servicos/{id} exige idTipoServico (@NotNull); sem fallback fixo, solicita seleção no formulário
+                if (!tipoId) {
+                    prepararEdicao(
+                        card,
+                        novoStatus,
+                        `Para ${ativar ? 'ativar' : 'desativar'} este serviço, selecione o tipo de serviço e clique em Salvar.`
+                    );
+                    return;
                 }
-                definirSituacao(card, ativar);
-            } else if (alvo.classList.contains('servico-btn-delete')) {
-                const nome = card.querySelector('.servico-desc').textContent.trim();
-                if (!global.confirm('Deseja excluir o serviço "' + nome + '"?')) return;
-                if (global.ElosApi && idServico) {
-                    try {
-                        await global.ElosApi.delete(global.ElosApi.endpoints.catalogo.servicoPorId(idServico));
-                    } catch (err) {
-                        aviso(card, (err && err.message) || 'Erro ao excluir serviço.', 'erro');
-                        return;
-                    }
+
+                const descEl = card.querySelector('.servico-desc');
+                const valorNum = Number(card.dataset.valor);
+                if (!descEl || !descEl.textContent.trim() || !Number.isFinite(valorNum) || valorNum <= 0) {
+                    prepararEdicao(card, novoStatus, 'Revise os dados do serviço e clique em Salvar.');
+                    return;
                 }
-                card.remove();
-            } else {
+
+                alvo.disabled = true;
+                try {
+                    await global.ElosApi.put(global.ElosApi.endpoints.catalogo.servicoPorId(idServico), {
+                        idTipoServico: tipoId,
+                        descricao: descEl.textContent.trim(),
+                        valor: valorNum,
+                        status: novoStatus
+                    });
+                    salvarAssociacaoLocal(obterIdPrestadorAtual(), idServico, tipoId);
+                    await carregarServicos();
+                } catch (err) {
+                    alvo.disabled = false;
+                    aviso(card, (err && err.message) || 'Erro ao atualizar status do serviço.', 'erro');
+                }
                 return;
             }
-            atualizarIndicadores();
-            if (filtro) filtro.aplicar();
-        });
 
-        if (form) {
-            form.addEventListener('submit', async (event) => {
-                event.preventDefault();
-                if (!validarFormulario(form)) return;
+            if (alvo.classList.contains('servico-btn-delete')) {
+                const descEl = card.querySelector('.servico-desc');
+                const nome = descEl ? descEl.textContent.trim() : `#${idServico}`;
+                if (!global.confirm('Deseja excluir o serviço "' + nome + '"?')) return;
 
-                const tipoEl = form.querySelector('#tipo-servico');
-                const descEl = form.querySelector('#descricao');
-                const valorEl = form.querySelector('#valor');
-                const statusEl = form.querySelector('#situacao');
-
-                // ServicoRequest(idTipoServico, descricao, valor, status)
-                const payload = {
-                    idTipoServico: extrairIdNumerico(tipoEl && tipoEl.value, 1),
-                    descricao: descEl ? descEl.value.trim() : '',
-                    valor: valorEl ? parseFloat(valorEl.value) : 0,
-                    status: statusEl && statusEl.value === 'INATIVO' ? 'INATIVO' : 'ATIVO'
-                };
-
-                alternarBotao(form, true, 'Salvando...');
+                alvo.disabled = true;
                 try {
-                    if (servicoEmEdicaoId) {
-                        await global.ElosApi.put(
-                            global.ElosApi.endpoints.catalogo.servicoPorId(servicoEmEdicaoId),
-                            payload
-                        );
-                        aviso(form, 'Serviço atualizado com sucesso!', 'sucesso');
+                    await global.ElosApi.delete(global.ElosApi.endpoints.catalogo.servicoPorId(idServico));
+                    if (servicoEmEdicaoId === idServico) {
                         servicoEmEdicaoId = null;
-                    } else {
-                        await global.ElosApi.post(global.ElosApi.endpoints.catalogo.servicos, payload);
-                        aviso(form, 'Serviço cadastrado com sucesso!', 'sucesso');
                         form.reset();
                     }
+                    tiposPorServico.delete(idServico);
+                    removerAssociacaoLocal(obterIdPrestadorAtual(), idServico);
+                    await carregarServicos();
                 } catch (err) {
-                    aviso(form, (err && err.message) || 'Erro ao salvar serviço.', 'erro');
-                } finally {
-                    alternarBotao(form, false);
+                    alvo.disabled = false;
+                    aviso(card, (err && err.message) || 'Erro ao excluir serviço.', 'erro');
                 }
-            });
+            }
+        });
 
-            form.addEventListener('reset', () => {
-                servicoEmEdicaoId = null;
-                if (global.ElosAuth) global.ElosAuth.limparAvisoForm(form);
-            });
-        }
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (!validarFormulario(form)) return;
+
+            const idTipoServico = selectTipo && ehIdPositivo(selectTipo.value) ? Number(selectTipo.value) : null;
+            const descricao = inputDescricao ? inputDescricao.value.trim() : '';
+            const valorBruto = inputValor ? inputValor.value.trim() : '';
+            const valor = Number(valorBruto);
+            const status = selectSituacao && selectSituacao.value === 'INATIVO'
+                ? 'INATIVO'
+                : selectSituacao && selectSituacao.value === 'ATIVO'
+                    ? 'ATIVO'
+                    : null;
+
+            if (!idTipoServico) {
+                aviso(form, 'Selecione uma categoria e um tipo de serviço válido.', 'erro');
+                if (selectTipo) selectTipo.focus();
+                return;
+            }
+            if (!descricao || descricao.length > 255) {
+                aviso(form, 'Informe uma descrição válida de até 255 caracteres.', 'erro');
+                if (inputDescricao) inputDescricao.focus();
+                return;
+            }
+            if (!Number.isFinite(valor) || valor <= 0 || valor > 99999999.99 || !/^\d{1,8}(\.\d{1,2})?$/.test(valorBruto)) {
+                aviso(form, 'Informe um valor válido maior que zero (até 8 dígitos inteiros e 2 decimais).', 'erro');
+                if (inputValor) inputValor.focus();
+                return;
+            }
+            if (!status) {
+                aviso(form, 'Selecione uma situação válida (ATIVO ou INATIVO).', 'erro');
+                if (selectSituacao) selectSituacao.focus();
+                return;
+            }
+
+            // ServicoRequest(idTipoServico, descricao, valor, status)
+            const payload = { idTipoServico, descricao, valor, status };
+
+            alternarBotao(form, true, 'Salvando...');
+            try {
+                if (ehIdPositivo(servicoEmEdicaoId)) {
+                    const idEditado = servicoEmEdicaoId;
+                    await global.ElosApi.put(
+                        global.ElosApi.endpoints.catalogo.servicoPorId(idEditado),
+                        payload
+                    );
+                    tiposPorServico.set(idEditado, idTipoServico);
+                    salvarAssociacaoLocal(obterIdPrestadorAtual(), idEditado, idTipoServico);
+                    servicoEmEdicaoId = null;
+                    form.reset();
+                    aviso(form, 'Serviço atualizado com sucesso!', 'sucesso');
+                } else {
+                    const criado = await global.ElosApi.post(global.ElosApi.endpoints.catalogo.servicos, payload);
+                    if (criado && ehIdPositivo(criado.id)) {
+                        tiposPorServico.set(Number(criado.id), idTipoServico);
+                        salvarAssociacaoLocal(obterIdPrestadorAtual(), Number(criado.id), idTipoServico);
+                    }
+                    form.reset();
+                    aviso(form, 'Serviço cadastrado com sucesso!', 'sucesso');
+                }
+                await carregarServicos();
+            } catch (err) {
+                aviso(form, (err && err.message) || 'Erro ao salvar serviço.', 'erro');
+            } finally {
+                alternarBotao(form, false);
+            }
+        });
+
+        form.addEventListener('reset', () => {
+            servicoEmEdicaoId = null;
+            if (selectTipo) {
+                preencherSelect(selectTipo, 'Selecione uma categoria primeiro', [], null);
+                selectTipo.disabled = true;
+            }
+            if (global.ElosAuth) global.ElosAuth.limparAvisoForm(form);
+        });
+
+        await Promise.all([carregarCategorias(), carregarServicos()]);
     }
 
     // ---------- 2. Propostas recebidas (/contratacoes/{id}/aceitar e /recusar) ----------
@@ -818,76 +1280,388 @@
     // ---------- 8. Portfólio (/portfolio/meu e /portfolio/meu/fotos) ----------
     function validarImagem(input, alvoAviso, elementoNome) {
         const arquivo = input.files && input.files[0];
-        if (!arquivo) return;
+        if (!arquivo) return false;
         if (TIPOS_IMAGEM.indexOf(arquivo.type) === -1) {
             input.value = '';
-            aviso(alvoAviso, 'Formato inválido. Envie uma imagem JPEG ou PNG.', 'erro');
-            return;
+            aviso(alvoAviso, 'Formato inválido. Envie uma imagem JPEG, PNG ou WEBP.', 'erro');
+            return false;
         }
         if (arquivo.size > TAMANHO_MAXIMO_IMAGEM) {
             input.value = '';
             aviso(alvoAviso, 'A imagem excede o limite de 5 MB.', 'erro');
-            return;
+            return false;
         }
         if (global.ElosAuth) global.ElosAuth.limparAvisoForm(alvoAviso);
         if (elementoNome) elementoNome.textContent = 'Selecionado: ' + arquivo.name;
+        return true;
     }
 
     async function configurarPortfolio() {
         const form = document.querySelector('.portfolio-form');
         if (!form) return;
 
-        // Carrega dados atuais do portfólio se já existir no catalogo-service
-        if (global.ElosApi && global.ElosAuth && global.ElosAuth.estaAutenticado()) {
+        const descEl = form.querySelector('#descricao-profissional');
+        const curriculoEl = form.querySelector('#curriculo-qualificacoes');
+        const cidadeEl = form.querySelector('#cidade');
+        const regiaoEl = form.querySelector('#regiao');
+        const fotoUrlEl = document.getElementById('foto-perfil-url');
+        const avatarPreview = document.querySelector('.portfolio-photo-initials');
+        const linkPublico = form.querySelector('.portfolio-public-link');
+        const galeria = document.querySelector('.portfolio-gallery');
+        const formFoto = document.querySelector('.portfolio-add-photo');
+        const novaFoto = document.getElementById('nova-foto');
+        const descFotoEl = document.getElementById('descricao-foto');
+        const btnAddFoto = formFoto ? formFoto.querySelector('button[type="submit"]') : null;
+
+        let portfolioExiste = false;
+        let fotoPerfilAtual = null;
+        let fotoPerfilAlterada = false;
+        const objectUrlsAtivas = [];
+
+        function obterIniciais(nome) {
+            const partes = String(nome || '').trim().split(/\s+/).filter(Boolean);
+            if (!partes.length) return 'PR';
+            if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+            return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+        }
+
+        function validarUrlFotoPerfil(valor) {
+            const limpo = String(valor || '').trim();
+            if (!limpo) return { valido: true, url: null };
+            if (limpo.length > 255) {
+                return { valido: false, erro: 'A URL da foto de perfil deve ter no máximo 255 caracteres.' };
+            }
             try {
-                const meu = await global.ElosApi.get(global.ElosApi.endpoints.catalogo.meuPortfolio);
-                if (meu) {
-                    const cidadeEl = form.querySelector('#cidade');
-                    const regiaoEl = form.querySelector('#regiao');
-                    const curriculoEl = form.querySelector('#curriculo-qualificacoes');
-                    const descEl = form.querySelector('#descricao-portfolio, textarea');
-                    if (cidadeEl && meu.cidade) cidadeEl.value = meu.cidade;
-                    if (regiaoEl && meu.regiao) regiaoEl.value = meu.regiao;
-                    if (curriculoEl && meu.curriculo) curriculoEl.value = meu.curriculo;
-                    if (descEl && meu.descricao) descEl.value = meu.descricao;
+                const parsed = new URL(limpo);
+                if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+                    return { valido: false, erro: 'A URL da foto de perfil deve usar protocolo HTTP ou HTTPS.' };
                 }
+                return { valido: true, url: parsed.href };
             } catch (_err) {
-                // Novo portfólio ainda não salvo
+                return { valido: false, erro: 'Informe uma URL HTTP ou HTTPS válida para a foto de perfil.' };
             }
         }
 
+        function ehErroPortfolioNaoCadastrado(err) {
+            if (!err || err.status !== 404) return false;
+            const textos = [];
+            if (typeof err.message === 'string') textos.push(err.message);
+            if (typeof err.payload === 'string') {
+                textos.push(err.payload);
+            } else if (err.payload && typeof err.payload === 'object') {
+                ['mensagem', 'message', 'erro', 'error'].forEach((k) => {
+                    if (typeof err.payload[k] === 'string') textos.push(err.payload[k]);
+                });
+            }
+            return textos.some((t) => normalizar(t).replace(/\.$/, '') === 'portfolio nao cadastrado');
+        }
+
+        function atualizarIdentificacaoUsuario() {
+            const usuario = global.ElosAuth && typeof global.ElosAuth.getUsuario === 'function'
+                ? global.ElosAuth.getUsuario()
+                : null;
+            const iniciais = obterIniciais(usuario && usuario.name);
+            const nomeTop = document.querySelector('.prestador-user-name');
+            const avatarTop = document.querySelector('.prestador-user-avatar');
+            if (nomeTop && usuario && usuario.name) nomeTop.textContent = usuario.name;
+            if (avatarTop) avatarTop.textContent = iniciais;
+            if (avatarPreview) {
+                avatarPreview.textContent = iniciais;
+                avatarPreview.setAttribute('aria-label', usuario && usuario.name ? `Avatar de ${usuario.name}` : 'Avatar do prestador');
+            }
+            if (linkPublico && usuario && ehIdPositivo(usuario.idPrestador)) {
+                linkPublico.href = `./perfil-prestador.html?id=${encodeURIComponent(String(usuario.idPrestador))}`;
+            }
+        }
+
+        function atualizarPreviewFotoPerfil(urlFoto) {
+            if (!avatarPreview) return;
+            const validacao = validarUrlFotoPerfil(urlFoto);
+            if (validacao.valido && validacao.url) {
+                avatarPreview.style.backgroundImage = `url("${validacao.url.replace(/"/g, '%22')}")`;
+                avatarPreview.style.backgroundSize = 'cover';
+                avatarPreview.style.backgroundPosition = 'center';
+                avatarPreview.style.color = 'transparent';
+            } else {
+                avatarPreview.style.backgroundImage = '';
+                avatarPreview.style.backgroundSize = '';
+                avatarPreview.style.backgroundPosition = '';
+                avatarPreview.style.color = '';
+            }
+        }
+
+        function atualizarContadores() {
+            form.querySelectorAll('textarea[maxlength]').forEach((campo) => {
+                const field = campo.closest('.portfolio-field');
+                const contador = field && field.querySelector('.portfolio-counter');
+                const maximo = campo.getAttribute('maxlength');
+                if (contador && maximo) {
+                    contador.textContent = campo.value.length + ' / ' + maximo + ' caracteres';
+                }
+            });
+        }
+
+        function liberarObjectUrls() {
+            while (objectUrlsAtivas.length > 0) {
+                const url = objectUrlsAtivas.pop();
+                try {
+                    if (global.URL && typeof global.URL.revokeObjectURL === 'function') {
+                        global.URL.revokeObjectURL(url);
+                    }
+                } catch (_err) {
+                    // Ignora falha ao revogar ObjectURL
+                }
+            }
+        }
+
+        if (typeof global.addEventListener === 'function') {
+            global.addEventListener('beforeunload', liberarObjectUrls);
+            global.addEventListener('pagehide', liberarObjectUrls);
+        }
+
+        function alternarFormularioFotos(habilitado) {
+            if (btnAddFoto) btnAddFoto.disabled = !habilitado;
+            if (novaFoto) novaFoto.disabled = !habilitado;
+            if (descFotoEl) descFotoEl.disabled = !habilitado;
+        }
+
+        function renderizarEstadoGaleria(mensagem, incluirTentarNovamente) {
+            if (!galeria) return;
+            liberarObjectUrls();
+            galeria.textContent = '';
+
+            const li = document.createElement('li');
+            li.className = 'portfolio-gallery-item';
+            li.style.justifyContent = 'center';
+            li.style.textAlign = 'center';
+            li.style.padding = '20px 16px';
+            li.textContent = mensagem;
+
+            if (incluirTentarNovamente) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'btn btn-primary';
+                btn.textContent = 'Tentar novamente';
+                btn.style.marginTop = '10px';
+                btn.addEventListener('click', () => carregarPortfolio());
+                li.appendChild(btn);
+            }
+
+            galeria.appendChild(li);
+        }
+
+        async function carregarImagemProtegida(idFoto, imgEl, placeholderEl) {
+            try {
+                const token = global.ElosAuth && typeof global.ElosAuth.getToken === 'function'
+                    ? global.ElosAuth.getToken()
+                    : localStorage.getItem('elos_auth_token');
+                const endpoint = global.ElosApi.endpoints.catalogo.arquivoFotoPortfolio(idFoto);
+                const url = typeof global.ElosApi.resolverUrlAutorizada === 'function'
+                    ? global.ElosApi.resolverUrlAutorizada(endpoint)
+                    : `${global.ElosApi.getBaseUrl()}${endpoint}`;
+
+                const resp = await fetch(url, {
+                    method: 'GET',
+                    headers: token ? { Authorization: `Bearer ${token}` } : {},
+                    redirect: 'error',
+                    credentials: 'omit'
+                });
+                if (!resp.ok) return;
+
+                const blob = await resp.blob();
+                if (!blob || blob.size === 0) return;
+
+                const blobUrl = global.URL.createObjectURL(blob);
+                objectUrlsAtivas.push(blobUrl);
+                imgEl.src = blobUrl;
+                imgEl.style.display = '';
+                if (placeholderEl) placeholderEl.style.display = 'none';
+            } catch (_err) {
+                // Mantém placeholder seguro em caso de falha
+            }
+        }
+
+        function renderizarGaleria(fotos) {
+            if (!galeria) return;
+            liberarObjectUrls();
+            galeria.textContent = '';
+
+            const validas = Array.isArray(fotos) ? fotos.filter((f) => f && ehIdPositivo(f.id)) : [];
+            if (!validas.length) {
+                renderizarEstadoGaleria('Nenhuma fotografia cadastrada na galeria ainda.', false);
+                return;
+            }
+
+            validas.forEach((foto) => {
+                const idFoto = Number(foto.id);
+                const descTexto = String(foto.descricao || '').trim();
+
+                const li = document.createElement('li');
+                li.className = 'portfolio-gallery-item';
+                li.dataset.id = String(idFoto);
+
+                const figure = document.createElement('figure');
+                figure.className = 'portfolio-figure';
+
+                const placeholder = document.createElement('div');
+                placeholder.className = 'portfolio-thumb portfolio-thumb-placeholder';
+                placeholder.setAttribute('aria-hidden', 'true');
+                const spanPh = document.createElement('span');
+                spanPh.textContent = 'Carregando imagem...';
+                placeholder.appendChild(spanPh);
+
+                const img = document.createElement('img');
+                img.className = 'portfolio-thumb';
+                img.alt = descTexto || `Fotografia do trabalho #${idFoto}`;
+                img.style.display = 'none';
+                img.style.objectFit = 'cover';
+                img.style.width = '100%';
+
+                const caption = document.createElement('figcaption');
+                caption.className = 'portfolio-caption';
+                caption.textContent = descTexto || `Fotografia #${idFoto}`;
+
+                figure.appendChild(placeholder);
+                figure.appendChild(img);
+                figure.appendChild(caption);
+
+                const btnRemover = document.createElement('button');
+                btnRemover.type = 'button';
+                btnRemover.className = 'portfolio-remove-btn';
+                btnRemover.textContent = 'Remover';
+
+                li.appendChild(figure);
+                li.appendChild(btnRemover);
+                galeria.appendChild(li);
+
+                carregarImagemProtegida(idFoto, img, placeholder);
+            });
+        }
+
+        async function carregarPortfolio() {
+            if (!global.ElosApi || !global.ElosAuth || !global.ElosAuth.estaAutenticado()) return;
+            alternarFormularioFotos(false);
+            renderizarEstadoGaleria('Carregando portfólio...', false);
+
+            try {
+                const meu = await global.ElosApi.get(global.ElosApi.endpoints.catalogo.meuPortfolio);
+                portfolioExiste = true;
+                fotoPerfilAtual = meu && typeof meu.fotoPerfil === 'string' && meu.fotoPerfil.trim()
+                    ? meu.fotoPerfil.trim()
+                    : null;
+                fotoPerfilAlterada = false;
+
+                if (descEl) descEl.value = (meu && meu.descricao) || '';
+                if (curriculoEl) curriculoEl.value = (meu && meu.curriculo) || '';
+                if (cidadeEl) cidadeEl.value = (meu && meu.cidade) || '';
+                if (regiaoEl) regiaoEl.value = (meu && meu.regiao) || '';
+                if (fotoUrlEl) fotoUrlEl.value = fotoPerfilAtual || '';
+                if (linkPublico && meu && ehIdPositivo(meu.idPrestador)) {
+                    linkPublico.href = `./perfil-prestador.html?id=${encodeURIComponent(String(meu.idPrestador))}`;
+                }
+
+                atualizarPreviewFotoPerfil(fotoPerfilAtual);
+                atualizarContadores();
+                alternarFormularioFotos(true);
+                renderizarGaleria(meu && meu.fotos);
+            } catch (err) {
+                if (ehErroPortfolioNaoCadastrado(err)) {
+                    portfolioExiste = false;
+                    fotoPerfilAtual = null;
+                    fotoPerfilAlterada = false;
+                    if (descEl) descEl.value = '';
+                    if (curriculoEl) curriculoEl.value = '';
+                    if (cidadeEl) cidadeEl.value = '';
+                    if (regiaoEl) regiaoEl.value = '';
+                    if (fotoUrlEl) fotoUrlEl.value = '';
+                    atualizarPreviewFotoPerfil(null);
+                    atualizarContadores();
+                    alternarFormularioFotos(false);
+                    renderizarEstadoGaleria('Salve seu portfólio antes de enviar fotografias de trabalhos.', false);
+                    aviso(form, 'Você ainda não cadastrou seu portfólio. Preencha cidade e região e clique em Salvar alterações.', 'info');
+                    return;
+                }
+
+                alternarFormularioFotos(false);
+                renderizarEstadoGaleria((err && err.message) || 'Não foi possível carregar o portfólio.', true);
+                aviso(form, (err && err.message) || 'Erro ao carregar o portfólio.', 'erro');
+            }
+        }
+
+        atualizarIdentificacaoUsuario();
+
         form.querySelectorAll('textarea[maxlength]').forEach((campo) => {
-            const contador = campo.closest('.portfolio-field').querySelector('.portfolio-counter');
-            const maximo = campo.getAttribute('maxlength');
-            const atualizar = () => {
-                if (contador) contador.textContent = campo.value.length + ' / ' + maximo + ' caracteres';
-            };
-            campo.addEventListener('input', atualizar);
-            atualizar();
+            campo.addEventListener('input', atualizarContadores);
         });
+        atualizarContadores();
+
+        if (fotoUrlEl) {
+            fotoUrlEl.addEventListener('input', () => {
+                fotoPerfilAlterada = true;
+                atualizarPreviewFotoPerfil(fotoUrlEl.value);
+            });
+        }
 
         form.addEventListener('submit', async (event) => {
             event.preventDefault();
             if (!validarFormulario(form)) return;
 
-            const cidadeEl = form.querySelector('#cidade');
-            const regiaoEl = form.querySelector('#regiao');
-            const curriculoEl = form.querySelector('#curriculo-qualificacoes');
-            const descEl = form.querySelector('#descricao-portfolio, textarea');
+            const cidade = cidadeEl ? cidadeEl.value.trim() : '';
+            const regiao = regiaoEl ? regiaoEl.value.trim() : '';
+            const curriculo = curriculoEl ? curriculoEl.value.trim() : '';
+            const descricao = descEl ? descEl.value.trim() : '';
+
+            if (!cidade || cidade.length > 80) {
+                aviso(form, 'Informe a cidade (obrigatória, máximo de 80 caracteres).', 'erro');
+                if (cidadeEl) cidadeEl.focus();
+                return;
+            }
+            if (!regiao || regiao.length > 40) {
+                aviso(form, 'Informe a região (obrigatória, máximo de 40 caracteres).', 'erro');
+                if (regiaoEl) regiaoEl.focus();
+                return;
+            }
+            if (curriculo.length > 255) {
+                aviso(form, 'O currículo deve ter no máximo 255 caracteres.', 'erro');
+                if (curriculoEl) curriculoEl.focus();
+                return;
+            }
+            if (descricao.length > 255) {
+                aviso(form, 'A descrição profissional deve ter no máximo 255 caracteres.', 'erro');
+                if (descEl) descEl.focus();
+                return;
+            }
+
+            let fotoPerfilPayload = fotoPerfilAtual;
+            if (fotoUrlEl && fotoPerfilAlterada) {
+                const validacaoFoto = validarUrlFotoPerfil(fotoUrlEl.value);
+                if (!validacaoFoto.valido) {
+                    aviso(form, validacaoFoto.erro, 'erro');
+                    fotoUrlEl.focus();
+                    return;
+                }
+                fotoPerfilPayload = validacaoFoto.url;
+            }
 
             // PortfolioRequest(fotoPerfil, curriculo, cidade, regiao, descricao)
             const payload = {
-                fotoPerfil: null,
-                curriculo: curriculoEl ? curriculoEl.value.trim() : null,
-                cidade: cidadeEl ? cidadeEl.value.trim() : 'São Luís',
-                regiao: regiaoEl ? regiaoEl.value.trim() : 'Nordeste',
-                descricao: descEl ? descEl.value.trim() : null
+                fotoPerfil: fotoPerfilPayload,
+                curriculo: curriculo || null,
+                cidade,
+                regiao,
+                descricao: descricao || null
             };
 
             alternarBotao(form, true, 'Salvando...');
             try {
-                await global.ElosApi.put(global.ElosApi.endpoints.catalogo.meuPortfolio, payload);
-                aviso(form, 'Portfólio atualizado com sucesso!', 'sucesso');
+                const salvo = await global.ElosApi.put(global.ElosApi.endpoints.catalogo.meuPortfolio, payload);
+                portfolioExiste = true;
+                fotoPerfilAtual = salvo && typeof salvo.fotoPerfil === 'string' && salvo.fotoPerfil.trim()
+                    ? salvo.fotoPerfil.trim()
+                    : fotoPerfilPayload;
+                fotoPerfilAlterada = false;
+                aviso(form, 'Portfólio salvo com sucesso!', 'sucesso');
+                await carregarPortfolio();
             } catch (err) {
                 aviso(form, (err && err.message) || 'Erro ao salvar portfólio.', 'erro');
             } finally {
@@ -895,30 +1669,28 @@
             }
         });
 
-        const fotoPerfil = document.getElementById('foto-perfil');
-        const infoFoto = document.querySelector('.portfolio-photo-info');
-        if (fotoPerfil && infoFoto) {
-            const dica = infoFoto.querySelector('.portfolio-hint');
-            fotoPerfil.addEventListener('change', () => validarImagem(fotoPerfil, infoFoto, dica));
-        }
-
-        const formFoto = document.querySelector('.portfolio-add-photo');
-        const novaFoto = document.getElementById('nova-foto');
         if (formFoto && novaFoto) {
             const dica = formFoto.querySelector('.portfolio-dropzone .portfolio-hint');
             novaFoto.addEventListener('change', () => validarImagem(novaFoto, formFoto, dica));
             formFoto.addEventListener('submit', async (event) => {
                 event.preventDefault();
+                if (!portfolioExiste) {
+                    aviso(formFoto, 'Salve seu portfólio antes de enviar fotografias.', 'erro');
+                    return;
+                }
                 if (!validarFormulario(formFoto)) return;
 
                 const arquivo = novaFoto.files && novaFoto.files[0];
-                if (!arquivo) return;
+                if (!arquivo) {
+                    aviso(formFoto, 'Selecione uma imagem JPEG, PNG ou WEBP.', 'erro');
+                    return;
+                }
+                if (!validarImagem(novaFoto, formFoto, dica)) return;
 
-                const descFotoEl = formFoto.querySelector('input[type="text"], textarea');
                 const fd = new FormData();
                 fd.append('arquivo', arquivo);
                 if (descFotoEl && descFotoEl.value.trim()) {
-                    fd.append('descricao', descFotoEl.value.trim());
+                    fd.append('descricao', descFotoEl.value.trim().slice(0, 120));
                 }
 
                 alternarBotao(formFoto, true, 'Enviando...');
@@ -926,6 +1698,7 @@
                     await global.ElosApi.post(global.ElosApi.endpoints.catalogo.minhasFotosPortfolio, fd);
                     aviso(formFoto, 'Fotografia adicionada ao portfólio com sucesso!', 'sucesso');
                     formFoto.reset();
+                    await carregarPortfolio();
                 } catch (err) {
                     aviso(formFoto, (err && err.message) || 'Erro ao enviar fotografia.', 'erro');
                 } finally {
@@ -934,26 +1707,28 @@
             });
         }
 
-        const galeria = document.querySelector('.portfolio-gallery');
         if (galeria) {
             galeria.addEventListener('click', async (event) => {
                 const botao = event.target.closest('.portfolio-remove-btn');
                 if (!botao) return;
+                const item = botao.closest('.portfolio-gallery-item');
+                const idFoto = item && ehIdPositivo(item.dataset.id) ? Number(item.dataset.id) : null;
+                if (!idFoto) return;
+
                 if (!global.confirm('Deseja remover esta fotografia da galeria?')) return;
 
-                const item = botao.closest('.portfolio-gallery-item');
-                const idFoto = extrairIdNumerico(item && item.dataset.id, null);
-                if (global.ElosApi && idFoto) {
-                    try {
-                        await global.ElosApi.delete(global.ElosApi.endpoints.catalogo.removerFotoPortfolio(idFoto));
-                    } catch (err) {
-                        aviso(galeria, (err && err.message) || 'Erro ao remover fotografia.', 'erro');
-                        return;
-                    }
+                botao.disabled = true;
+                try {
+                    await global.ElosApi.delete(global.ElosApi.endpoints.catalogo.removerFotoPortfolio(idFoto));
+                    await carregarPortfolio();
+                } catch (err) {
+                    botao.disabled = false;
+                    aviso(galeria, (err && err.message) || 'Erro ao remover fotografia.', 'erro');
                 }
-                if (item) item.remove();
             });
         }
+
+        await carregarPortfolio();
     }
 
     // ---------- 9. Detalhes da contratação (prestador) ----------

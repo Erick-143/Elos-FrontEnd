@@ -147,10 +147,10 @@
                     </button>
 
                     <div class="prestador-user">
-                        <span class="prestador-user-avatar" aria-hidden="true">MC</span>
+                        <span class="prestador-user-avatar" aria-hidden="true">PR</span>
                         <span class="prestador-user-info">
-                            <span class="prestador-user-name">Marcos Costa</span>
-                            <span class="prestador-user-role">Eletricista</span>
+                            <span class="prestador-user-name">Prestador</span>
+                            <span class="prestador-user-role">Prestador</span>
                         </span>
                     </div>
                 </div>
@@ -159,7 +159,7 @@
             <!-- Card: Foto de perfil -->
             <section class="prestador-card portfolio-photo-card" aria-labelledby="foto-title">
                 <div class="portfolio-photo-preview">
-                    <div class="portfolio-photo-initials" role="img" aria-label="Avatar atual de Marcos Costa">MC</div>
+                    <div class="portfolio-photo-initials" role="img" aria-label="Avatar do prestador">PR</div>
                 </div>
 
                 <div class="portfolio-photo-info">
@@ -168,9 +168,16 @@
                         Esta imagem aparece no seu perfil público e nos resultados de busca da plataforma.
                     </p>
                     <div class="portfolio-photo-actions">
-                        <input type="file" id="foto-perfil" name="fotoPerfil" accept=".jpg,.jpeg,.png" class="sr-only">
-                        <label for="foto-perfil" class="btn btn-outline portfolio-upload-btn">Alterar foto</label>
-                        <span class="portfolio-hint">Formatos aceitos: JPEG ou PNG</span>
+                        <label for="foto-perfil-url" class="sr-only">URL da foto de perfil (HTTP ou HTTPS)</label>
+                        <input
+                            type="url"
+                            id="foto-perfil-url"
+                            name="fotoPerfil"
+                            class="portfolio-input"
+                            placeholder="https://exemplo.com/foto-perfil.jpg"
+                            maxlength="255"
+                        >
+                        <span class="portfolio-hint">URL HTTP/HTTPS opcional (máx. 255 caracteres). Deixe em branco para usar avatar genérico.</span>
                     </div>
                 </div>
             </section>
@@ -192,7 +199,7 @@
                             rows="3"
                             maxlength="255"
                             placeholder="Apresente sua experiência e os principais serviços que você realiza..."
-                        >Eletricista residencial com experiência em instalação de quadros de força, fiação completa, iluminação em LED e manutenção preventiva.</textarea>
+                        ></textarea>
                         <span class="portfolio-counter">Máximo de 255 caracteres</span>
                     </div>
 
@@ -205,7 +212,7 @@
                             rows="3"
                             maxlength="255"
                             placeholder="Informe cursos, certificações técnicas e especializações..."
-                        >Formação técnica em Eletrotécnica, certificação NR-10 atualizada e registro profissional ativo para emissão de laudos técnicos.</textarea>
+                        ></textarea>
                         <span class="portfolio-counter">Máximo de 255 caracteres</span>
                     </div>
 
@@ -217,7 +224,6 @@
                                 id="cidade"
                                 name="cidade"
                                 class="portfolio-input"
-                                value="São Paulo"
                                 placeholder="Ex.: São Paulo"
                                 maxlength="80"
                                 required
@@ -232,7 +238,6 @@
                                 id="regiao"
                                 name="regiao"
                                 class="portfolio-input"
-                                value="Zona Sul"
                                 placeholder="Ex.: Zona Sul"
                                 maxlength="40"
                                 required
@@ -255,70 +260,16 @@
                     Mostre exemplos dos seus serviços concluídos para transmitir confiança aos clientes.
                 </p>
 
-                <ul class="portfolio-gallery">
-                    <li class="portfolio-gallery-item">
-                        <figure class="portfolio-figure">
-                            <div class="portfolio-thumb portfolio-thumb-placeholder" aria-hidden="true">
-                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                                    <polyline points="21 15 16 10 5 21"></polyline>
-                                </svg>
-                                <span>Foto do trabalho</span>
-                            </div>
-                            <figcaption class="portfolio-caption">
-                                Instalação completa de quadro de força com disjuntores individuais.
-                            </figcaption>
-                        </figure>
-                        <button type="button" class="portfolio-remove-btn">Remover</button>
-                    </li>
+                <ul class="portfolio-gallery"></ul>
 
-                    <li class="portfolio-gallery-item">
-                        <figure class="portfolio-figure">
-                            <div class="portfolio-thumb portfolio-thumb-placeholder" aria-hidden="true">
-                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                                    <polyline points="21 15 16 10 5 21"></polyline>
-                                </svg>
-                                <span>Foto do trabalho</span>
-                            </div>
-                            <figcaption class="portfolio-caption">
-                                Projeto e instalação de iluminação em LED para sala comercial.
-                            </figcaption>
-                        </figure>
-                        <button type="button" class="portfolio-remove-btn">Remover</button>
-                    </li>
-
-                    <li class="portfolio-gallery-item">
-                        <figure class="portfolio-figure">
-                            <div class="portfolio-thumb portfolio-thumb-placeholder" aria-hidden="true">
-                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                                    <polyline points="21 15 16 10 5 21"></polyline>
-                                </svg>
-                                <span>Foto do trabalho</span>
-                            </div>
-                            <figcaption class="portfolio-caption">
-                                Revisão elétrica residencial e instalação de proteção contra surtos.
-                            </figcaption>
-                        </figure>
-                        <button type="button" class="portfolio-remove-btn">Remover</button>
-                    </li>
-                </ul>
-
-                <!-- Área visual para adicionar nova fotografia -->
+                <!-- Área para adicionar nova fotografia -->
                 <form class="portfolio-add-photo" action="#" method="post">
                     <h3 class="portfolio-sub-title">Adicionar nova fotografia</h3>
 
                     <div class="portfolio-add-grid">
                         <div class="portfolio-dropzone">
                             <label for="nova-foto" class="sr-only">Selecionar nova fotografia do trabalho</label>
-                            <input type="file" id="nova-foto" name="fotoTrabalho" accept=".jpg,.jpeg,.png"
+                            <input type="file" id="nova-foto" name="fotoTrabalho" accept=".jpg,.jpeg,.png,.webp"
                                 class="portfolio-file-input" required>
                             <span class="portfolio-dropzone-icon" aria-hidden="true">
                                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -329,12 +280,12 @@
                                 </svg>
                             </span>
                             <span class="portfolio-dropzone-text">Arraste ou <strong>selecione uma imagem</strong></span>
-                            <span class="portfolio-hint">JPEG ou PNG</span>
+                            <span class="portfolio-hint">JPEG, PNG ou WEBP</span>
                         </div>
 
                         <div class="portfolio-add-fields">
                             <div class="portfolio-field">
-                                <label for="descricao-foto" class="portfolio-label">Descrição da fotografia</label>
+                                <label for="descricao-foto" class="portfolio-label">Descrição da fotografia (opcional)</label>
                                 <input
                                     type="text"
                                     id="descricao-foto"
@@ -342,7 +293,6 @@
                                     class="portfolio-input"
                                     placeholder="Descreva brevemente o trabalho exibido na foto..."
                                     maxlength="120"
-                                    required
                                 >
                             </div>
 
