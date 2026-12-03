@@ -224,33 +224,59 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // VALIDAÇÃO LOCAL DO FORMULÁRIO
-    // (Integração real com POST /prestadores/candidatura e
-    //  POST /prestadores/candidatura/documentos prevista na Etapa 10)
+    // CONSULTA DE CANDIDATURA EXISTENTE
     // =========================================
+    async function verificarCandidaturaExistente() {
+        if (!window.ElosApi || !window.ElosAuth || !window.ElosAuth.estaAutenticado()) return;
+        try {
+            const candidatura = await window.ElosApi.get(window.ElosApi.endpoints.prestadores.candidatura);
+            if (candidatura && candidatura.statusAprovacao) {
+                const mapaStatus = {
+                    PENDENTE: 'Você já possui uma candidatura em análise pela equipe Elos.',
+                    APROVADO: 'Sua candidatura já foi aprovada! Acesse o painel do prestador para configurar seu portfólio.',
+                    REJEITADO: 'Sua candidatura anterior foi rejeitada. Atualize os dados e documentos para reenviar.'
+                };
+                const msg = mapaStatus[candidatura.statusAprovacao];
+                if (msg) {
+                    exibirFeedback(msg, candidatura.statusAprovacao === 'REJEITADO' ? 'erro' : 'info');
+                }
+            }
+        } catch (_err) {
+            // 404/400 quando o usuário ainda não enviou candidatura — segue fluxo normal
+        }
+    }
+
+    verificarCandidaturaExistente();
+
+    // =========================================
+    // ENVIO PARA A API ELOS (POST /prestadores/candidatura + /documentos)
+    // =========================================
+    async function enviarDocumento(tipoDocumento, arquivo) {
+        const formData = new FormData();
+        formData.append('tipoDocumento', tipoDocumento);
+        formData.append('arquivo', arquivo);
+        return window.ElosApi.post(window.ElosApi.endpoints.prestadores.documentos, formData);
+    }
+
     if (form) {
-        form.addEventListener('submit', (event) => {
+        form.addEventListener('submit', async (event) => {
             event.preventDefault();
             ocultarFeedback();
 
             const isPJ = Boolean(radioPJ && radioPJ.checked);
+            const cpfDigitos = inputCpf ? inputCpf.value.replace(/\D/g, '') : '';
+            const cnpjDigitos = inputCnpj ? inputCnpj.value.replace(/\D/g, '') : '';
 
-            if (!isPJ && inputCpf) {
-                const cpfDigitos = inputCpf.value.replace(/\D/g, '');
-                if (cpfDigitos.length !== 11) {
-                    exibirFeedback('Informe um CPF válido com 11 dígitos.', 'erro');
-                    inputCpf.focus();
-                    return;
-                }
+            if (!isPJ && cpfDigitos.length !== 11) {
+                exibirFeedback('Informe um CPF válido com 11 dígitos.', 'erro');
+                if (inputCpf) inputCpf.focus();
+                return;
             }
 
-            if (isPJ && inputCnpj) {
-                const cnpjDigitos = inputCnpj.value.replace(/\D/g, '');
-                if (cnpjDigitos.length !== 14) {
-                    exibirFeedback('Informe um CNPJ válido com 14 dígitos.', 'erro');
-                    inputCnpj.focus();
-                    return;
-                }
+            if (isPJ && cnpjDigitos.length !== 14) {
+                exibirFeedback('Informe um CNPJ válido com 14 dígitos.', 'erro');
+                if (inputCnpj) inputCnpj.focus();
+                return;
             }
 
             if (!inputFileIdentidade || !inputFileIdentidade.files || inputFileIdentidade.files.length === 0) {
@@ -271,21 +297,53 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            /*
-               ESTRUTURA SINCRONIZADA PARA INTEGRAÇÃO FUTURA (ETAPA 10 - API ELOS):
-               - Candidatura: POST /prestadores/candidatura
-                 payload: { tipoPrestador: isPJ ? 'PJ' : 'PF', documento: (isPJ ? inputCnpj.value : inputCpf.value).replace(/\D/g, '') }
-               - Documentos: POST /prestadores/candidatura/documentos (multipart/form-data)
-                 IDENTIDADE -> inputFileIdentidade.files[0]
-                 COMPROVANTE_RESIDENCIA -> inputFileResidencia.files[0]
-                 CNPJ (se PJ) -> inputFileCnpj.files[0]
-                 CERTIFICACAO (opcional) -> inputFileCertificacao.files[0]
-            */
+            const btnSubmit = form.querySelector('button[type="submit"]');
+            const textoOriginal = btnSubmit ? btnSubmit.textContent : '';
+            if (btnSubmit) {
+                btnSubmit.disabled = true;
+                btnSubmit.textContent = 'Enviando candidatura...';
+            }
 
-            exibirFeedback(
-                'Dados e documentos validados localmente. A submissão à API será conectada na etapa de integração.',
-                'info'
-            );
+            try {
+                // 1. Registra dados cadastrais da candidatura (CandidaturaRequest)
+                const payloadCandidatura = {
+                    tipoPrestador: isPJ ? 'PJ' : 'PF',
+                    cpf: isPJ ? null : cpfDigitos,
+                    cnpj: isPJ ? cnpjDigitos : null
+                };
+                await window.ElosApi.post(window.ElosApi.endpoints.prestadores.candidatura, payloadCandidatura);
+
+                // 2. Envia os documentos obrigatórios e opcional em multipart/form-data
+                if (btnSubmit) btnSubmit.textContent = 'Enviando documentos...';
+                const envios = [
+                    enviarDocumento('IDENTIDADE', inputFileIdentidade.files[0]),
+                    enviarDocumento('COMPROVANTE_RESIDENCIA', inputFileResidencia.files[0])
+                ];
+
+                if (isPJ && inputFileCnpj && inputFileCnpj.files[0]) {
+                    envios.push(enviarDocumento('CNPJ', inputFileCnpj.files[0]));
+                }
+                if (inputFileCertificacao && inputFileCertificacao.files && inputFileCertificacao.files[0]) {
+                    envios.push(enviarDocumento('CERTIFICACAO', inputFileCertificacao.files[0]));
+                }
+
+                await Promise.all(envios);
+
+                exibirFeedback(
+                    'Candidatura e documentos enviados com sucesso! Nossa equipe analisará seu perfil em até 48 horas.',
+                    'info'
+                );
+                form.reset();
+                atualizarFormulario();
+            } catch (err) {
+                const msg = (err && err.message) || 'Erro ao enviar candidatura. Tente novamente.';
+                exibirFeedback(msg, 'erro');
+            } finally {
+                if (btnSubmit) {
+                    btnSubmit.disabled = false;
+                    btnSubmit.textContent = textoOriginal;
+                }
+            }
         });
     }
-});
+}); 

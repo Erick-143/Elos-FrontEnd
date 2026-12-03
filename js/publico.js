@@ -1,7 +1,9 @@
 /**
  * Elos - Módulo de Interatividade das Páginas Públicas (Home, Vitrine e Perfil Público)
+ * Integrado com catalogo-microsservice (/vitrine, /categorias, /portfolio/prestador/{id})
+ * e reputacao-microsservice (/reputacao/{id}).
  */
-(function () {
+(function (global) {
     'use strict';
 
     function extrairNumero(texto) {
@@ -10,12 +12,114 @@
         return parseFloat(limpo) || 0;
     }
 
+    function formatarMoeda(valor) {
+        const num = Number(valor) || 0;
+        return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }).replace(/\u00a0/g, ' ');
+    }
+
+    function obterIniciais(texto) {
+        const partes = (texto || 'PR').trim().split(/\s+/);
+        if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+        return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+    }
+
+    function criarCardVitrineApi(item, index) {
+        const classesAvatar = ['avatar-dark-purple', 'avatar-soft-lavender', 'avatar-yellow', 'avatar-navy'];
+        const classeAvatar = classesAvatar[index % classesAvatar.length];
+        const nota = item.media != null ? Number(item.media).toFixed(1) : '5.0';
+        const totalAvaliacoes = item.total != null ? item.total : 0;
+        const titulo = item.cidade ? `Prestador #${item.idPrestador} — ${item.cidade}` : `Prestador #${item.idPrestador}`;
+        const local = [item.cidade, item.regiao].filter(Boolean).join(' • ') || 'Atendimento local';
+        const valorFormatado = item.menorValor != null ? formatarMoeda(item.menorValor) : 'Sob consulta';
+
+        const article = document.createElement('article');
+        article.className = 'provider-card';
+
+        const topWrapper = document.createElement('div');
+        const cardTop = document.createElement('div');
+        cardTop.className = 'provider-card-top';
+
+        const avatar = document.createElement('div');
+        avatar.className = `provider-avatar ${classeAvatar}`;
+        avatar.setAttribute('aria-hidden', 'true');
+        avatar.textContent = obterIniciais(item.cidade || `P${item.idPrestador}`);
+
+        const ratingBadge = document.createElement('div');
+        ratingBadge.className = 'rating-badge';
+        const starSpan = document.createElement('span');
+        starSpan.textContent = `★ ${nota}`;
+        const countSpan = document.createElement('span');
+        countSpan.className = 'reviews-count';
+        countSpan.textContent = `(${totalAvaliacoes})`;
+        ratingBadge.appendChild(starSpan);
+        ratingBadge.appendChild(countSpan);
+
+        cardTop.appendChild(avatar);
+        cardTop.appendChild(ratingBadge);
+
+        const h3 = document.createElement('h3');
+        h3.className = 'provider-name';
+        h3.textContent = titulo;
+
+        const meta = document.createElement('div');
+        meta.className = 'provider-meta';
+        const localSpan = document.createElement('span');
+        localSpan.textContent = local;
+        const dotSpan = document.createElement('span');
+        dotSpan.className = 'meta-dot';
+        dotSpan.textContent = '•';
+        const badgeSpan = document.createElement('span');
+        badgeSpan.className = 'badge-validated';
+        badgeSpan.textContent = '✓ Validado';
+        meta.appendChild(localSpan);
+        meta.appendChild(dotSpan);
+        meta.appendChild(badgeSpan);
+
+        const bio = document.createElement('p');
+        bio.className = 'provider-bio';
+        bio.textContent = item.descricao || 'Profissional verificado disponível para atendimento na plataforma Elos.';
+
+        topWrapper.appendChild(cardTop);
+        topWrapper.appendChild(h3);
+        topWrapper.appendChild(meta);
+        topWrapper.appendChild(bio);
+
+        const footer = document.createElement('div');
+        footer.className = 'provider-card-footer';
+
+        const priceBox = document.createElement('div');
+        const priceLabel = document.createElement('span');
+        priceLabel.className = 'price-label';
+        priceLabel.textContent = 'A partir de';
+        const priceValue = document.createElement('span');
+        priceValue.className = 'price-value';
+        priceValue.textContent = `${valorFormatado} `;
+        const priceUnit = document.createElement('span');
+        priceUnit.className = 'price-unit';
+        priceUnit.textContent = item.qtdServicos ? `(${item.qtdServicos} serviços)` : '/serviço';
+        priceValue.appendChild(priceUnit);
+        priceBox.appendChild(priceLabel);
+        priceBox.appendChild(priceValue);
+
+        const link = document.createElement('a');
+        link.href = `./perfil-prestador.html?id=${encodeURIComponent(item.idPrestador)}`;
+        link.className = 'btn-portfolio';
+        link.textContent = 'Ver Portfólio';
+
+        footer.appendChild(priceBox);
+        footer.appendChild(link);
+
+        article.appendChild(topWrapper);
+        article.appendChild(footer);
+        return article;
+    }
+
     function configurarVitrine() {
         const grid = document.querySelector('.providers-grid');
         if (!grid) return;
 
         const searchForm = document.querySelector('.search-form');
-        const searchInput = document.getElementById('busca-vitrine');
+        const searchInput = document.getElementById('busca-vitrine') || document.querySelector('.search-input');
         const sortSelect = document.getElementById('ordenar');
         const clearBtn = document.querySelector('.filters-clear');
         const applyPriceBtn = document.querySelector('.btn-apply-price');
@@ -27,7 +131,6 @@
         const cardsOriginais = Array.from(grid.querySelectorAll('.provider-card'));
         const totalInicialTexto = metaStrong ? metaStrong.textContent : '';
 
-        // Lê parâmetro ?q= da URL quando vindo da Home ou breadcrumb
         const params = new URLSearchParams(window.location.search);
         const queryInicial = params.get('q');
         if (queryInicial !== null && searchInput) {
@@ -56,7 +159,7 @@
             };
         }
 
-        const dadosCards = cardsOriginais.map(obterMetadadosCard);
+        let dadosCards = cardsOriginais.map(obterMetadadosCard);
 
         let emptyState = grid.parentElement.querySelector('.elos-empty-results');
         if (!emptyState) {
@@ -72,7 +175,7 @@
             grid.insertAdjacentElement('afterend', emptyState);
         }
 
-        function aplicarFiltrosEOrdenacao() {
+        function aplicarFiltrosLocais() {
             const termo = (searchInput ? searchInput.value : '').trim().toLowerCase();
             const precoMin = minInput && minInput.value !== '' ? parseFloat(minInput.value) : null;
             const precoMax = maxInput && maxInput.value !== '' ? parseFloat(maxInput.value) : null;
@@ -91,7 +194,6 @@
 
             const visiveis = dadosCards.filter((item) => {
                 if (termo && !item.textoCompleto.includes(termo)) {
-                    // Se "eletricista" estiver preenchido, todos os cards elétricos batem por cargo/bio
                     if (!(termo === 'eletricista' && item.textoCompleto.includes('eletro')) &&
                         !(termo === 'eletricista' && item.textoCompleto.includes('laudos'))) {
                         return false;
@@ -121,7 +223,7 @@
             emptyState.classList.toggle('hidden', visiveis.length > 0);
 
             if (metaStrong) {
-                if (!filtroAlteradoPeloUsuario && visiveis.length === cardsOriginais.length) {
+                if (!filtroAlteradoPeloUsuario && visiveis.length === cardsOriginais.length && totalInicialTexto) {
                     metaStrong.textContent = totalInicialTexto;
                 } else {
                     const qtd = visiveis.length;
@@ -130,36 +232,82 @@
             }
         }
 
+        async function consultarVitrineApi() {
+            if (!global.ElosApi) {
+                aplicarFiltrosLocais();
+                return;
+            }
+
+            try {
+                const query = new URLSearchParams();
+                const termo = searchInput ? searchInput.value.trim() : '';
+                if (termo) query.set('texto', termo);
+
+                const notasMarcadas = checkboxes
+                    .filter((cb) => cb.name === 'avaliacaoMinima' && cb.checked)
+                    .map((cb) => parseFloat(cb.value));
+                if (notasMarcadas.length > 0) {
+                    query.set('notaMinima', String(Math.min(...notasMarcadas)));
+                }
+
+                const criterio = sortSelect ? sortSelect.value : 'nota';
+                query.set('ordem', criterio === 'menor-preco' ? 'preco' : 'nota');
+                query.set('pagina', '0');
+
+                const url = `${global.ElosApi.endpoints.prestadores.vitrine}?${query.toString()}`;
+                const itens = await global.ElosApi.get(url);
+
+                if (Array.isArray(itens) && itens.length > 0) {
+                    grid.innerHTML = '';
+                    const novosCards = itens.map((item, idx) => criarCardVitrineApi(item, idx));
+                    novosCards.forEach((c) => grid.appendChild(c));
+                    dadosCards = novosCards.map(obterMetadadosCard);
+                    if (metaStrong) {
+                        metaStrong.textContent = `${itens.length} ${itens.length === 1 ? 'resultado' : 'resultados'}`;
+                    }
+                    emptyState.classList.add('hidden');
+                    return;
+                }
+            } catch (_err) {
+                // Fallback silencioso para cards estáticos quando API estiver indisponível ou sem token público
+            }
+
+            aplicarFiltrosLocais();
+        }
+
         if (searchForm) {
             searchForm.addEventListener('submit', (event) => {
                 event.preventDefault();
                 filtroAlteradoPeloUsuario = true;
-                aplicarFiltrosEOrdenacao();
+                consultarVitrineApi();
             });
         }
 
         if (searchInput) {
             searchInput.addEventListener('input', () => {
                 filtroAlteradoPeloUsuario = true;
-                aplicarFiltrosEOrdenacao();
+                aplicarFiltrosLocais();
             });
         }
 
         if (sortSelect) {
-            sortSelect.addEventListener('change', aplicarFiltrosEOrdenacao);
+            sortSelect.addEventListener('change', () => {
+                filtroAlteradoPeloUsuario = true;
+                consultarVitrineApi();
+            });
         }
 
         checkboxes.forEach((cb) => {
             cb.addEventListener('change', () => {
                 filtroAlteradoPeloUsuario = true;
-                aplicarFiltrosEOrdenacao();
+                consultarVitrineApi();
             });
         });
 
         if (applyPriceBtn) {
             applyPriceBtn.addEventListener('click', () => {
                 filtroAlteradoPeloUsuario = true;
-                aplicarFiltrosEOrdenacao();
+                aplicarFiltrosLocais();
             });
         }
 
@@ -170,15 +318,52 @@
                 if (maxInput) maxInput.value = '';
                 if (searchInput) searchInput.value = '';
                 filtroAlteradoPeloUsuario = true;
-                aplicarFiltrosEOrdenacao();
+                consultarVitrineApi();
             });
         }
 
-        aplicarFiltrosEOrdenacao();
+        consultarVitrineApi();
+    }
+
+    async function configurarPerfilPublicoPrestador() {
+        const heroName = document.getElementById('provider-name');
+        if (!heroName || !global.ElosApi) return;
+
+        const params = new URLSearchParams(window.location.search);
+        const idPrestador = params.get('id');
+        if (!idPrestador) return;
+
+        try {
+            // PortfolioResponse(idPrestador, fotoPerfil, curriculo, cidade, regiao, descricao, fotos)
+            const portfolio = await global.ElosApi.get(
+                global.ElosApi.endpoints.catalogo.portfolioPrestador(idPrestador)
+            );
+            if (!portfolio) return;
+
+            const sobreContainer = document.querySelector('.sobre-text');
+            if (sobreContainer && portfolio.descricao) {
+                sobreContainer.innerHTML = '';
+                const p = document.createElement('p');
+                p.textContent = portfolio.descricao;
+                sobreContainer.appendChild(p);
+            }
+
+            const localEl = document.querySelector('.profile-details-list .profile-detail-item span');
+            if (localEl && (portfolio.cidade || portfolio.regiao)) {
+                localEl.textContent = [portfolio.cidade, portfolio.regiao].filter(Boolean).join(' - ');
+            }
+
+            const avatarImg = document.querySelector('.profile-avatar-img');
+            if (avatarImg && portfolio.fotoPerfil) {
+                avatarImg.src = portfolio.fotoPerfil;
+            }
+        } catch (_err) {
+            // Mantém dados ilustrativos do HTML caso o endpoint exija token ou não haja registro
+        }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
         configurarVitrine();
+        configurarPerfilPublicoPrestador();
     });
-})();
-
+})(window);

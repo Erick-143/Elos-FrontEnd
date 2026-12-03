@@ -1,6 +1,6 @@
 /**
  * Elos - Cliente HTTP Base e Mapa de Endpoints (API Gateway)
- * Preparado para conexão com o Elos-BackEnd sem dependências externas.
+ * Alinhado aos controllers e rotas reais do Elos-BackEnd.
  */
 (function (global) {
     'use strict';
@@ -66,7 +66,7 @@
             response = await fetch(url, fetchOptions);
         } catch (networkErr) {
             throw new ElosApiError(
-                'Servidor da API indisponível no momento. Verifique a conexão com o backend.',
+                'Servidor da API indisponível no momento. Verifique se o API Gateway está ativo.',
                 0,
                 networkErr
             );
@@ -82,6 +82,10 @@
             : await response.text().catch(() => null);
 
         if (!response.ok) {
+            if (response.status === 401 && token && !options.ignorarAuthRedirect) {
+                global.dispatchEvent(new CustomEvent('elos:unauthorized', { detail: { status: response.status, payload } }));
+            }
+
             const msg = (payload && (payload.mensagem || payload.message || payload.erro))
                 || `Erro na requisição (${response.status}).`;
             throw new ElosApiError(msg, response.status, payload);
@@ -92,48 +96,79 @@
 
     const endpoints = {
         auth: {
-            login: '/auth/login',
-            cadastro: '/usuarios',
-            recuperarSenha: '/auth/esqueci-senha',
-            redefinirSenha: '/auth/redefinir-senha',
-            perfil: '/usuarios/me'
+            login: '/auth/sign-in',
+            cadastro: '/auth/sign-up',
+            recuperarSenha: '/auth/forgot-password',
+            redefinirSenha: '/auth/reset-password'
         },
         prestadores: {
             candidatura: '/prestadores/candidatura',
             documentos: '/prestadores/candidatura/documentos',
-            vitrine: '/prestadores'
+            vitrine: '/vitrine'
         },
         catalogo: {
             categorias: '/categorias',
+            tiposCategoria: (id) => `/categorias/${encodeURIComponent(id)}/tipos`,
             servicos: '/servicos',
-            meuPortfolio: '/portfolio/meu'
+            servicoPorId: (id) => `/servicos/${encodeURIComponent(id)}`,
+            meuPortfolio: '/portfolio/meu',
+            minhasFotosPortfolio: '/portfolio/meu/fotos',
+            removerFotoPortfolio: (idFoto) => `/portfolio/meu/fotos/${encodeURIComponent(idFoto)}`,
+            portfolioPrestador: (idPrestador) => `/portfolio/prestador/${encodeURIComponent(idPrestador)}`,
+            arquivoFotoPortfolio: (idFoto) => `/portfolio/fotos/${encodeURIComponent(idFoto)}/arquivo`
         },
         negociacao: {
+            propostas: '/propostas',
             contratacoes: '/contratacoes',
+            contratacaoPorId: (id) => `/contratacoes/${encodeURIComponent(id)}`,
             aceitar: (id) => `/contratacoes/${encodeURIComponent(id)}/aceitar`,
             recusar: (id) => `/contratacoes/${encodeURIComponent(id)}/recusar`,
             concluir: (id) => `/contratacoes/${encodeURIComponent(id)}/concluir`,
             cancelar: (id) => `/contratacoes/${encodeURIComponent(id)}/cancelar`
         },
         comunicacao: {
-            mensagens: (idContratacao) => `/conversas/${encodeURIComponent(idContratacao)}/mensagens`
+            mensagens: (idContratacao) => `/chats/${encodeURIComponent(idContratacao)}/mensagens`,
+            anexos: (idContratacao) => `/chats/${encodeURIComponent(idContratacao)}/anexos`,
+            arquivoAnexo: (idAnexo) => `/chats/anexos/${encodeURIComponent(idAnexo)}/arquivo`
         },
         financeiro: {
-            pagamentos: '/pagamentos',
+            etapaInicial: (idContratacao) => `/pagamentos/${encodeURIComponent(idContratacao)}/etapa-inicial`,
+            etapaFinal: (idContratacao) => `/pagamentos/${encodeURIComponent(idContratacao)}/etapa-final`,
+            consultarContratacao: (idContratacao) => `/pagamentos/contratacao/${encodeURIComponent(idContratacao)}`,
             saldo: '/pagamentos/saldo'
         },
         reputacao: {
             avaliacoes: '/avaliacoes',
-            porUsuario: (idUsuario) => `/reputacao/${encodeURIComponent(idUsuario)}`
+            avaliacoesContratacao: (idContratacao) => `/avaliacoes/contratacao/${encodeURIComponent(idContratacao)}`,
+            porUsuario: (idUsuario) => `/reputacao/${encodeURIComponent(idUsuario)}`,
+            avaliacoesUsuario: (idUsuario) => `/reputacao/${encodeURIComponent(idUsuario)}/avaliacoes`
         },
         suporte: {
             tickets: '/tickets',
+            ticketPorId: (idTicket) => `/tickets/${encodeURIComponent(idTicket)}`,
             mensagens: (idTicket) => `/tickets/${encodeURIComponent(idTicket)}/mensagens`
         },
         admin: {
-            dashboard: '/dashboard/indicadores',
-            candidaturas: '/admin/prestadores/candidaturas',
-            moderacao: '/admin/moderacao'
+            dashboardResumo: '/dashboard/resumo',
+            dashboardFaturamento: '/dashboard/faturamento',
+            candidaturas: '/admin/prestadores',
+            aprovarPrestador: (id) => `/admin/prestadores/${encodeURIComponent(id)}/aprovar`,
+            rejeitarPrestador: (id) => `/admin/prestadores/${encodeURIComponent(id)}/rejeitar`,
+            documentosPrestador: (idPrestador) => `/admin/prestadores/${encodeURIComponent(idPrestador)}/documentos`,
+            arquivoDocumento: (idDoc) => `/admin/documentos/${encodeURIComponent(idDoc)}/arquivo`,
+            analisarDocumento: (idDoc) => `/admin/documentos/${encodeURIComponent(idDoc)}/status`,
+            categorias: '/admin/categorias',
+            statusCategoria: (id) => `/admin/categorias/${encodeURIComponent(id)}/status`,
+            tiposCategoria: (id) => `/admin/categorias/${encodeURIComponent(id)}/tipos`,
+            tickets: '/admin/tickets',
+            ticketPorId: (id) => `/admin/tickets/${encodeURIComponent(id)}`,
+            responderTicket: (id) => `/admin/tickets/${encodeURIComponent(id)}/mensagens`,
+            encerrarTicket: (id) => `/admin/tickets/${encodeURIComponent(id)}/encerrar`,
+            chatHistorico: (idContratacao) => `/admin/chats/${encodeURIComponent(idContratacao)}/mensagens`,
+            avaliacoesRecentes: '/admin/avaliacoes',
+            moderacoes: '/admin/moderacoes',
+            moderarConta: '/admin/moderacoes/contas',
+            moderarAvaliacao: '/admin/moderacoes/avaliacoes'
         }
     };
 
@@ -149,5 +184,4 @@
         patch: (path, body, options) => request(path, Object.assign({}, options, { method: 'PATCH', body })),
         delete: (path, options) => request(path, Object.assign({}, options, { method: 'DELETE' }))
     };
-})(window);
-
+})(window); 

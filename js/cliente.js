@@ -1,5 +1,6 @@
 /**
- * Elos - Módulo de Interatividade da Área do Cliente
+ * Elos - Módulo de Interatividade e Integração da Área do Cliente
+ * Integrado com negociacao, comunicacao, financeiro, reputacao, suporte e usuario.
  */
 (function (global) {
     'use strict';
@@ -11,12 +12,70 @@
         'SRV-04': '150.00'
     };
 
+    function aviso(alvo, mensagem, tipo) {
+        if (global.ElosAuth && alvo) {
+            global.ElosAuth.exibirAvisoForm(alvo, mensagem, tipo || 'info');
+        }
+    }
+
+    function extrairIdNumerico(valorUrl, fallback) {
+        if (!valorUrl) return fallback || null;
+        if (/^\d+$/.test(String(valorUrl).trim())) {
+            return Number(valorUrl);
+        }
+        const match = String(valorUrl).match(/(\d+)$/);
+        return match ? Number(match[1]) : (fallback || null);
+    }
+
+    function formatarMoeda(valor) {
+        const num = Number(valor) || 0;
+        return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }).replace(/\u00a0/g, ' ');
+    }
+
+    function formatarDataBr(dataIso) {
+        if (!dataIso) return '—';
+        const partes = String(dataIso).split('T')[0].split('-');
+        if (partes.length === 3) {
+            return `${partes[2]}/${partes[1]}/${partes[0]}`;
+        }
+        return dataIso;
+    }
+
     function formatarHoraAtual() {
         const agora = new Date();
         return agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     }
 
-    // 1. Solicitar Orçamento
+    function formatarDataHora(dataHoraIso) {
+        if (!dataHoraIso) return formatarHoraAtual();
+        const dt = new Date(dataHoraIso);
+        if (Number.isNaN(dt.getTime())) return dataHoraIso;
+        return dt.toLocaleString('pt-BR', {
+            day: '2-digit',
+            month: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+
+    function alternarBotao(form, carregando, textoCarregando) {
+        const btn = form ? form.querySelector('button[type="submit"]') : null;
+        if (!btn) return;
+        if (carregando) {
+            btn.dataset.textoOriginal = btn.textContent;
+            btn.textContent = textoCarregando;
+            btn.disabled = true;
+        } else {
+            if (btn.dataset.textoOriginal) {
+                btn.textContent = btn.dataset.textoOriginal;
+            }
+            btn.disabled = false;
+        }
+    }
+
+    // =========================================
+    // 1. SOLICITAR ORÇAMENTO (POST /propostas)
+    // =========================================
     function configurarSolicitarOrcamento() {
         const form = document.querySelector('.orcamento-form');
         if (!form) return;
@@ -24,17 +83,21 @@
         const selectServico = document.getElementById('servico-selecionado');
         const inputValor = document.getElementById('valor-proposto');
         const inputData = document.getElementById('data-inicio');
+        const inputValidade = document.getElementById('validade-proposta') || document.getElementById('validade');
+        const inputDescricao = document.getElementById('descricao-proposta') || document.getElementById('descricao');
 
-        if (inputData) {
-            const hoje = new Date().toISOString().split('T')[0];
-            inputData.min = hoje;
-        }
+        const hoje = new Date().toISOString().split('T')[0];
+        if (inputData) inputData.min = hoje;
+        if (inputValidade) inputValidade.min = hoje;
 
         const params = new URLSearchParams(window.location.search);
         const servicoUrl = params.get('servico');
-        if (servicoUrl && selectServico && PRECOS_SERVICOS[servicoUrl]) {
-            selectServico.value = servicoUrl;
-            if (inputValor) inputValor.value = PRECOS_SERVICOS[servicoUrl];
+        if (servicoUrl && selectServico) {
+            const existe = Array.from(selectServico.options).some((o) => o.value === servicoUrl);
+            if (existe) selectServico.value = servicoUrl;
+            if (PRECOS_SERVICOS[servicoUrl] && inputValor) {
+                inputValor.value = PRECOS_SERVICOS[servicoUrl];
+            }
         }
 
         if (selectServico && inputValor) {
@@ -44,26 +107,112 @@
             });
         }
 
-        form.addEventListener('submit', (event) => {
+        form.addEventListener('submit', async (event) => {
             event.preventDefault();
+            if (global.ElosAuth) global.ElosAuth.limparAvisoForm(form);
+
             if (!form.checkValidity()) {
                 form.reportValidity();
                 return;
             }
-            if (global.ElosAuth) {
-                global.ElosAuth.exibirAvisoForm(
-                    form,
-                    'Solicitação validada localmente! O registro no negociacao-microsservice será ativado na conexão com o backend.',
-                    'info'
-                );
+
+            const idServico = extrairIdNumerico(
+                (selectServico && selectServico.value) || servicoUrl,
+                1
+            );
+            const valor = inputValor ? parseFloat(inputValor.value) : null;
+            const dataInicio = inputData && inputData.value ? inputData.value : null;
+            const validade = inputValidade && inputValidade.value ? inputValidade.value : null;
+            const descricao = inputDescricao ? inputDescricao.value.trim() : '';
+
+            // PropostaRequest(idServico, valor, dataInicio, validade, descricao)
+            const payload = {
+                idServico,
+                valor: Number.isFinite(valor) && valor > 0 ? valor : null,
+                dataInicio,
+                validade,
+                descricao: descricao || null
+            };
+
+            alternarBotao(form, true, 'Enviando proposta...');
+            try {
+                await global.ElosApi.post(global.ElosApi.endpoints.negociacao.propostas, payload);
+                aviso(form, 'Solicitação de orçamento enviada com sucesso! Acompanhe em Minhas Contratações.', 'sucesso');
+                setTimeout(() => {
+                    window.location.href = './contratacoes.html';
+                }, 1400);
+            } catch (err) {
+                aviso(form, (err && err.message) || 'Não foi possível enviar a proposta.', 'erro');
+            } finally {
+                alternarBotao(form, false);
             }
         });
     }
 
-    // 2. Minhas Contratações (filtros por situação)
-    function configurarFiltrosContratacoes() {
+    // =========================================
+    // 2. MINHAS CONTRATAÇÕES (GET /contratacoes)
+    // =========================================
+    function mapearStatusContratacao(statusApi) {
+        const st = (statusApi || '').toUpperCase();
+        if (st.includes('PENDENTE') || st.includes('PROPOSTA') || st.includes('AGUARDANDO')) {
+            return { cardClass: 'contratacao-card-pending', badgeClass: 'status-pendente', label: 'Pendente' };
+        }
+        if (st.includes('CONCLUID') || st.includes('FINALIZAD')) {
+            return { cardClass: 'contratacao-card-done', badgeClass: 'status-concluida', label: 'Concluída' };
+        }
+        if (st.includes('CANCELAD') || st.includes('RECUSAD')) {
+            return { cardClass: 'contratacao-card-cancelled', badgeClass: 'status-cancelada', label: 'Cancelada' };
+        }
+        return { cardClass: 'contratacao-card-progress', badgeClass: 'status-andamento', label: 'Em andamento' };
+    }
+
+    function criarCardContratacaoApi(c) {
+        const infoStatus = mapearStatusContratacao(c.status);
+        const codigo = `CT-${new Date().getFullYear()}-${String(c.id).padStart(4, '0')}`;
+
+        const article = document.createElement('article');
+        article.className = `contratacao-card ${infoStatus.cardClass}`;
+
+        article.innerHTML = `
+            <div class="contratacao-card-header">
+                <div>
+                    <span class="contratacao-id">#${codigo}</span>
+                    <h2 class="contratacao-title">${c.descricao || `Serviço #${c.idServico}`}</h2>
+                    <p class="contratacao-provider">Prestador #${c.idPrestador}</p>
+                </div>
+                <span class="contratacao-status ${infoStatus.badgeClass}">${infoStatus.label}</span>
+            </div>
+            <div class="contratacao-card-body">
+                <p><strong>Valor:</strong> ${formatarMoeda(c.valor)}</p>
+                <p><strong>Início:</strong> ${formatarDataBr(c.dataInicio)}</p>
+                <p><strong>Previsão:</strong> ${formatarDataBr(c.dataFinalizacaoPrevista)}</p>
+            </div>
+            <div class="contratacao-card-footer">
+                <a href="./detalhes-contratacao.html?id=${encodeURIComponent(c.id)}" class="btn btn-primary">Ver detalhes</a>
+            </div>
+        `;
+        return article;
+    }
+
+    async function configurarFiltrosContratacoes() {
         const botoes = Array.from(document.querySelectorAll('.contratacoes-filter'));
-        const cards = Array.from(document.querySelectorAll('.contratacoes-list .contratacao-card'));
+        const listaContainer = document.querySelector('.contratacoes-list');
+        if (!listaContainer) return;
+
+        // Tenta carregar contratações reais do negociacao-service
+        if (global.ElosApi && global.ElosAuth && global.ElosAuth.estaAutenticado()) {
+            try {
+                const contratacoes = await global.ElosApi.get(global.ElosApi.endpoints.negociacao.contratacoes);
+                if (Array.isArray(contratacoes) && contratacoes.length > 0) {
+                    listaContainer.innerHTML = '';
+                    contratacoes.forEach((c) => listaContainer.appendChild(criarCardContratacaoApi(c)));
+                }
+            } catch (_err) {
+                // Mantém cards ilustrativos do HTML caso API esteja indisponível ou lista vazia
+            }
+        }
+
+        const cards = Array.from(listaContainer.querySelectorAll('.contratacao-card'));
         if (botoes.length === 0 || cards.length === 0) return;
 
         const mapaClasse = {
@@ -93,39 +242,121 @@
         });
     }
 
-    // 3. Detalhes da Contratação e Pagamento
-    function configurarDetalhesEPagamento() {
+    // =========================================
+    // 3. DETALHES DA CONTRATAÇÃO E PAGAMENTO
+    // =========================================
+    async function configurarDetalhesEPagamento() {
+        const params = new URLSearchParams(window.location.search);
+        const idContratacao = extrairIdNumerico(params.get('id'), 42);
+
+        // 3A. Página de Detalhes da Contratação
         const manageArea = document.querySelector('.detalhes-manage');
         if (manageArea) {
+            if (global.ElosApi && idContratacao && global.ElosAuth && global.ElosAuth.estaAutenticado()) {
+                try {
+                    const detalhe = await global.ElosApi.get(
+                        global.ElosApi.endpoints.negociacao.contratacaoPorId(idContratacao)
+                    );
+                    if (detalhe) {
+                        const descEl = document.querySelector('.detalhes-descricao p, .detalhes-service-desc');
+                        if (descEl && detalhe.descricao) descEl.textContent = detalhe.descricao;
+                    }
+                } catch (_err) {
+                    // Mantém dados ilustrativos
+                }
+            }
+
             manageArea.querySelectorAll('button').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    if (global.ElosAuth) {
-                        global.ElosAuth.exibirAvisoForm(
+                btn.addEventListener('click', async () => {
+                    const textoBtn = btn.textContent.trim().toLowerCase();
+                    const ehConcluir = textoBtn.includes('concluir');
+                    const ehCancelar = textoBtn.includes('cancelar');
+
+                    if (!ehConcluir && !ehCancelar) return;
+
+                    const confirmacao = ehCancelar
+                        ? 'Deseja realmente cancelar esta contratação?'
+                        : 'Confirmar a conclusão deste serviço?';
+                    if (!window.confirm(confirmacao)) return;
+
+                    btn.disabled = true;
+                    try {
+                        const rota = ehConcluir
+                            ? global.ElosApi.endpoints.negociacao.concluir(idContratacao)
+                            : global.ElosApi.endpoints.negociacao.cancelar(idContratacao);
+
+                        await global.ElosApi.post(rota);
+                        aviso(
                             manageArea,
-                            `Ação "${btn.textContent.trim()}" pronta para integração com o negociacao-microsservice.`,
-                            'info'
+                            ehConcluir
+                                ? 'Serviço marcado como concluído com sucesso!'
+                                : 'Contratação cancelada com sucesso.',
+                            'sucesso'
                         );
+                    } catch (err) {
+                        aviso(manageArea, (err && err.message) || 'Erro ao atualizar situação da contratação.', 'erro');
+                    } finally {
+                        btn.disabled = false;
                     }
                 });
             });
         }
 
+        // 3B. Página de Pagamento (financeiro-service)
         const pagForm = document.querySelector('.pagamento-form');
         if (pagForm) {
-            pagForm.addEventListener('submit', (event) => {
-                event.preventDefault();
-                if (global.ElosAuth) {
-                    global.ElosAuth.exibirAvisoForm(
-                        pagForm,
-                        'Método selecionado validado. O processamento financeiro será ativado ao conectar o Elos-BackEnd.',
-                        'info'
+            let etapaPendente = 'etapa-inicial';
+
+            if (global.ElosApi && idContratacao && global.ElosAuth && global.ElosAuth.estaAutenticado()) {
+                try {
+                    const pagInfo = await global.ElosApi.get(
+                        global.ElosApi.endpoints.financeiro.consultarContratacao(idContratacao)
                     );
+                    if (pagInfo && Array.isArray(pagInfo.etapas)) {
+                        const etapa1 = pagInfo.etapas.find((e) => e.numero === 1);
+                        if (etapa1 && etapa1.status === 'LIBERADO') {
+                            etapaPendente = 'etapa-final';
+                        }
+                    }
+                } catch (_err) {
+                    // Se ainda não existir registro de pagamento, mantém etapa-inicial
+                }
+            }
+
+            pagForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                if (global.ElosAuth) global.ElosAuth.limparAvisoForm(pagForm);
+
+                const radioMetodo = pagForm.querySelector('input[name="metodoPagamento"]:checked, input[type="radio"]:checked');
+                const valorRadio = radioMetodo ? radioMetodo.value.toUpperCase() : 'PIX';
+                const formaPagamento = valorRadio.includes('CARTAO') || valorRadio.includes('CARD') ? 'CARTAO' : 'PIX';
+
+                // CobrancaRequest(formaPagamento: PIX|CARTAO, tokenPagamento)
+                const payload = {
+                    formaPagamento,
+                    tokenPagamento: `tok_elos_${Date.now()}`
+                };
+
+                const rotaPagamento = etapaPendente === 'etapa-final'
+                    ? global.ElosApi.endpoints.financeiro.etapaFinal(idContratacao)
+                    : global.ElosApi.endpoints.financeiro.etapaInicial(idContratacao);
+
+                alternarBotao(pagForm, true, 'Processando pagamento...');
+                try {
+                    await global.ElosApi.post(rotaPagamento, payload);
+                    aviso(pagForm, `Pagamento via ${formaPagamento} confirmado com sucesso!`, 'sucesso');
+                } catch (err) {
+                    aviso(pagForm, (err && err.message) || 'Erro ao processar pagamento.', 'erro');
+                } finally {
+                    alternarBotao(pagForm, false);
                 }
             });
         }
     }
 
-    // 4. Avaliação (contador de caracteres + submissão)
+    // =========================================
+    // 4. AVALIAÇÃO (POST /avaliacoes)
+    // =========================================
     function configurarAvaliacao() {
         const form = document.querySelector('.avaliacao-form');
         if (!form) return;
@@ -142,30 +373,93 @@
             atualizarContador();
         }
 
-        form.addEventListener('submit', (event) => {
+        const params = new URLSearchParams(window.location.search);
+        const idContratacao = extrairIdNumerico(params.get('id') || params.get('contratacao'), 42);
+
+        form.addEventListener('submit', async (event) => {
             event.preventDefault();
+            if (global.ElosAuth) global.ElosAuth.limparAvisoForm(form);
+
             if (!form.checkValidity()) {
                 form.reportValidity();
                 return;
             }
-            if (global.ElosAuth) {
-                global.ElosAuth.exibirAvisoForm(
-                    form,
-                    'Avaliação validada com sucesso! O envio ao reputacao-microsservice será ativado na conexão com o backend.',
-                    'info'
-                );
+
+            const notaRadio = form.querySelector('input[name="nota"]:checked');
+            const notaSelect = document.getElementById('nota');
+            const nota = Number((notaRadio && notaRadio.value) || (notaSelect && notaSelect.value) || 5);
+            const comentario = textarea ? textarea.value.trim() : '';
+
+            // AvaliacaoRequest(idContratacao, nota, comentario)
+            const payload = {
+                idContratacao,
+                nota,
+                comentario: comentario || null
+            };
+
+            alternarBotao(form, true, 'Enviando avaliação...');
+            try {
+                await global.ElosApi.post(global.ElosApi.endpoints.reputacao.avaliacoes, payload);
+                aviso(form, 'Avaliação enviada com sucesso! Obrigado pelo seu feedback.', 'sucesso');
+                form.reset();
+            } catch (err) {
+                aviso(form, (err && err.message) || 'Não foi possível registrar a avaliação.', 'erro');
+            } finally {
+                alternarBotao(form, false);
             }
         });
     }
 
-    // 5. Chat do Cliente
-    function configurarChatCliente() {
+    // =========================================
+    // 5. CHAT DO CLIENTE (/chats/{id}/mensagens e /anexos)
+    // =========================================
+    function renderizarMensagemChat(lista, msg, idUsuarioLogado) {
+        const enviadaPorMim = idUsuarioLogado != null && Number(msg.idRemetente) === Number(idUsuarioLogado);
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `chat-message ${enviadaPorMim ? 'chat-message-sent' : 'chat-message-received'}`;
+
+        const bubble = document.createElement('p');
+        bubble.className = 'chat-bubble';
+        bubble.textContent = msg.texto || (msg.anexos && msg.anexos.length ? '[Arquivo anexado]' : '');
+
+        const timeP = document.createElement('p');
+        timeP.className = 'chat-time';
+        const timeEl = document.createElement('time');
+        timeEl.textContent = formatarDataHora(msg.dataHora);
+        timeP.appendChild(timeEl);
+
+        msgDiv.appendChild(bubble);
+        msgDiv.appendChild(timeP);
+        lista.appendChild(msgDiv);
+    }
+
+    async function configurarChatCliente() {
         const form = document.querySelector('.chat-form');
         const lista = document.querySelector('.chat-messages');
         if (!form || !lista || document.querySelector('.chat-prestador-card')) return;
 
         const inputMsg = document.getElementById('chat-mensagem');
         const inputArquivo = document.getElementById('chat-arquivo');
+        const params = new URLSearchParams(window.location.search);
+        const idContratacao = extrairIdNumerico(params.get('id'), 42);
+        const usuario = global.ElosAuth ? global.ElosAuth.getUsuario() : null;
+        const idUsuarioLogado = usuario ? usuario.id : null;
+
+        // Carrega histórico real de mensagens
+        if (global.ElosApi && idContratacao && global.ElosAuth && global.ElosAuth.estaAutenticado()) {
+            try {
+                const historico = await global.ElosApi.get(
+                    global.ElosApi.endpoints.comunicacao.mensagens(idContratacao)
+                );
+                if (Array.isArray(historico) && historico.length > 0) {
+                    lista.innerHTML = '';
+                    historico.forEach((m) => renderizarMensagemChat(lista, m, idUsuarioLogado));
+                    lista.scrollTop = lista.scrollHeight;
+                }
+            } catch (_err) {
+                // Mantém mensagens ilustrativas
+            }
+        }
 
         if (inputArquivo && inputMsg) {
             inputArquivo.addEventListener('change', () => {
@@ -175,36 +469,60 @@
             });
         }
 
-        form.addEventListener('submit', (event) => {
+        form.addEventListener('submit', async (event) => {
             event.preventDefault();
-            if (!inputMsg || !inputMsg.value.trim()) return;
+            const texto = inputMsg ? inputMsg.value.trim() : '';
+            const arquivo = inputArquivo && inputArquivo.files ? inputArquivo.files[0] : null;
+            if (!texto && !arquivo) return;
 
-            const msgDiv = document.createElement('div');
-            msgDiv.className = 'chat-message chat-message-sent';
+            try {
+                let respostaMsg = null;
+                if (arquivo) {
+                    const formData = new FormData();
+                    formData.append('arquivo', arquivo);
+                    if (texto) formData.append('texto', texto);
+                    respostaMsg = await global.ElosApi.post(
+                        global.ElosApi.endpoints.comunicacao.anexos(idContratacao),
+                        formData
+                    );
+                } else {
+                    // MensagemRequest(texto)
+                    respostaMsg = await global.ElosApi.post(
+                        global.ElosApi.endpoints.comunicacao.mensagens(idContratacao),
+                        { texto }
+                    );
+                }
 
-            const bubble = document.createElement('p');
-            bubble.className = 'chat-bubble';
-            bubble.textContent = inputMsg.value.trim();
+                renderizarMensagemChat(
+                    lista,
+                    respostaMsg || { idRemetente: idUsuarioLogado, texto: texto || arquivo.name, dataHora: new Date().toISOString() },
+                    idUsuarioLogado
+                );
+                lista.scrollTop = lista.scrollHeight;
 
-            const timeP = document.createElement('p');
-            timeP.className = 'chat-time';
-            const timeEl = document.createElement('time');
-            timeEl.textContent = formatarHoraAtual();
-            timeP.appendChild(timeEl);
-
-            msgDiv.appendChild(bubble);
-            msgDiv.appendChild(timeP);
-            lista.appendChild(msgDiv);
-            lista.scrollTop = lista.scrollHeight;
-
-            inputMsg.value = '';
-            inputMsg.placeholder = 'Digite sua mensagem...';
-            if (inputArquivo) inputArquivo.value = '';
+                if (inputMsg) {
+                    inputMsg.value = '';
+                    inputMsg.placeholder = 'Digite sua mensagem...';
+                }
+                if (inputArquivo) inputArquivo.value = '';
+            } catch (err) {
+                aviso(form, (err && err.message) || 'Erro ao enviar mensagem.', 'erro');
+            }
         });
     }
 
-    // 6. Perfil do Cliente (edição cadastral)
+    // =========================================
+    // 6. PERFIL DO CLIENTE (SESSÃO + EDIÇÃO LOCAL)
+    // =========================================
     function configurarPerfilCliente() {
+        const usuario = global.ElosAuth ? global.ElosAuth.getUsuario() : null;
+        if (usuario && usuario.name) {
+            const heroName = document.getElementById('user-name');
+            const heroEmail = document.querySelector('.user-email');
+            if (heroName) heroName.textContent = usuario.name;
+            if (heroEmail && usuario.email) heroEmail.textContent = usuario.email;
+        }
+
         const form = document.querySelector('.perfil-edit-form');
         if (!form) return;
 
@@ -213,6 +531,11 @@
         const inputTel = document.getElementById('edit-telefone');
         const inputSenhaAtual = document.getElementById('edit-senha-atual');
         const inputNovaSenha = document.getElementById('edit-nova-senha');
+
+        if (usuario) {
+            if (inputNome && usuario.name) inputNome.value = usuario.name;
+            if (inputEmail && usuario.email) inputEmail.value = usuario.email;
+        }
 
         if (inputTel && global.ElosAuth) {
             inputTel.addEventListener('input', () => {
@@ -226,13 +549,7 @@
             if (global.ElosAuth) global.ElosAuth.limparAvisoForm(form);
 
             if (inputNovaSenha && inputNovaSenha.value && (!inputSenhaAtual || !inputSenhaAtual.value)) {
-                if (global.ElosAuth) {
-                    global.ElosAuth.exibirAvisoForm(
-                        form,
-                        'Informe sua senha atual para definir uma nova senha.',
-                        'erro'
-                    );
-                }
+                aviso(form, 'Informe sua senha atual para definir uma nova senha.', 'erro');
                 if (inputSenhaAtual) inputSenhaAtual.focus();
                 return;
             }
@@ -242,7 +559,6 @@
                 return;
             }
 
-            // Atualiza visualmente os dados exibidos no topo e no card Dados da Conta
             const heroName = document.getElementById('user-name');
             const heroEmail = document.querySelector('.user-email');
             const ddValues = document.querySelectorAll('.dados-grid .dado-value');
@@ -255,25 +571,35 @@
                 if (inputTel) ddValues[2].textContent = inputTel.value.trim();
             }
 
+            if (global.ElosAuth && inputNome) {
+                global.ElosAuth.salvarSessao(null, {
+                    name: inputNome.value.trim(),
+                    email: inputEmail ? inputEmail.value.trim() : undefined
+                });
+            }
+
             if (inputSenhaAtual) inputSenhaAtual.value = '';
             if (inputNovaSenha) inputNovaSenha.value = '';
 
-            if (global.ElosAuth) {
-                global.ElosAuth.exibirAvisoForm(
-                    form,
-                    'Dados atualizados na visualização local. A persistência via API será concluída ao conectar o backend.',
-                    'info'
-                );
-            }
+            aviso(
+                form,
+                'Dados atualizados na sessão local. (Endpoint PUT /usuarios ainda não disponível no usuario-service.)',
+                'info'
+            );
         });
     }
 
-    // 7. Suporte do Usuário
-    function configurarSuporteUsuario() {
+    // =========================================
+    // 7. SUPORTE DO USUÁRIO (/tickets e /tickets/{id}/mensagens)
+    // =========================================
+    async function configurarSuporteUsuario() {
         const ticketForm = document.querySelector('.ticket-form');
         if (!ticketForm) return;
 
         const selectContratacao = document.getElementById('idContratacao');
+        const selectCategoria = document.getElementById('categoriaProblema');
+        const inputMensagem = document.getElementById('mensagem');
+
         const params = new URLSearchParams(window.location.search);
         const contratacaoUrl = params.get('contratacao');
         if (contratacaoUrl && selectContratacao) {
@@ -281,57 +607,110 @@
             if (optionExists) selectContratacao.value = contratacaoUrl;
         }
 
-        ticketForm.addEventListener('submit', (event) => {
+        let ticketAtivoId = extrairIdNumerico(params.get('protocolo'), 18);
+
+        // Carrega tickets reais do suporte-service
+        if (global.ElosApi && global.ElosAuth && global.ElosAuth.estaAutenticado()) {
+            try {
+                const tickets = await global.ElosApi.get(global.ElosApi.endpoints.suporte.tickets);
+                if (Array.isArray(tickets) && tickets.length > 0) {
+                    ticketAtivoId = tickets[0].id;
+                }
+            } catch (_err) {
+                // Mantém exibição ilustrativa
+            }
+        }
+
+        ticketForm.addEventListener('submit', async (event) => {
             event.preventDefault();
+            if (global.ElosAuth) global.ElosAuth.limparAvisoForm(ticketForm);
+
             if (!ticketForm.checkValidity()) {
                 ticketForm.reportValidity();
                 return;
             }
-            if (global.ElosAuth) {
-                global.ElosAuth.exibirAvisoForm(
-                    ticketForm,
-                    'Chamado validado localmente! A abertura via suporte-microsservice será ativada na conexão com o backend.',
-                    'info'
-                );
+
+            // TicketRequest(categoriaProblema, mensagem, idContratacao)
+            const idContratacaoVal = selectContratacao && selectContratacao.value
+                ? extrairIdNumerico(selectContratacao.value, null)
+                : null;
+
+            const payload = {
+                categoriaProblema: selectCategoria ? selectCategoria.value : 'OUTRO',
+                mensagem: inputMensagem ? inputMensagem.value.trim() : '',
+                idContratacao: idContratacaoVal
+            };
+
+            alternarBotao(ticketForm, true, 'Enviando chamado...');
+            try {
+                const criado = await global.ElosApi.post(global.ElosApi.endpoints.suporte.tickets, payload);
+                const protocolo = (criado && criado.protocolo) ? ` (${criado.protocolo})` : '';
+                aviso(ticketForm, `Chamado aberto com sucesso${protocolo}!`, 'sucesso');
+                ticketForm.reset();
+            } catch (err) {
+                aviso(ticketForm, (err && err.message) || 'Erro ao abrir chamado de suporte.', 'erro');
+            } finally {
+                alternarBotao(ticketForm, false);
             }
         });
 
+        // Responder no chamado aberto
         const replyForm = document.querySelector('.reply-form');
-        const thread = document.querySelector('#detalhe-chamado-0114 .messages-thread');
+        const thread = document.querySelector('.messages-thread');
         if (replyForm && thread) {
             const textarea = document.getElementById('respostaTicket');
-            replyForm.addEventListener('submit', (event) => {
+            replyForm.addEventListener('submit', async (event) => {
                 event.preventDefault();
                 if (!textarea || !textarea.value.trim()) return;
 
-                const bubble = document.createElement('div');
-                bubble.className = 'message-bubble user-message';
+                const texto = textarea.value.trim();
+                alternarBotao(replyForm, true, 'Enviando...');
+                try {
+                    if (global.ElosApi && ticketAtivoId) {
+                        // MensagemTicketRequest(mensagem)
+                        await global.ElosApi.post(
+                            global.ElosApi.endpoints.suporte.mensagens(ticketAtivoId),
+                            { mensagem: texto }
+                        );
+                    }
 
-                const meta = document.createElement('div');
-                meta.className = 'message-meta';
-                const strong = document.createElement('strong');
-                strong.textContent = 'Você (Ana Beatriz Silva)';
-                const span = document.createElement('span');
-                span.textContent = `Agora às ${formatarHoraAtual()}`;
-                meta.appendChild(strong);
-                meta.appendChild(span);
+                    const bubble = document.createElement('div');
+                    bubble.className = 'message-bubble user-message';
 
-                const p = document.createElement('p');
-                p.className = 'message-text';
-                p.textContent = textarea.value.trim();
+                    const meta = document.createElement('div');
+                    meta.className = 'message-meta';
+                    const strong = document.createElement('strong');
+                    const nomeUsuario = (global.ElosAuth && global.ElosAuth.getUsuario() && global.ElosAuth.getUsuario().name) || 'Você';
+                    strong.textContent = `Você (${nomeUsuario})`;
+                    const span = document.createElement('span');
+                    span.textContent = `Agora às ${formatarHoraAtual()}`;
+                    meta.appendChild(strong);
+                    meta.appendChild(span);
 
-                bubble.appendChild(meta);
-                bubble.appendChild(p);
-                thread.appendChild(bubble);
-                textarea.value = '';
+                    const p = document.createElement('p');
+                    p.className = 'message-text';
+                    p.textContent = texto;
+
+                    bubble.appendChild(meta);
+                    bubble.appendChild(p);
+                    thread.appendChild(bubble);
+                    textarea.value = '';
+                } catch (err) {
+                    aviso(replyForm, (err && err.message) || 'Erro ao enviar resposta.', 'erro');
+                } finally {
+                    alternarBotao(replyForm, false);
+                }
             });
         }
     }
 
-    // 8. Documentos complementares (Minha candidatura)
+    // =========================================
+    // 8. DOCUMENTOS COMPLEMENTARES
+    // =========================================
     function configurarDocumentosCliente() {
         const form = document.querySelector('.docs-upload-form');
         const fileInput = document.getElementById('arquivo-complementar');
+        const selectTipo = document.getElementById('tipo-documento');
         const hint = document.querySelector('.docs-dropzone-hint');
         if (!form) return;
 
@@ -345,18 +724,31 @@
             });
         }
 
-        form.addEventListener('submit', (event) => {
+        form.addEventListener('submit', async (event) => {
             event.preventDefault();
             if (!form.checkValidity()) {
                 form.reportValidity();
                 return;
             }
-            if (global.ElosAuth) {
-                global.ElosAuth.exibirAvisoForm(
-                    form,
-                    'Documento complementar validado localmente. O envio à API será ativado na conexão com o backend.',
-                    'info'
-                );
+
+            const arquivo = fileInput && fileInput.files ? fileInput.files[0] : null;
+            if (!arquivo) return;
+
+            const tipoDocumento = selectTipo ? selectTipo.value : 'CERTIFICACAO';
+            const formData = new FormData();
+            formData.append('tipoDocumento', tipoDocumento);
+            formData.append('arquivo', arquivo);
+
+            alternarBotao(form, true, 'Enviando...');
+            try {
+                await global.ElosApi.post(global.ElosApi.endpoints.prestadores.documentos, formData);
+                aviso(form, 'Documento enviado com sucesso para análise!', 'sucesso');
+                form.reset();
+                if (hint) hint.textContent = 'PDF, JPEG ou PNG';
+            } catch (err) {
+                aviso(form, (err && err.message) || 'Erro ao enviar documento.', 'erro');
+            } finally {
+                alternarBotao(form, false);
             }
         });
     }
@@ -372,4 +764,3 @@
         configurarDocumentosCliente();
     });
 })(window);
-

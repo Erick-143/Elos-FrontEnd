@@ -1,11 +1,28 @@
 /**
- * Elos - Gerenciamento de Sessão, Autenticação e Formulários de Acesso
+ * Elos - Gerenciamento de Sessão, Autenticação, Guarda de Rotas e Formulários de Acesso
  */
 (function (global) {
     'use strict';
 
     const STORAGE_TOKEN_KEY = 'elos_auth_token';
     const STORAGE_USER_KEY = 'elos_auth_user';
+
+    function decodificarJwt(token) {
+        try {
+            const partePayload = token.split('.')[1];
+            if (!partePayload) return null;
+            const base64 = partePayload.replace(/-/g, '+').replace(/_/g, '/');
+            const json = decodeURIComponent(
+                atob(base64)
+                    .split('')
+                    .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+                    .join('')
+            );
+            return JSON.parse(json);
+        } catch (_err) {
+            return null;
+        }
+    }
 
     function getToken() {
         return localStorage.getItem(STORAGE_TOKEN_KEY);
@@ -24,8 +41,15 @@
         if (token) {
             localStorage.setItem(STORAGE_TOKEN_KEY, token);
         }
-        if (usuario) {
-            localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(usuario));
+        const claims = token ? decodificarJwt(token) : null;
+        const dadosUsuario = Object.assign(
+            {},
+            getUsuario() || {},
+            claims && claims.userId ? { id: claims.userId } : {},
+            usuario || {}
+        );
+        if (Object.keys(dadosUsuario).length > 0) {
+            localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(dadosUsuario));
         }
     }
 
@@ -36,6 +60,59 @@
 
     function estaAutenticado() {
         return Boolean(getToken());
+    }
+
+    function obterPrefixoPages() {
+        const path = global.location.pathname.replace(/\\/g, '/');
+        if (path.includes('/pages/admin/')) return '../';
+        if (path.includes('/pages/')) return './';
+        return './pages/';
+    }
+
+    function obterDestinoPosLogin(usuario) {
+        const prefixo = obterPrefixoPages();
+        const role = ((usuario && usuario.role) || '').toUpperCase();
+        const tipoConta = ((usuario && usuario.tipoConta) || '').toUpperCase();
+
+        if (role.includes('ADMIN')) {
+            return `${prefixo}admin/dashboard.html`;
+        }
+        if (tipoConta === 'PRESTADOR') {
+            return `${prefixo}prestador.html`;
+        }
+        return `${prefixo}contratacoes.html`;
+    }
+
+    function verificarProtecaoDeRota() {
+        const path = global.location.pathname.replace(/\\/g, '/').toLowerCase();
+        const paginasPublicas = [
+            'index.html',
+            'vitrine.html',
+            'buscar-profissionais.html',
+            'perfil-prestador.html',
+            'login.html',
+            'cadastro.html',
+            'recuperar-senha.html',
+            'redefinir-senha.html'
+        ];
+
+        const ehRaiz = path.endsWith('/') || !path.split('/').pop().includes('.');
+        const ehPublica = ehRaiz || paginasPublicas.some((p) => path.endsWith(`/${p}`));
+
+        if (ehPublica) return;
+
+        if (!estaAutenticado()) {
+            global.location.href = `${obterPrefixoPages()}login.html`;
+            return;
+        }
+
+        if (path.includes('/pages/admin/')) {
+            const usuario = getUsuario();
+            const role = ((usuario && usuario.role) || '').toUpperCase();
+            if (!role.includes('ADMIN')) {
+                global.location.href = `${obterPrefixoPages()}contratacoes.html`;
+            }
+        }
     }
 
     function formatarTelefone(valor) {
@@ -65,6 +142,10 @@
             box.style.backgroundColor = '#FEF2F2';
             box.style.border = '1px solid #FECACA';
             box.style.color = '#DC2626';
+        } else if (tipo === 'sucesso') {
+            box.style.backgroundColor = '#ECFDF5';
+            box.style.border = '1px solid #A7F3D0';
+            box.style.color = '#15803D';
         } else {
             box.style.backgroundColor = '#F6EEF6';
             box.style.border = '1px solid #E2C6E1';
@@ -78,14 +159,31 @@
         if (box) box.remove();
     }
 
+    function alternarEstadoBotao(form, carregando, textoCarregando) {
+        const btn = form.querySelector('button[type="submit"]');
+        if (!btn) return;
+        if (carregando) {
+            btn.dataset.textoOriginal = btn.textContent;
+            btn.textContent = textoCarregando;
+            btn.disabled = true;
+        } else {
+            if (btn.dataset.textoOriginal) {
+                btn.textContent = btn.dataset.textoOriginal;
+            }
+            btn.disabled = false;
+        }
+    }
+
     function configurarBotoesSair() {
         const linksSair = document.querySelectorAll(
-            '.admin-logout, .prestador-logout, .contratacoes-user a[href$="login.html"]'
+            '.admin-logout, .prestador-logout, a[href$="login.html"]'
         );
         linksSair.forEach((link) => {
-            link.addEventListener('click', () => {
-                limparSessao();
-            });
+            if (link.closest('.header-actions') || link.classList.contains('admin-logout') || link.classList.contains('prestador-logout')) {
+                link.addEventListener('click', () => {
+                    limparSessao();
+                });
+            }
         });
     }
 
@@ -100,7 +198,7 @@
             if (el) el.addEventListener('input', () => limparAvisoForm(form));
         });
 
-        form.addEventListener('submit', (event) => {
+        form.addEventListener('submit', async (event) => {
             event.preventDefault();
             limparAvisoForm(form);
 
@@ -109,11 +207,35 @@
                 return;
             }
 
-            exibirAvisoForm(
-                form,
-                'Credenciais validadas no cliente. A autenticação JWT será ativada ao conectar o Elos-BackEnd.',
-                'info'
-            );
+            alternarEstadoBotao(form, true, 'Entrando...');
+            try {
+                const email = emailInput.value.trim();
+                const password = senhaInput.value;
+
+                // LoginRequest(email, password) -> LoginResponse(name, token, role)
+                const resp = await global.ElosApi.post(
+                    global.ElosApi.endpoints.auth.login,
+                    { email, password },
+                    { ignorarAuthRedirect: true }
+                );
+
+                const usuario = {
+                    name: resp.name,
+                    email,
+                    role: resp.role
+                };
+                salvarSessao(resp.token, usuario);
+
+                exibirAvisoForm(form, 'Login realizado com sucesso! Redirecionando...', 'sucesso');
+                global.location.href = obterDestinoPosLogin(usuario);
+            } catch (err) {
+                const msg = err && err.status === 400
+                    ? 'E-mail ou senha inválidos.'
+                    : (err && err.message) || 'Não foi possível realizar o login.';
+                exibirAvisoForm(form, msg, 'erro');
+            } finally {
+                alternarEstadoBotao(form, false);
+            }
         });
     }
 
@@ -121,8 +243,10 @@
         const form = document.querySelector('.cadastro-form');
         if (!form) return;
 
+        const nomeInput = form.querySelector('#username') || form.querySelector('#nome');
+        const emailInput = form.querySelector('#email');
         const telInput = form.querySelector('#telefone');
-        const senhaInput = form.querySelector('#password');
+        const senhaInput = form.querySelector('#password') || form.querySelector('#senha');
         const confirmaInput = form.querySelector('#confirmar-senha');
 
         if (telInput) {
@@ -132,7 +256,7 @@
             });
         }
 
-        [senhaInput, confirmaInput].forEach((el) => {
+        [nomeInput, emailInput, senhaInput, confirmaInput].forEach((el) => {
             if (el) {
                 el.addEventListener('input', () => {
                     el.setCustomValidity('');
@@ -141,7 +265,7 @@
             }
         });
 
-        form.addEventListener('submit', (event) => {
+        form.addEventListener('submit', async (event) => {
             event.preventDefault();
             limparAvisoForm(form);
 
@@ -156,11 +280,46 @@
                 return;
             }
 
-            exibirAvisoForm(
-                form,
-                'Dados cadastrais validados com sucesso. O registro na API será concluído na etapa de conexão com o backend.',
-                'info'
-            );
+            const tipoRadio = form.querySelector('input[name="tipoConta"]:checked');
+            const tipoSelect = form.querySelector('#tipoConta');
+            const tipoBruto = (tipoRadio && tipoRadio.value) || (tipoSelect && tipoSelect.value) || 'CLIENTE';
+            const tipoConta = tipoBruto.toUpperCase() === 'PRESTADOR' ? 'PRESTADOR' : 'CLIENTE';
+
+            const payload = {
+                username: nomeInput ? nomeInput.value.trim() : '',
+                email: emailInput ? emailInput.value.trim() : '',
+                password: senhaInput ? senhaInput.value : '',
+                telefone: telInput ? telInput.value.replace(/\D/g, '') : '',
+                tipoConta
+            };
+
+            alternarEstadoBotao(form, true, 'Criando conta...');
+            try {
+                // RegisterRequest(username, email, password, telefone, tipoConta) -> RegisterResponse(name, token)
+                const resp = await global.ElosApi.post(
+                    global.ElosApi.endpoints.auth.cadastro,
+                    payload,
+                    { ignorarAuthRedirect: true }
+                );
+
+                const usuario = {
+                    name: resp.name || payload.username,
+                    email: payload.email,
+                    role: 'ROLE_USER',
+                    tipoConta
+                };
+                salvarSessao(resp.token, usuario);
+
+                exibirAvisoForm(form, 'Conta criada com sucesso! Redirecionando...', 'sucesso');
+                global.location.href = tipoConta === 'PRESTADOR'
+                    ? `${obterPrefixoPages()}candidatura.html`
+                    : `${obterPrefixoPages()}contratacoes.html`;
+            } catch (err) {
+                const msg = (err && err.message) || 'Não foi possível concluir o cadastro. Verifique os dados.';
+                exibirAvisoForm(form, msg, 'erro');
+            } finally {
+                alternarEstadoBotao(form, false);
+            }
         });
     }
 
@@ -168,14 +327,22 @@
         const form = document.querySelector('.recuperacao-form');
         if (!form) return;
 
+        const emailInput = form.querySelector('#email');
+        const tokenInput = form.querySelector('#token');
         const novaSenha = form.querySelector('#nova-senha');
         const confirmarNovaSenha = form.querySelector('#confirmar-nova-senha');
+
+        const params = new URLSearchParams(global.location.search);
+        const tokenUrl = params.get('token');
+        if (tokenInput && tokenUrl && !tokenInput.value) {
+            tokenInput.value = tokenUrl;
+        }
 
         form.querySelectorAll('input').forEach((input) => {
             input.addEventListener('input', () => limparAvisoForm(form));
         });
 
-        form.addEventListener('submit', (event) => {
+        form.addEventListener('submit', async (event) => {
             event.preventDefault();
             limparAvisoForm(form);
 
@@ -190,15 +357,57 @@
                 return;
             }
 
-            const mensagem = novaSenha
-                ? 'Nova senha validada. A redefinição por token será concluída ao conectar o Elos-BackEnd.'
-                : 'Solicitação validada. O envio do link por e-mail será ativado ao conectar o Elos-BackEnd.';
-
-            exibirAvisoForm(form, mensagem, 'info');
+            alternarEstadoBotao(form, true, 'Enviando...');
+            try {
+                if (novaSenha) {
+                    const token = (tokenInput && tokenInput.value.trim()) || tokenUrl || '';
+                    if (!token) {
+                        exibirAvisoForm(form, 'Token de redefinição ausente. Acesse pelo link enviado no seu e-mail.', 'erro');
+                        return;
+                    }
+                    // ResetPasswordRequest(token, password)
+                    await global.ElosApi.post(
+                        global.ElosApi.endpoints.auth.redefinirSenha,
+                        { token, password: novaSenha.value },
+                        { ignorarAuthRedirect: true }
+                    );
+                    exibirAvisoForm(form, 'Senha redefinida com sucesso! Redirecionando para o login...', 'sucesso');
+                    setTimeout(() => {
+                        global.location.href = `${obterPrefixoPages()}login.html`;
+                    }, 1500);
+                } else {
+                    // ForgotPasswordRequest(email)
+                    await global.ElosApi.post(
+                        global.ElosApi.endpoints.auth.recuperarSenha,
+                        { email: emailInput.value.trim() },
+                        { ignorarAuthRedirect: true }
+                    );
+                    exibirAvisoForm(
+                        form,
+                        'Se o e-mail estiver cadastrado, enviamos um link para redefinição de senha.',
+                        'sucesso'
+                    );
+                    form.reset();
+                }
+            } catch (err) {
+                const msg = (err && err.message) || 'Erro ao processar solicitação.';
+                exibirAvisoForm(form, msg, 'erro');
+            } finally {
+                alternarEstadoBotao(form, false);
+            }
         });
     }
 
+    global.addEventListener('elos:unauthorized', () => {
+        limparSessao();
+        const path = global.location.pathname.toLowerCase();
+        if (!path.endsWith('/login.html')) {
+            global.location.href = `${obterPrefixoPages()}login.html`;
+        }
+    });
+
     document.addEventListener('DOMContentLoaded', () => {
+        verificarProtecaoDeRota();
         configurarBotoesSair();
         configurarLogin();
         configurarCadastro();
@@ -215,5 +424,4 @@
         exibirAvisoForm,
         limparAvisoForm
     };
-})(window);
-
+})(window); 
