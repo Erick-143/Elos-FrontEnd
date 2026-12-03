@@ -43,7 +43,11 @@ Elos-FrontEnd/
 ├── js/
 │   ├── api.js                  # Cliente HTTP base para comunicação com o API Gateway
 │   ├── auth.js                 # Gerenciamento de sessão e autenticação JWT
-│   └── candidatura.js          # Alternância PF/PJ, máscaras de CPF/CNPJ e validação de uploads
+│   ├── publico.js              # Busca, filtros e ordenação da vitrine (páginas públicas)
+│   ├── cliente.js              # Interações da área do cliente (orçamento, contratações, chat, suporte...)
+│   ├── candidatura.js          # Alternância PF/PJ, máscaras de CPF/CNPJ e validação de uploads
+│   ├── prestador.js            # Interações da área do prestador (serviços, propostas, saldo, suporte...)
+│   └── admin.js                # Interações da área administrativa (candidaturas, documentos, moderação...)
 └── pages/
     ├── *.html                  # Telas de autenticação, área do cliente e área do prestador
     └── admin/                  # Telas do painel administrativo
