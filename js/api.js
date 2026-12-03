@@ -5,9 +5,11 @@
 (function (global) {
     'use strict';
 
-    const STORAGE_API_URL_KEY = 'elos_api_base_url';
     const STORAGE_TOKEN_KEY = 'elos_auth_token';
-    const DEFAULT_BASE_URL = 'http://localhost:8080';
+    // Única origem autorizada a receber o JWT. Ao publicar a API, altere SOMENTE esta constante
+    // (ex.: o endereço HTTPS real do gateway). localStorage/window não influenciam este valor.
+    const API_BASE_URL = 'http://localhost:5173';
+    const API_ORIGIN = new URL(API_BASE_URL).origin;
 
     class ElosApiError extends Error {
         constructor(message, status, payload) {
@@ -19,14 +21,31 @@
     }
 
     function getBaseUrl() {
-        const customUrl = global.ELOS_API_URL || localStorage.getItem(STORAGE_API_URL_KEY);
-        return (customUrl || DEFAULT_BASE_URL).replace(/\/+$/, '');
+        return API_BASE_URL.replace(/\/+$/, '');
     }
 
-    function setBaseUrl(url) {
-        if (url && typeof url === 'string') {
-            localStorage.setItem(STORAGE_API_URL_KEY, url.trim().replace(/\/+$/, ''));
+    // Mantida por compatibilidade: a base URL não é mais configurável em tempo de execução.
+    function setBaseUrl(_url) {
+        return false;
+    }
+
+    // Resolve o caminho e garante que o destino pertence à origem autorizada.
+    function resolverUrlAutorizada(path) {
+        if (typeof path !== 'string' || !path) {
+            throw new ElosApiError('Caminho de requisição inválido.', 0);
         }
+        let resolvida;
+        try {
+            resolvida = /^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(path)
+                ? new URL(path)
+                : new URL(`${getBaseUrl()}${path.startsWith('/') ? '' : '/'}${path}`);
+        } catch (_err) {
+            throw new ElosApiError('URL de requisição inválida.', 0);
+        }
+        if (resolvida.origin !== API_ORIGIN) {
+            throw new ElosApiError('Origem não autorizada para requisições da API.', 0);
+        }
+        return resolvida.href;
     }
 
     function getToken() {
@@ -34,9 +53,7 @@
     }
 
     async function request(path, options = {}) {
-        const url = path.startsWith('http')
-            ? path
-            : `${getBaseUrl()}${path.startsWith('/') ? '' : '/'}${path}`;
+        const url = resolverUrlAutorizada(path);
 
         const headers = Object.assign({ Accept: 'application/json' }, options.headers || {});
         const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
@@ -52,7 +69,9 @@
 
         const fetchOptions = {
             method: options.method || 'GET',
-            headers
+            headers,
+            redirect: 'error',
+            credentials: 'omit'
         };
 
         if (options.body !== undefined) {
@@ -158,8 +177,10 @@
             arquivoDocumento: (idDoc) => `/admin/documentos/${encodeURIComponent(idDoc)}/arquivo`,
             analisarDocumento: (idDoc) => `/admin/documentos/${encodeURIComponent(idDoc)}/status`,
             categorias: '/admin/categorias',
+            categoriaPorId: (id) => `/admin/categorias/${encodeURIComponent(id)}`,
             statusCategoria: (id) => `/admin/categorias/${encodeURIComponent(id)}/status`,
             tiposCategoria: (id) => `/admin/categorias/${encodeURIComponent(id)}/tipos`,
+            statusTipoCategoria: (idTipo) => `/admin/categorias/tipos/${encodeURIComponent(idTipo)}/status`,
             tickets: '/admin/tickets',
             ticketPorId: (id) => `/admin/tickets/${encodeURIComponent(id)}`,
             responderTicket: (id) => `/admin/tickets/${encodeURIComponent(id)}/mensagens`,
@@ -175,6 +196,7 @@
     global.ElosApiError = ElosApiError;
     global.ElosApi = {
         getBaseUrl,
+        resolverUrlAutorizada,
         setBaseUrl,
         request,
         endpoints,

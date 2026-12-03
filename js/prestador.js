@@ -508,7 +508,7 @@
             try {
                 const saldo = await global.ElosApi.get(global.ElosApi.endpoints.financeiro.saldo);
                 if (saldo) {
-                    const kpis = document.querySelectorAll('.saldo-kpi-value');
+                    const kpis = document.querySelectorAll('.saldo-card-value');
                     if (kpis.length >= 2) {
                         if (saldo.liberado != null) kpis[0].textContent = formatarMoeda(saldo.liberado);
                         if (saldo.aReceber != null) kpis[1].textContent = formatarMoeda(saldo.aReceber);
@@ -625,7 +625,7 @@
                 const rep = await global.ElosApi.get(
                     `${global.ElosApi.endpoints.reputacao.porUsuario(usuario.id)}?papel=PRESTADOR`
                 );
-                const scoreEl = document.querySelector('.avp-score, .reputacao-score');
+                const scoreEl = document.querySelector('.avp-score-value, .reputacao-score');
                 if (rep && scoreEl && rep.media != null) {
                     scoreEl.textContent = Number(rep.media).toFixed(1);
                 }
@@ -844,7 +844,7 @@
                 if (meu) {
                     const cidadeEl = form.querySelector('#cidade');
                     const regiaoEl = form.querySelector('#regiao');
-                    const curriculoEl = form.querySelector('#curriculo');
+                    const curriculoEl = form.querySelector('#curriculo-qualificacoes');
                     const descEl = form.querySelector('#descricao-portfolio, textarea');
                     if (cidadeEl && meu.cidade) cidadeEl.value = meu.cidade;
                     if (regiaoEl && meu.regiao) regiaoEl.value = meu.regiao;
@@ -872,7 +872,7 @@
 
             const cidadeEl = form.querySelector('#cidade');
             const regiaoEl = form.querySelector('#regiao');
-            const curriculoEl = form.querySelector('#curriculo');
+            const curriculoEl = form.querySelector('#curriculo-qualificacoes');
             const descEl = form.querySelector('#descricao-portfolio, textarea');
 
             // PortfolioRequest(fotoPerfil, curriculo, cidade, regiao, descricao)

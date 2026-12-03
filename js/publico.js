@@ -330,8 +330,9 @@
         if (!heroName || !global.ElosApi) return;
 
         const params = new URLSearchParams(window.location.search);
-        const idPrestador = params.get('id');
-        if (!idPrestador) return;
+        const idBruto = (params.get('id') || params.get('prestador') || '').trim();
+        if (!/^[1-9]\d{0,15}$/.test(idBruto) || !Number.isSafeInteger(Number(idBruto))) return;
+        const idPrestador = Number(idBruto);
 
         try {
             // PortfolioResponse(idPrestador, fotoPerfil, curriculo, cidade, regiao, descricao, fotos)
@@ -353,9 +354,20 @@
                 localEl.textContent = [portfolio.cidade, portfolio.regiao].filter(Boolean).join(' - ');
             }
 
-            const avatarImg = document.querySelector('.profile-avatar-img');
-            if (avatarImg && portfolio.fotoPerfil) {
-                avatarImg.src = portfolio.fotoPerfil;
+            // HTML atual usa iniciais (.profile-avatar-initials); só aplica fotoPerfil se for URL http(s) válida
+            const avatarEl = document.querySelector('.profile-avatar-initials');
+            if (avatarEl && typeof portfolio.fotoPerfil === 'string' && portfolio.fotoPerfil.trim()) {
+                try {
+                    const urlFoto = new URL(portfolio.fotoPerfil.trim(), window.location.href);
+                    if (urlFoto.protocol === 'http:' || urlFoto.protocol === 'https:') {
+                        avatarEl.style.backgroundImage = `url("${urlFoto.href.replace(/"/g, '%22')}")`;
+                        avatarEl.style.backgroundSize = 'cover';
+                        avatarEl.style.backgroundPosition = 'center';
+                        avatarEl.style.color = 'transparent';
+                    }
+                } catch (_e) {
+                    // URL inválida: mantém as iniciais
+                }
             }
         } catch (_err) {
             // Mantém dados ilustrativos do HTML caso o endpoint exija token ou não haja registro

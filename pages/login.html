@@ -62,15 +62,15 @@
 
                     <form class="login-form" action="#" method="post">
                         <div class="login-field">
-                            <label for="email" class="login-label">E-mail</label>
+                            <label for="email" class="login-label">E-mail ou usuário</label>
                             <input
-                                type="email"
+                                type="text"
                                 id="email"
                                 name="email"
                                 class="login-input"
-                                placeholder="seu@email.com"
+                                placeholder="seu@email.com ou usuário"
                                 maxlength="120"
-                                autocomplete="email"
+                                autocomplete="username"
                                 required
                             >
                         </div>
@@ -83,7 +83,6 @@
                                 name="senha"
                                 class="login-input"
                                 placeholder="••••••••"
-                                minlength="8"
                                 maxlength="72"
                                 autocomplete="current-password"
                                 required

@@ -84,7 +84,9 @@
         const inputValor = document.getElementById('valor-proposto');
         const inputData = document.getElementById('data-inicio');
         const inputValidade = document.getElementById('validade-proposta') || document.getElementById('validade');
-        const inputDescricao = document.getElementById('descricao-proposta') || document.getElementById('descricao');
+        const inputDescricao = document.getElementById('descricao-solicitacao');
+        const LIMITE_DESCRICAO = 255;
+        if (inputDescricao) inputDescricao.maxLength = LIMITE_DESCRICAO;
 
         const hoje = new Date().toISOString().split('T')[0];
         if (inputData) inputData.min = hoje;
@@ -117,15 +119,25 @@
             }
 
             const idServico = extrairIdNumerico(
-                (selectServico && selectServico.value) || servicoUrl,
-                1
+                (selectServico && selectServico.value) || servicoUrl
             );
+            if (!Number.isSafeInteger(idServico) || idServico <= 0) {
+                aviso(form, 'Selecione um serviço válido antes de enviar.', 'erro');
+                if (selectServico) selectServico.focus();
+                return;
+            }
             const valor = inputValor ? parseFloat(inputValor.value) : null;
             const dataInicio = inputData && inputData.value ? inputData.value : null;
             const validade = inputValidade && inputValidade.value ? inputValidade.value : null;
             const descricao = inputDescricao ? inputDescricao.value.trim() : '';
+            if (descricao.length > LIMITE_DESCRICAO) {
+                aviso(form, `A descrição deve ter no máximo ${LIMITE_DESCRICAO} caracteres.`, 'erro');
+                if (inputDescricao) inputDescricao.focus();
+                return;
+            }
 
             // PropostaRequest(idServico, valor, dataInicio, validade, descricao)
+            // localAtendimento não existe no DTO e não é enviado (pendência de backend)
             const payload = {
                 idServico,
                 valor: Number.isFinite(valor) && valor > 0 ? valor : null,
@@ -152,46 +164,243 @@
     // =========================================
     // 2. MINHAS CONTRATAÇÕES (GET /contratacoes)
     // =========================================
+    const MAPA_STATUS_CONTRATACAO = Object.freeze({
+        PENDENTE: Object.freeze({
+            cardClass: 'contratacao-card-pending',
+            badgeClass: 'contratacao-status-pending',
+            label: 'Pendente',
+            concluida: false
+        }),
+        EM_ANDAMENTO: Object.freeze({
+            cardClass: 'contratacao-card-progress',
+            badgeClass: 'contratacao-status-progress',
+            label: 'Em andamento',
+            concluida: false
+        }),
+        CONCLUIDA: Object.freeze({
+            cardClass: 'contratacao-card-done',
+            badgeClass: 'contratacao-status-done',
+            label: 'Concluída',
+            concluida: true
+        }),
+        CANCELADA: Object.freeze({
+            cardClass: 'contratacao-card-cancelled',
+            badgeClass: 'contratacao-status-cancelled',
+            label: 'Cancelada',
+            concluida: false
+        }),
+        DESCONHECIDO: Object.freeze({
+            cardClass: null,
+            badgeClass: 'contratacao-status-pending',
+            label: 'Situação indefinida',
+            concluida: false
+        })
+    });
+
+    const ALIAS_STATUS_CONTRATACAO = Object.freeze({
+        PENDENTE: 'PENDENTE',
+        PROPOSTA: 'PENDENTE',
+        PROPOSTA_ENVIADA: 'PENDENTE',
+        AGUARDANDO: 'PENDENTE',
+        AGUARDANDO_ACEITE: 'PENDENTE',
+        EM_ANDAMENTO: 'EM_ANDAMENTO',
+        ANDAMENTO: 'EM_ANDAMENTO',
+        ACEITA: 'EM_ANDAMENTO',
+        ACEITO: 'EM_ANDAMENTO',
+        EM_EXECUCAO: 'EM_ANDAMENTO',
+        INICIADA: 'EM_ANDAMENTO',
+        CONCLUIDA: 'CONCLUIDA',
+        CONCLUIDO: 'CONCLUIDA',
+        FINALIZADA: 'CONCLUIDA',
+        FINALIZADO: 'CONCLUIDA',
+        CANCELADA: 'CANCELADA',
+        CANCELADO: 'CANCELADA',
+        RECUSADA: 'CANCELADA',
+        RECUSADO: 'CANCELADA'
+    });
+
     function mapearStatusContratacao(statusApi) {
-        const st = (statusApi || '').toUpperCase();
-        if (st.includes('PENDENTE') || st.includes('PROPOSTA') || st.includes('AGUARDANDO')) {
-            return { cardClass: 'contratacao-card-pending', badgeClass: 'status-pendente', label: 'Pendente' };
+        if (typeof statusApi !== 'string' || !statusApi.trim()) {
+            return MAPA_STATUS_CONTRATACAO.DESCONHECIDO;
         }
-        if (st.includes('CONCLUID') || st.includes('FINALIZAD')) {
-            return { cardClass: 'contratacao-card-done', badgeClass: 'status-concluida', label: 'Concluída' };
+        const chaveNormalizada = statusApi
+            .trim()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toUpperCase()
+            .replace(/[\s-]+/g, '_');
+
+        const categoria = Object.prototype.hasOwnProperty.call(ALIAS_STATUS_CONTRATACAO, chaveNormalizada)
+            ? ALIAS_STATUS_CONTRATACAO[chaveNormalizada]
+            : 'DESCONHECIDO';
+
+        return MAPA_STATUS_CONTRATACAO[categoria];
+    }
+
+    function obterIdPositivoContratacao(valor) {
+        if (typeof valor === 'number') {
+            return Number.isSafeInteger(valor) && valor > 0 ? valor : null;
         }
-        if (st.includes('CANCELAD') || st.includes('RECUSAD')) {
-            return { cardClass: 'contratacao-card-cancelled', badgeClass: 'status-cancelada', label: 'Cancelada' };
+        if (typeof valor === 'string') {
+            const limpo = valor.trim();
+            const matchDireto = /^\d+$/.exec(limpo);
+            const matchCodigo = /^#?CT-\d{4}-(\d+)$/i.exec(limpo);
+            const digitos = matchDireto ? matchDireto[0] : (matchCodigo ? matchCodigo[1] : null);
+            if (digitos) {
+                const num = Number(digitos);
+                return Number.isSafeInteger(num) && num > 0 ? num : null;
+            }
         }
-        return { cardClass: 'contratacao-card-progress', badgeClass: 'status-andamento', label: 'Em andamento' };
+        return null;
+    }
+
+    function formatarValorContratacao(valor) {
+        if (valor === null || valor === undefined || valor === '') {
+            return '—';
+        }
+        const numero = Number(valor);
+        if (!Number.isFinite(numero) || numero < 0) {
+            return '—';
+        }
+        return formatarMoeda(numero);
+    }
+
+    function formatarElementoDataContratacao(dataIso) {
+        if (typeof dataIso !== 'string' || !dataIso.trim()) {
+            return '—';
+        }
+        const limpo = dataIso.trim();
+        const matchIso = /^(\d{4}-\d{2}-\d{2})(?:$|T)/.exec(limpo);
+        if (matchIso) {
+            const isoCurta = matchIso[1];
+            const timeEl = document.createElement('time');
+            timeEl.dateTime = isoCurta;
+            timeEl.textContent = formatarDataBr(isoCurta);
+            return timeEl;
+        }
+        return formatarDataBr(limpo);
+    }
+
+    function criarItemInfoContratacao(rotulo, conteudoOuElemento, classeDd) {
+        const wrapper = document.createElement('div');
+        wrapper.classList.add('contratacao-info-item');
+
+        const dt = document.createElement('dt');
+        dt.textContent = rotulo;
+
+        const dd = document.createElement('dd');
+        if (classeDd) {
+            dd.classList.add(classeDd);
+        }
+
+        if (conteudoOuElemento && typeof conteudoOuElemento === 'object' && conteudoOuElemento.nodeType === 1) {
+            dd.appendChild(conteudoOuElemento);
+        } else {
+            dd.textContent = String(conteudoOuElemento != null ? conteudoOuElemento : '—');
+        }
+
+        wrapper.appendChild(dt);
+        wrapper.appendChild(dd);
+        return wrapper;
     }
 
     function criarCardContratacaoApi(c) {
-        const infoStatus = mapearStatusContratacao(c.status);
-        const codigo = `CT-${new Date().getFullYear()}-${String(c.id).padStart(4, '0')}`;
+        const dados = c && typeof c === 'object' ? c : {};
+        const infoStatus = mapearStatusContratacao(dados.status);
+        const idSeguro = obterIdPositivoContratacao(dados.id);
+        const idServicoSeguro = obterIdPositivoContratacao(dados.idServico);
+        const idPrestadorSeguro = obterIdPositivoContratacao(dados.idPrestador);
 
-        const article = document.createElement('article');
-        article.className = `contratacao-card ${infoStatus.cardClass}`;
+        const codigo = idSeguro
+            ? `CT-${new Date().getFullYear()}-${String(idSeguro).padStart(4, '0')}`
+            : null;
 
-        article.innerHTML = `
-            <div class="contratacao-card-header">
-                <div>
-                    <span class="contratacao-id">#${codigo}</span>
-                    <h2 class="contratacao-title">${c.descricao || `Serviço #${c.idServico}`}</h2>
-                    <p class="contratacao-provider">Prestador #${c.idPrestador}</p>
-                </div>
-                <span class="contratacao-status ${infoStatus.badgeClass}">${infoStatus.label}</span>
-            </div>
-            <div class="contratacao-card-body">
-                <p><strong>Valor:</strong> ${formatarMoeda(c.valor)}</p>
-                <p><strong>Início:</strong> ${formatarDataBr(c.dataInicio)}</p>
-                <p><strong>Previsão:</strong> ${formatarDataBr(c.dataFinalizacaoPrevista)}</p>
-            </div>
-            <div class="contratacao-card-footer">
-                <a href="./detalhes-contratacao.html?id=${encodeURIComponent(c.id)}" class="btn btn-primary">Ver detalhes</a>
-            </div>
-        `;
-        return article;
+        const li = document.createElement('li');
+        li.classList.add('contratacao-card');
+        if (infoStatus.cardClass) {
+            li.classList.add(infoStatus.cardClass);
+        }
+
+        const mainDiv = document.createElement('div');
+        mainDiv.classList.add('contratacao-main');
+
+        const topDiv = document.createElement('div');
+        topDiv.classList.add('contratacao-top');
+
+        const h2 = document.createElement('h2');
+        h2.classList.add('contratacao-service');
+        const descricaoTexto = typeof dados.descricao === 'string' ? dados.descricao.trim() : '';
+        h2.textContent = descricaoTexto || (idServicoSeguro ? `Serviço #${idServicoSeguro}` : 'Serviço solicitado');
+
+        const badge = document.createElement('span');
+        badge.classList.add('contratacao-status', infoStatus.badgeClass);
+        badge.textContent = infoStatus.label;
+
+        topDiv.appendChild(h2);
+        topDiv.appendChild(badge);
+
+        const providerP = document.createElement('p');
+        providerP.classList.add('contratacao-provider');
+        providerP.appendChild(document.createTextNode('Prestador: '));
+        const providerStrong = document.createElement('strong');
+        providerStrong.textContent = idPrestadorSeguro ? `#${idPrestadorSeguro}` : 'Não informado';
+        providerP.appendChild(providerStrong);
+
+        const idP = document.createElement('p');
+        idP.classList.add('contratacao-id');
+        idP.textContent = codigo ? `Contratação #${codigo}` : 'Contratação sem identificador';
+
+        mainDiv.appendChild(topDiv);
+        mainDiv.appendChild(providerP);
+        mainDiv.appendChild(idP);
+
+        const dl = document.createElement('dl');
+        dl.classList.add('contratacao-info');
+        dl.appendChild(
+            criarItemInfoContratacao('Valor', formatarValorContratacao(dados.valor), 'contratacao-price')
+        );
+        dl.appendChild(
+            criarItemInfoContratacao('Início', formatarElementoDataContratacao(dados.dataInicio))
+        );
+        dl.appendChild(
+            criarItemInfoContratacao(
+                'Previsão de entrega',
+                formatarElementoDataContratacao(dados.dataFinalizacaoPrevista)
+            )
+        );
+
+        li.appendChild(mainDiv);
+        li.appendChild(dl);
+
+        if (idSeguro) {
+            const params = new URLSearchParams({ id: String(idSeguro) });
+            const querySegura = params.toString();
+
+            if (infoStatus.concluida) {
+                const linkAvaliar = document.createElement('a');
+                linkAvaliar.classList.add('btn', 'btn-outline', 'contratacao-button');
+                linkAvaliar.href = `./avaliacao.html?${querySegura}`;
+                linkAvaliar.setAttribute('aria-label', `Avaliar contratação concluída ${codigo}`);
+                linkAvaliar.textContent = 'Avaliar';
+                li.appendChild(linkAvaliar);
+            }
+
+            const linkDetalhes = document.createElement('a');
+            linkDetalhes.classList.add('btn', 'btn-primary', 'contratacao-button');
+            linkDetalhes.href = `./detalhes-contratacao.html?${querySegura}`;
+            linkDetalhes.setAttribute('aria-label', `Ver detalhes da contratação ${codigo}`);
+            linkDetalhes.textContent = 'Ver detalhes';
+            li.appendChild(linkDetalhes);
+        } else {
+            const btnIndisponivel = document.createElement('button');
+            btnIndisponivel.type = 'button';
+            btnIndisponivel.classList.add('btn', 'btn-primary', 'contratacao-button');
+            btnIndisponivel.disabled = true;
+            btnIndisponivel.textContent = 'Ver detalhes';
+            li.appendChild(btnIndisponivel);
+        }
+
+        return li;
     }
 
     async function configurarFiltrosContratacoes() {
@@ -204,7 +413,9 @@
             try {
                 const contratacoes = await global.ElosApi.get(global.ElosApi.endpoints.negociacao.contratacoes);
                 if (Array.isArray(contratacoes) && contratacoes.length > 0) {
-                    listaContainer.innerHTML = '';
+                    while (listaContainer.firstChild) {
+                        listaContainer.removeChild(listaContainer.firstChild);
+                    }
                     contratacoes.forEach((c) => listaContainer.appendChild(criarCardContratacaoApi(c)));
                 }
             } catch (_err) {
@@ -215,10 +426,27 @@
         const cards = Array.from(listaContainer.querySelectorAll('.contratacao-card'));
         if (botoes.length === 0 || cards.length === 0) return;
 
+        let estadoVazio = listaContainer.parentElement
+            ? listaContainer.parentElement.querySelector('.elos-empty-contratacoes')
+            : null;
+        if (!estadoVazio && listaContainer.parentElement) {
+            estadoVazio = document.createElement('p');
+            estadoVazio.classList.add('elos-empty-contratacoes', 'hidden');
+            estadoVazio.setAttribute('role', 'status');
+            estadoVazio.style.padding = '28px 24px';
+            estadoVazio.style.backgroundColor = '#FFFFFF';
+            estadoVazio.style.borderRadius = '8px';
+            estadoVazio.style.textAlign = 'center';
+            estadoVazio.style.color = '#757575';
+            estadoVazio.textContent = 'Nenhuma contratação encontrada para a situação selecionada.';
+            listaContainer.parentElement.appendChild(estadoVazio);
+        }
+
         const mapaClasse = {
             pendentes: 'contratacao-card-pending',
             'em andamento': 'contratacao-card-progress',
             concluídas: 'contratacao-card-done',
+            concluidas: 'contratacao-card-done',
             canceladas: 'contratacao-card-cancelled'
         };
 
@@ -233,11 +461,17 @@
 
                 const chave = btn.textContent.trim().toLowerCase();
                 const classeAlvo = mapaClasse[chave];
+                let visiveis = 0;
 
                 cards.forEach((card) => {
                     const mostrar = !classeAlvo || card.classList.contains(classeAlvo);
                     card.classList.toggle('hidden', !mostrar);
+                    if (mostrar) visiveis += 1;
                 });
+
+                if (estadoVazio) {
+                    estadoVazio.classList.toggle('hidden', visiveis > 0);
+                }
             });
         });
     }
@@ -258,8 +492,14 @@
                         global.ElosApi.endpoints.negociacao.contratacaoPorId(idContratacao)
                     );
                     if (detalhe) {
-                        const descEl = document.querySelector('.detalhes-descricao p, .detalhes-service-desc');
-                        if (descEl && detalhe.descricao) descEl.textContent = detalhe.descricao;
+                        const descEls = document.querySelectorAll('.detalhes-text');
+                        if (descEls.length && detalhe.descricao) {
+                            descEls[0].textContent = detalhe.descricao;
+                            // Remove parágrafos ilustrativos restantes do mesmo bloco
+                            Array.from(descEls).slice(1).forEach((el) => {
+                                if (el.parentElement === descEls[0].parentElement) el.remove();
+                            });
+                        }
                     }
                 } catch (_err) {
                     // Mantém dados ilustrativos
