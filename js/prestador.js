@@ -1769,7 +1769,37 @@
         });
     }
 
+    function configurarCabecalhoPrestador() {
+        const usuario = global.ElosAuth ? global.ElosAuth.getUsuario() : null;
+        if (!usuario || !usuario.name) return;
+
+        const nomeExibicao = usuario.name.includes('@') ? usuario.name.split('@')[0] : usuario.name;
+        const partes = nomeExibicao.trim().split(/\s+/);
+        const iniciais = partes.length === 1
+            ? partes[0].slice(0, 2).toUpperCase()
+            : (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+
+        document.querySelectorAll('h1').forEach((h1) => {
+            if (h1.textContent.includes('Marcos Costa')) {
+                h1.textContent = 'Olá, ' + nomeExibicao;
+            }
+        });
+
+        document.querySelectorAll('*').forEach((el) => {
+            if (el.children.length === 0) {
+                if (el.textContent.trim() === 'Marcos Costa') el.textContent = nomeExibicao;
+                if (el.textContent.trim() === 'MC') el.textContent = iniciais;
+            }
+        });
+
+        const linkPublico = document.querySelector('a[href*="perfil-prestador.html"]');
+        if (linkPublico && usuario.id) {
+            linkPublico.href = './perfil-prestador.html?id=' + encodeURIComponent(usuario.id);
+        }
+    }
+
     function iniciar() {
+        configurarCabecalhoPrestador();
         configurarServicos();
         configurarPropostas();
         configurarContratacoesPrestador();

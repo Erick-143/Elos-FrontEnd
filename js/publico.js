@@ -379,3 +379,44 @@
         configurarPerfilPublicoPrestador();
     });
 })(window);
+(function () {
+    function aplicarPerfilDinamico() {
+        if (!window.location.pathname.includes('perfil-prestador')) return;
+
+        const params = new URLSearchParams(window.location.search);
+        const usuarioLogado = window.ElosAuth ? window.ElosAuth.getUsuario() : null;
+        const idBruto = (params.get('id') || params.get('prestador') || (usuarioLogado && usuarioLogado.id ? String(usuarioLogado.id) : '')).trim();
+        if (!idBruto) return;
+
+        const ehProprioUsuario = usuarioLogado && String(usuarioLogado.id) === String(idBruto) && usuarioLogado.name;
+        const nomeExibicao = ehProprioUsuario
+            ? (usuarioLogado.name.includes('@') ? usuarioLogado.name.split('@')[0] : usuarioLogado.name)
+            : 'Prestador #' + idBruto;
+
+        const partes = nomeExibicao.trim().split(/\s+/);
+        const iniciais = partes.length === 1
+            ? partes[0].slice(0, 2).toUpperCase()
+            : (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+
+        document.title = nomeExibicao + ' - Perfil Profissional | Elos';
+
+        document.querySelectorAll('h1, h2, span, p, div, a, strong').forEach((el) => {
+            if (el.children.length === 0) {
+                const txt = el.textContent.trim();
+                if (txt === 'Marcos Costa') el.textContent = nomeExibicao;
+                if (txt === 'MC') el.textContent = iniciais;
+            }
+        });
+
+        const bioEl = document.querySelector('.sobre-text');
+        if (bioEl && bioEl.textContent.includes('Marcos Costa')) {
+            bioEl.innerHTML = '<p>Perfil profissional cadastrado na plataforma Elos. Complete seu portfólio para exibir sua descrição e especialidades aqui.</p>';
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', aplicarPerfilDinamico);
+    } else {
+        aplicarPerfilDinamico();
+    }
+})();
