@@ -477,7 +477,8 @@
 
     async function configurarPerfilPublicoPrestador() {
         const heroName = document.getElementById('provider-name');
-        if (!heroName || !global.ElosApi) return;
+        const ehPaginaPerfil = Boolean(heroName) || window.location.pathname.includes('perfil-prestador');
+        if (!ehPaginaPerfil) return;
 
         const breadcrumbCurrent = document.querySelector('.breadcrumb-item.current');
         const avatarEl = document.querySelector('.profile-avatar-initials');
@@ -514,9 +515,25 @@
             global.addEventListener('pagehide', liberarObjectUrls);
         }
 
-        function exibirEstadoPerfil(titulo, mensagem, mostrarBotaoLogin) {
-            heroName.textContent = titulo;
-            if (breadcrumbCurrent) breadcrumbCurrent.textContent = titulo;
+        function substituirTextosEstaticos(nome, iniciais) {
+            document.title = `${nome} - Perfil Profissional | Elos`;
+            if (heroName) heroName.textContent = nome;
+            if (breadcrumbCurrent) breadcrumbCurrent.textContent = nome;
+            if (avatarEl) {
+                avatarEl.textContent = iniciais;
+                avatarEl.setAttribute('aria-label', `Avatar de ${nome}`);
+            }
+            document.querySelectorAll('h1, h2, h3, span, p, div, a, strong').forEach((el) => {
+                if (el.children.length === 0) {
+                    const txt = el.textContent.trim();
+                    if (txt === 'Marcos Costa') el.textContent = nome;
+                    if (txt === 'MC') el.textContent = iniciais;
+                }
+            });
+        }
+
+        function exibirEstadoPerfil(titulo, iniciais, mensagem, mostrarBotaoLogin) {
+            substituirTextosEstaticos(titulo, iniciais);
             if (localEl) localEl.textContent = '—';
             if (minPriceEl) minPriceEl.textContent = 'Sob consulta';
             if (priceUnitEl) priceUnitEl.textContent = '';
@@ -545,16 +562,40 @@
         }
 
         const params = new URLSearchParams(global.location.search || '');
-        const idBruto = (params.get('id') || params.get('prestador') || '').trim();
+        const usuarioLogado = global.ElosAuth && typeof global.ElosAuth.getUsuario === 'function'
+            ? global.ElosAuth.getUsuario()
+            : null;
+        const idUsuarioLogado = usuarioLogado
+            ? (usuarioLogado.idPrestador || usuarioLogado.id || '')
+            : '';
+
+        const idBruto = (
+            params.get('id') ||
+            params.get('prestador') ||
+            String(idUsuarioLogado)
+        ).trim();
+
         if (!ehIdPositivo(idBruto)) {
-            exibirEstadoPerfil('Perfil inválido', 'Identificador de prestador inválido ou ausente na URL.', false);
+            exibirEstadoPerfil('Perfil inválido', 'PR', 'Identificador de prestador inválido ou ausente na URL.', false);
             return;
         }
         const idPrestador = Number(idBruto);
 
+        const ehProprioPrestador = usuarioLogado
+            && ehIdPositivo(idUsuarioLogado)
+            && Number(idUsuarioLogado) === idPrestador
+            && usuarioLogado.name;
+        const nomeExibicao = ehProprioPrestador
+            ? (usuarioLogado.name.includes('@') ? usuarioLogado.name.split('@')[0] : usuarioLogado.name)
+            : `Prestador #${idPrestador}`;
+        const iniciaisExibicao = ehProprioPrestador ? obterIniciais(nomeExibicao) : `P${idPrestador}`;
+
+        substituirTextosEstaticos(nomeExibicao, iniciaisExibicao);
+
         if (!global.ElosAuth || !global.ElosAuth.estaAutenticado()) {
             exibirEstadoPerfil(
-                `Prestador #${idPrestador}`,
+                nomeExibicao,
+                iniciaisExibicao,
                 'Faça login para visualizar o portfólio e as informações deste profissional.',
                 true
             );
@@ -602,28 +643,15 @@
         }
 
         try {
-            // PortfolioResponse(idPrestador, fotoPerfil, curriculo, cidade, regiao, descricao, fotos)
             const portfolio = await global.ElosApi.get(
                 global.ElosApi.endpoints.catalogo.portfolioPrestador(idPrestador)
             );
             if (!portfolio || typeof portfolio !== 'object') {
-                exibirEstadoPerfil(`Prestador #${idPrestador}`, 'Portfólio não encontrado.', false);
+                exibirEstadoPerfil(nomeExibicao, iniciaisExibicao, 'Portfólio ainda não cadastrado para este perfil.', false);
                 return;
             }
 
-            const usuario = global.ElosAuth.getUsuario ? global.ElosAuth.getUsuario() : null;
-            const ehProprioPrestador = usuario && ehIdPositivo(usuario.idPrestador) && Number(usuario.idPrestador) === idPrestador && usuario.name;
-            const nomeExibicao = ehProprioPrestador
-                ? (usuario.name.includes('@') ? usuario.name.split('@')[0] : usuario.name)
-                : `Prestador #${idPrestador}`;
-
-            document.title = `${nomeExibicao} - Perfil Profissional | Elos`;
-            heroName.textContent = nomeExibicao;
-            if (breadcrumbCurrent) breadcrumbCurrent.textContent = nomeExibicao;
-
             if (avatarEl) {
-                avatarEl.textContent = ehProprioPrestador ? obterIniciais(nomeExibicao) : `P${idPrestador}`;
-                avatarEl.setAttribute('aria-label', `Avatar de ${nomeExibicao}`);
                 aplicarFotoPerfil(avatarEl, portfolio.fotoPerfil);
             }
 
@@ -650,7 +678,6 @@
                 }
             }
 
-            // Galeria de fotos reais
             liberarObjectUrls();
             const fotos = Array.isArray(portfolio.fotos) ? portfolio.fotos.filter((f) => f && ehIdPositivo(f.id)) : [];
             if (photosCountEl) {
@@ -706,7 +733,6 @@
                 }
             }
 
-            // Resumo de serviços e avaliações via GET /vitrine (com paginação, sem presumir inexistência)
             const vitrineBusca = await buscarResumoVitrinePrestador(idPrestador);
             if (vitrineBusca.encontrado && vitrineBusca.item) {
                 const v = vitrineBusca.item;
@@ -753,15 +779,17 @@
         } catch (err) {
             if (err && (err.status === 401 || err.status === 403)) {
                 exibirEstadoPerfil(
-                    `Prestador #${idPrestador}`,
+                    nomeExibicao,
+                    iniciaisExibicao,
                     'Sessão necessária para visualizar este perfil público.',
                     true
                 );
                 return;
             }
             exibirEstadoPerfil(
-                `Prestador #${idPrestador}`,
-                (err && err.message) || 'Não foi possível carregar o perfil deste prestador.',
+                nomeExibicao,
+                iniciaisExibicao,
+                (err && err.message) || 'Portfólio ainda não cadastrado para este perfil.',
                 false
             );
         }
