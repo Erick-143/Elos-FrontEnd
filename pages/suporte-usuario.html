@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Central de Suporte | Elos</title>
+    <link rel="icon" type="image/png" href="../assets/icons/favicon.png">
 
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/components.css">
@@ -26,19 +27,32 @@
             <nav class="header-nav" aria-label="Navegação principal">
                 <ul class="header-nav-list">
                     <li class="header-nav-item">
-                        <a href="./buscar-profissionais.html" class="header-nav-link">Buscar Profissionais</a>
+                        <a href="./vitrine.html" class="header-nav-link">Buscar Profissionais</a>
                     </li>
                     <li class="header-nav-item">
                         <a href="./contratacoes.html" class="header-nav-link">Minhas Contratações</a>
                     </li>
                     <li class="header-nav-item">
-                        <a href="./suporte.html" class="header-nav-link active" aria-current="page">Suporte</a>
+                        <a href="./suporte-usuario.html" class="header-nav-link active" aria-current="page">Suporte</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="./candidatura.html" class="header-nav-link">Quero Ser Prestador</a>
                     </li>
                 </ul>
             </nav>
 
-            <div class="header-actions">
-                <a href="./perfil-usuario.html" class="btn btn-primary">Meu Perfil</a>
+            <!-- Área do usuário autenticado -->
+            <div class="header-actions contratacoes-user">
+                <button type="button" class="contratacoes-icon-button" aria-label="Notificações (1 nova)">
+                    <img src="../assets/icons/sino.png" alt="" class="contratacoes-icon-img">
+                </button>
+                <a href="./perfil-cliente.html" class="contratacoes-profile" aria-label="Meu perfil">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
+                    </svg>
+                </a>
                 <a href="./login.html" class="btn btn-outline">Sair</a>
             </div>
         </div>
@@ -52,7 +66,7 @@
                 <ol class="breadcrumb-list">
                     <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
                     <li class="breadcrumb-separator" aria-hidden="true">/</li>
-                    <li class="breadcrumb-item"><a href="./perfil-usuario.html">Meu Perfil</a></li>
+                    <li class="breadcrumb-item"><a href="./perfil-cliente.html">Meu Perfil</a></li>
                     <li class="breadcrumb-separator" aria-hidden="true">/</li>
                     <li class="breadcrumb-item current" aria-current="page">Central de Suporte</li>
                 </ol>
@@ -98,8 +112,9 @@
                             </label>
                             <select id="idContratacao" name="idContratacao" class="form-select">
                                 <option value="" selected>Nenhuma contratação específica</option>
-                                <option value="42">CT-2026-0042 — Instalação de quadro de força (Marcos Costa)</option>
-                                <option value="19">CT-2026-0019 — Instalação de luminárias LED (Amanda Ribeiro)</option>
+                                <option value="CT-2026-0042">CT-2026-0042 — Instalação de quadro de força (Marcos Costa)</option>
+                                <option value="CT-2026-0038">CT-2026-0038 — Desenvolvimento de site institucional (Lucas Mendes)</option>
+                                <option value="CT-2026-0027">CT-2026-0027 — Pintura de apartamento (Rafael Almeida)</option>
                             </select>
                         </div>
 
@@ -143,7 +158,7 @@
                             <article class="ticket-item active">
                                 <div class="ticket-item-top">
                                     <div class="ticket-ids">
-                                        <span class="ticket-protocol">#TK-2026-018</span>
+                                        <span class="ticket-protocol">#CH-2026-0114</span>
                                         <span class="ticket-category-tag">Desacordo Contratual</span>
                                     </div>
                                     <span class="ticket-status status-aberto">Em atendimento</span>
@@ -155,7 +170,7 @@
 
                                 <div class="ticket-item-footer">
                                     <span>Aberto em 01/12/2026 • Ref: <strong>CT-2026-0042</strong></span>
-                                    <a href="#detalhe-ticket-18" class="ticket-open-link">Visualizar conversa</a>
+                                    <a href="#detalhe-chamado-0114" class="ticket-open-link">Visualizar conversa</a>
                                 </div>
                             </article>
 
@@ -163,7 +178,7 @@
                             <article class="ticket-item">
                                 <div class="ticket-item-top">
                                     <div class="ticket-ids">
-                                        <span class="ticket-protocol">#TK-2026-009</span>
+                                        <span class="ticket-protocol">#CH-2026-0098</span>
                                         <span class="ticket-category-tag">Dúvida Técnica</span>
                                     </div>
                                     <span class="ticket-status status-encerrado">Encerrado</span>
@@ -175,18 +190,18 @@
 
                                 <div class="ticket-item-footer">
                                     <span>Aberto em 14/11/2026</span>
-                                    <a href="#detalhe-ticket-09" class="ticket-open-link">Ver histórico</a>
+                                    <a href="#detalhe-chamado-0098" class="ticket-open-link">Ver histórico</a>
                                 </div>
                             </article>
                         </div>
                     </section>
 
-                    <!-- Card de Detalhe / Mensagens do Ticket #TK-2026-018 -->
-                    <section id="detalhe-ticket-18" class="suporte-card" aria-labelledby="conversa-ticket-title">
+                    <!-- Card de Detalhe / Mensagens do Chamado #CH-2026-0114 -->
+                    <section id="detalhe-chamado-0114" class="suporte-card" aria-labelledby="conversa-ticket-title">
                         <div class="thread-header">
                             <div>
                                 <div class="thread-title-row">
-                                    <h2 id="conversa-ticket-title" class="suporte-card-title">Protocolo #TK-2026-018</h2>
+                                    <h2 id="conversa-ticket-title" class="suporte-card-title">Protocolo #CH-2026-0114</h2>
                                     <span class="ticket-status status-aberto">Em atendimento</span>
                                 </div>
                                 <p class="thread-subtitle">Categoria: Desacordo Contratual • Contratação CT-2026-0042</p>
@@ -198,7 +213,7 @@
                             <!-- Mensagem do Usuário -->
                             <div class="message-bubble user-message">
                                 <div class="message-meta">
-                                    <strong>Você (Ana Beatriz)</strong>
+                                    <strong>Você (Ana Beatriz Silva)</strong>
                                     <span>01/12/2026 às 14:20</span>
                                 </div>
                                 <p class="message-text">
@@ -234,6 +249,41 @@
                                 <button type="submit" class="btn btn-primary btn-reply">Enviar Resposta</button>
                             </div>
                         </form>
+                    </section>
+
+                    <!-- Histórico do Chamado Encerrado #CH-2026-0098 -->
+                    <section id="detalhe-chamado-0098" class="suporte-card" aria-labelledby="conversa-encerrada-title">
+                        <div class="thread-header">
+                            <div>
+                                <div class="thread-title-row">
+                                    <h2 id="conversa-encerrada-title" class="suporte-card-title">Protocolo #CH-2026-0098</h2>
+                                    <span class="ticket-status status-encerrado">Encerrado</span>
+                                </div>
+                                <p class="thread-subtitle">Categoria: Dúvida Técnica • Encerrado em 15/11/2026</p>
+                            </div>
+                        </div>
+
+                        <div class="messages-thread">
+                            <div class="message-bubble user-message">
+                                <div class="message-meta">
+                                    <strong>Você (Ana Beatriz Silva)</strong>
+                                    <span>14/11/2026 às 16:10</span>
+                                </div>
+                                <p class="message-text">
+                                    Olá! Como funciona a liberação da etapa final do pagamento quando o serviço é concluído?
+                                </p>
+                            </div>
+
+                            <div class="message-bubble admin-message">
+                                <div class="message-meta">
+                                    <strong>Suporte Elos</strong>
+                                    <span>15/11/2026 às 09:05</span>
+                                </div>
+                                <p class="message-text">
+                                    Olá, Ana Beatriz! Assim que você confirma a conclusão do serviço em Minhas Contratações, o valor da etapa final é liberado ao prestador com segurança.
+                                </p>
+                            </div>
+                        </div>
                     </section>
 
                 </div>

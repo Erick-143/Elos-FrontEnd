@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Marcos Costa - Perfil Profissional | Elos</title>
+    <link rel="icon" type="image/png" href="../assets/icons/favicon.png">
 
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/components.css">
@@ -25,13 +26,13 @@
             <nav class="header-nav" aria-label="Navegação principal">
                 <ul class="header-nav-list">
                     <li class="header-nav-item">
-                        <a href="./buscar-profissionais.html" class="header-nav-link active">Buscar Profissionais</a>
+                        <a href="./vitrine.html" class="header-nav-link active">Buscar Profissionais</a>
                     </li>
                     <li class="header-nav-item">
-                        <a href="./candidatura.html" class="header-nav-link">Quero Ser Prestador</a>
+                        <a href="./cadastro.html" class="header-nav-link">Quero Ser Prestador</a>
                     </li>
                     <li class="header-nav-item">
-                        <a href="#" class="header-nav-link">Como Funciona</a>
+                        <a href="../index.html#como-funciona" class="header-nav-link">Como Funciona</a>
                     </li>
                 </ul>
             </nav>
@@ -51,7 +52,7 @@
                 <ol class="breadcrumb-list">
                     <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
                     <li class="breadcrumb-separator" aria-hidden="true">/</li>
-                    <li class="breadcrumb-item"><a href="./buscar-profissionais.html?q=Eletricista">Eletricistas</a></li>
+                    <li class="breadcrumb-item"><a href="./vitrine.html?q=Eletricista">Eletricistas</a></li>
                     <li class="breadcrumb-separator" aria-hidden="true">/</li>
                     <li class="breadcrumb-item current" aria-current="page">Marcos Costa</li>
                 </ol>
@@ -61,11 +62,7 @@
             <section class="profile-hero-card" aria-labelledby="provider-name">
                 <div class="profile-hero-left">
                     <div class="profile-avatar-wrapper">
-                        <img
-                            src="../assets/images/prestadores/marcos-costa.jpg"
-                            alt="Foto de perfil de Marcos Costa"
-                            class="profile-avatar-img"
-                        >
+                        <div class="profile-avatar-initials" role="img" aria-label="Avatar de Marcos Costa">MC</div>
                         <span class="profile-status-dot" title="Disponível para atendimento" aria-label="Disponível para atendimento"></span>
                     </div>
 
@@ -121,7 +118,7 @@
             <!-- Grid Principal em 2 Colunas -->
             <div class="profile-content-grid">
 
-                <!-- Coluna Esquerda: Sobre + Histórico de Projetos -->
+                <!-- Coluna Esquerda: Sobre + Serviços + Galeria + Histórico de Projetos -->
                 <div class="profile-main-column">
 
                     <!-- Card: Sobre o Profissional -->
@@ -150,6 +147,150 @@
                         </div>
                     </section>
 
+                    <!-- Card: Serviços Cadastrados e Preços -->
+                    <section id="servicos-oferecidos" class="perfil-card" aria-labelledby="servicos-title">
+                        <div class="historico-header">
+                            <h2 id="servicos-title" class="perfil-card-title">Serviços e Preços</h2>
+                            <span class="historico-count">4 serviços disponíveis</span>
+                        </div>
+
+                        <ul class="perfil-servicos-list">
+                            <li class="perfil-servico-item">
+                                <div class="perfil-servico-info">
+                                    <div class="perfil-servico-top">
+                                        <h3 class="perfil-servico-name">Instalação de quadro de força</h3>
+                                        <span class="projeto-tag">Eletricista</span>
+                                    </div>
+                                    <p class="perfil-servico-desc">
+                                        Substituição de quadro antigo, dimensionamento de disjuntores individuais por circuito e proteção DR/DPS.
+                                    </p>
+                                </div>
+                                <div class="perfil-servico-side">
+                                    <div class="perfil-servico-price-box">
+                                        <span class="perfil-servico-price-label">Valor base</span>
+                                        <strong class="perfil-servico-price">R$ 850,00</strong>
+                                    </div>
+                                    <a href="./solicitar-orcamento.html?prestador=1&amp;servico=SRV-01" class="btn btn-outline perfil-servico-btn" aria-label="Solicitar contratação para Instalação de quadro de força">Solicitar</a>
+                                </div>
+                            </li>
+
+                            <li class="perfil-servico-item">
+                                <div class="perfil-servico-info">
+                                    <div class="perfil-servico-top">
+                                        <h3 class="perfil-servico-name">Revisão elétrica residencial</h3>
+                                        <span class="projeto-tag">Eletricista</span>
+                                    </div>
+                                    <p class="perfil-servico-desc">
+                                        Inspeção completa da fiação, balanceamento de fases, reaperto de conexões e testes de segurança.
+                                    </p>
+                                </div>
+                                <div class="perfil-servico-side">
+                                    <div class="perfil-servico-price-box">
+                                        <span class="perfil-servico-price-label">Valor base</span>
+                                        <strong class="perfil-servico-price">R$ 350,00</strong>
+                                    </div>
+                                    <a href="./solicitar-orcamento.html?prestador=1&amp;servico=SRV-02" class="btn btn-outline perfil-servico-btn" aria-label="Solicitar contratação para Revisão elétrica residencial">Solicitar</a>
+                                </div>
+                            </li>
+
+                            <li class="perfil-servico-item">
+                                <div class="perfil-servico-info">
+                                    <div class="perfil-servico-top">
+                                        <h3 class="perfil-servico-name">Instalação de iluminação</h3>
+                                        <span class="projeto-tag">Eletricista</span>
+                                    </div>
+                                    <p class="perfil-servico-desc">
+                                        Instalação de luminárias, pendentes, spots embutidos e fitas de LED em ambientes residenciais ou comerciais.
+                                    </p>
+                                </div>
+                                <div class="perfil-servico-side">
+                                    <div class="perfil-servico-price-box">
+                                        <span class="perfil-servico-price-label">Valor base</span>
+                                        <strong class="perfil-servico-price">R$ 420,00</strong>
+                                    </div>
+                                    <a href="./solicitar-orcamento.html?prestador=1&amp;servico=SRV-03" class="btn btn-outline perfil-servico-btn" aria-label="Solicitar contratação para Instalação de iluminação">Solicitar</a>
+                                </div>
+                            </li>
+
+                            <li class="perfil-servico-item">
+                                <div class="perfil-servico-info">
+                                    <div class="perfil-servico-top">
+                                        <h3 class="perfil-servico-name">Manutenção de tomadas</h3>
+                                        <span class="projeto-tag">Eletricista</span>
+                                    </div>
+                                    <p class="perfil-servico-desc">
+                                        Substituição e padronização de tomadas, interruptores e verificação de aterramento por circuito.
+                                    </p>
+                                </div>
+                                <div class="perfil-servico-side">
+                                    <div class="perfil-servico-price-box">
+                                        <span class="perfil-servico-price-label">Valor base</span>
+                                        <strong class="perfil-servico-price">R$ 150,00</strong>
+                                    </div>
+                                    <a href="./solicitar-orcamento.html?prestador=1&amp;servico=SRV-04" class="btn btn-outline perfil-servico-btn" aria-label="Solicitar contratação para Manutenção de tomadas">Solicitar</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- Card: Galeria de Fotografias -->
+                    <section id="galeria-portfolio" class="perfil-card" aria-labelledby="galeria-publica-title">
+                        <div class="historico-header">
+                            <h2 id="galeria-publica-title" class="perfil-card-title">Galeria de Trabalhos Realizados</h2>
+                            <span class="historico-count">3 fotografias publicadas</span>
+                        </div>
+
+                        <ul class="perfil-galeria-grid">
+                            <li class="perfil-galeria-item">
+                                <figure class="perfil-galeria-figure">
+                                    <div class="perfil-galeria-thumb" aria-hidden="true">
+                                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                            <polyline points="21 15 16 10 5 21"></polyline>
+                                        </svg>
+                                        <span>Registro do serviço</span>
+                                    </div>
+                                    <figcaption class="perfil-galeria-caption">
+                                        Instalação completa de quadro de força com disjuntores individuais.
+                                    </figcaption>
+                                </figure>
+                            </li>
+
+                            <li class="perfil-galeria-item">
+                                <figure class="perfil-galeria-figure">
+                                    <div class="perfil-galeria-thumb" aria-hidden="true">
+                                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                            <polyline points="21 15 16 10 5 21"></polyline>
+                                        </svg>
+                                        <span>Registro do serviço</span>
+                                    </div>
+                                    <figcaption class="perfil-galeria-caption">
+                                        Projeto e instalação de iluminação em LED para sala comercial.
+                                    </figcaption>
+                                </figure>
+                            </li>
+
+                            <li class="perfil-galeria-item">
+                                <figure class="perfil-galeria-figure">
+                                    <div class="perfil-galeria-thumb" aria-hidden="true">
+                                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                            <polyline points="21 15 16 10 5 21"></polyline>
+                                        </svg>
+                                        <span>Registro do serviço</span>
+                                    </div>
+                                    <figcaption class="perfil-galeria-caption">
+                                        Revisão elétrica residencial e instalação de proteção contra surtos.
+                                    </figcaption>
+                                </figure>
+                            </li>
+                        </ul>
+                    </section>
+
                     <!-- Card: Histórico de Projetos -->
                     <section class="perfil-card" aria-labelledby="historico-title">
                         <div class="historico-header">
@@ -172,7 +313,7 @@
                             <article class="projeto-item">
                                 <div class="projeto-item-top">
                                     <h3 class="projeto-title">Resolução de Fuga de Corrente</h3>
-                                    <span class="projeto-tag">Comercial</span>
+                                    <span class="projeto-tag">Residencial</span>
                                 </div>
                                 <p class="projeto-meta">Residência - Concluído em Set/2025</p>
                                 <p class="projeto-desc">
@@ -181,7 +322,32 @@
                             </article>
                         </div>
 
-                        <a href="#historico-completo" class="btn-ver-historico">Ver todo o histórico</a>
+                        <details id="historico-completo" class="historico-details">
+                            <summary class="btn-ver-historico">Ver todo o histórico</summary>
+                            <div class="projetos-list projetos-list-extra">
+                                <article class="projeto-item">
+                                    <div class="projeto-item-top">
+                                        <h3 class="projeto-title">Projeto Luminotécnico em Escritório</h3>
+                                        <span class="projeto-tag">Comercial</span>
+                                    </div>
+                                    <p class="projeto-meta">Sala Comercial - Concluído em Ago/2025</p>
+                                    <p class="projeto-desc">
+                                        Instalação de perfis lineares de LED, spots direcionáveis e circuitos independentes com dimerização para ambiente corporativo.
+                                    </p>
+                                </article>
+
+                                <article class="projeto-item">
+                                    <div class="projeto-item-top">
+                                        <h3 class="projeto-title">Adequação de Tomadas e Aterramento</h3>
+                                        <span class="projeto-tag">Residencial</span>
+                                    </div>
+                                    <p class="projeto-meta">Casa Térrea - Concluído em Jul/2025</p>
+                                    <p class="projeto-desc">
+                                        Padronização de 18 pontos de tomada com implantação de haste de aterramento e revisão das emendas de distribuição.
+                                    </p>
+                                </article>
+                            </div>
+                        </details>
                     </section>
 
                 </div>
@@ -266,7 +432,7 @@
                                     <span class="avaliacao-stars" aria-label="5 estrelas">★★★★★</span>
                                 </div>
                                 <p class="avaliacao-comentario">
-                                    "Instalação impecável dos lustres e fitas LED no teto. Deixou todo o ambiente limpio após o término."
+                                    "Instalação impecável dos lustres e fitas LED no teto. Deixou todo o ambiente limpo após o término."
                                 </p>
                                 <span class="avaliacao-data">Há 1 semana</span>
                             </article>

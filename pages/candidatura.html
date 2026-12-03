@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Candidatura - Elos</title>
+    <link rel="icon" type="image/png" href="../assets/icons/favicon.png">
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/login.css">
     <link rel="stylesheet" href="../css/candidatura.css">
 </head>
 <body>
@@ -23,9 +23,9 @@
         </div>
     </header>
 
-    <main>
+    <main class="candidatura-main">
         <h1 class="page-title">Seja um Prestador Elos</h1>
-        <p class="page-subtitle">Preencha os dados abaixo e envie seus documentos para análise. Após o envio, você poderá acompanhar a situação da sua candidatura na plataforma.</p>
+        <p class="page-subtitle">Preencha os dados abaixo e envie seus documentos para análise. Após o envio, você poderá <a href="./documentos.html" class="link-voltar">acompanhar a situação da sua candidatura</a> na plataforma.</p>
 
         <div class="form-card">
             <form id="form-candidatura">
@@ -33,9 +33,9 @@
                 <input type="radio" id="tipo-pj" name="tipoPrestador" value="PJ" class="perfil-radio-input">
 
                 <!-- SEÇÃO 1: TIPO DE PERFIL -->
-                <h2 class="section-title">1. Tipo de Perfil</h2>
+                <h2 id="secao-tipo-perfil" class="section-title">1. Tipo de Perfil</h2>
                 <div class="form-group">
-                    <div class="radio-group">
+                    <div class="radio-group" role="radiogroup" aria-labelledby="secao-tipo-perfil">
                         <label for="tipo-pf" class="radio-label" id="label-pf">
                             Pessoa Física (PF)
                         </label>
@@ -64,6 +64,7 @@
                         inputmode="numeric"
                         pattern="^\d{3}\.?\d{3}\.?\d{3}-?\d{2}$"
                         title="Informe um CPF válido com 11 dígitos"
+                        required
                     >
                 </div>
 
@@ -160,9 +161,12 @@
                     </div>
                 </div>
 
+                <!-- Feedback de validação local -->
+                <div id="candidatura-feedback" class="candidatura-feedback hidden" role="status" aria-live="polite"></div>
+
                 <!-- AÇÕES -->
                 <div class="form-actions">
-                    <button type="button" class="btn btn-outline" onclick="window.history.back()">Cancelar</button>
+                    <button type="button" class="btn btn-outline" id="btn-cancelar">Cancelar</button>
                     <button type="submit" class="btn btn-primary" id="btn-submit">Enviar Candidatura</button>
                 </div>
             </form>
@@ -215,6 +219,6 @@
     </footer>
 
     <!-- Link para o arquivo JavaScript -->
-    <script src="/js/candidatura.js"></script>
+    <script src="../js/candidatura.js"></script>
 </body>
 </html>

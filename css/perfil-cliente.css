@@ -1,4 +1,57 @@
 /* =========================================
+   HEADER AUTENTICADO DO CLIENTE
+========================================= */
+
+.contratacoes-user {
+    gap: 14px;
+}
+
+.contratacoes-icon-button,
+.contratacoes-profile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.contratacoes-icon-button {
+    border: 1px solid var(--cor-borda);
+    background-color: var(--cor-branco);
+}
+
+.contratacoes-icon-button:hover {
+    background-color: #F4EAF4;
+}
+
+.contratacoes-icon-img {
+    width: 22px;
+    height: 22px;
+}
+
+.contratacoes-profile {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+}
+
+.contratacoes-profile:hover {
+    background-color: var(--cor-secundaria);
+}
+
+.contratacoes-profile[aria-current="page"] {
+    background-color: var(--cor-secundaria);
+    box-shadow: 0 0 0 3px var(--cor-destaque);
+}
+
+.contratacoes-icon-button:focus-visible,
+.contratacoes-profile:focus-visible {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 3px;
+}
+
+/* =========================================
    ÁREA PRINCIPAL - PERFIL DO USUÁRIO
 ========================================= */
 
@@ -278,6 +331,91 @@
 }
 
 /* =========================================
+   CARD: EDITAR DADOS CADASTRAIS
+========================================= */
+
+.perfil-edit-card {
+    border-top: 4px solid var(--cor-destaque);
+    scroll-margin-top: 24px;
+}
+
+.perfil-edit-note {
+    margin-top: 4px;
+    font-size: 0.8125rem;
+    color: var(--cor-texto-secundario);
+}
+
+.perfil-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.perfil-edit-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.perfil-edit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.perfil-edit-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.perfil-edit-optional {
+    font-weight: 400;
+    color: var(--cor-texto-secundario);
+}
+
+.perfil-edit-input {
+    width: 100%;
+    height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-md);
+    background-color: #F8F9FA;
+    font-size: 0.875rem;
+    color: var(--cor-texto);
+    transition:
+        border-color var(--transition),
+        background-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.perfil-edit-input::placeholder {
+    color: var(--cor-texto-secundario);
+}
+
+.perfil-edit-input:focus {
+    outline: none;
+    background-color: var(--cor-branco);
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 0 0 3px rgba(128, 41, 125, 0.12);
+}
+
+.perfil-edit-divider {
+    height: 1px;
+    background-color: #F0F1F3;
+    margin-block: 4px;
+}
+
+.perfil-edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 6px;
+    padding-top: 18px;
+    border-top: 1px solid #F0F1F3;
+}
+
+/* =========================================
    CARD: ÚLTIMAS CONTRATAÇÕES
 ========================================= */
 
@@ -454,7 +592,7 @@
     font-weight: 700;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    color: #9CA3AF;
+    color: var(--cor-texto-secundario);
     margin-bottom: 14px;
 }
 
@@ -491,7 +629,7 @@
 
 .avaliacao-data {
     font-size: 0.6875rem;
-    color: #9CA3AF;
+    color: var(--cor-texto-secundario);
 }
 
 /* =========================================
@@ -530,8 +668,17 @@
         align-items: flex-start;
     }
 
-    .dados-grid {
+    .dados-grid,
+    .perfil-edit-row {
         grid-template-columns: 1fr;
+    }
+
+    .perfil-edit-actions {
+        flex-direction: column-reverse;
+    }
+
+    .perfil-edit-actions .btn {
+        width: 100%;
     }
 
     .btn-become-provider {

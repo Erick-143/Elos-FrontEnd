@@ -1,20 +1,57 @@
 /* =========================================
+   HEADER AUTENTICADO DO CLIENTE
+========================================= */
+
+.contratacoes-user {
+    gap: 14px;
+}
+
+.contratacoes-icon-button,
+.contratacoes-profile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.contratacoes-icon-button {
+    border: 1px solid var(--cor-borda);
+    background-color: var(--cor-branco);
+}
+
+.contratacoes-icon-button:hover {
+    background-color: #F4EAF4;
+}
+
+.contratacoes-icon-img {
+    width: 22px;
+    height: 22px;
+}
+
+.contratacoes-profile {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+}
+
+.contratacoes-profile:hover {
+    background-color: var(--cor-secundaria);
+}
+
+.contratacoes-icon-button:focus-visible,
+.contratacoes-profile:focus-visible {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 3px;
+}
+
+/* =========================================
    ÁREA PRINCIPAL - SUPORTE DO USUÁRIO
 ========================================= */
 
 .suporte-main {
     padding-block: 20px 56px;
-}
-
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    border: 0;
 }
 
 /* =========================================
@@ -385,7 +422,7 @@
 }
 
 .message-meta span {
-    color: #9CA3AF;
+    color: var(--cor-texto-secundario);
     font-size: 0.6875rem;
 }
 

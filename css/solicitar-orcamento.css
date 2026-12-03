@@ -1,0 +1,376 @@
+/* =========================================
+   SOLICITAR ORÇAMENTO - ESTILOS ESPECÍFICOS
+   (Complementa global.css, components.css e contratacoes.css)
+========================================= */
+
+.orcamento-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cor-secundaria);
+    transition: color var(--transition);
+}
+
+.orcamento-back:hover {
+    color: var(--cor-primaria);
+    text-decoration: underline;
+}
+
+.orcamento-back:focus-visible,
+.orcamento-inline-link:focus-visible {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+.orcamento-heading {
+    margin-bottom: 24px;
+}
+
+/* =========================================
+   LAYOUT EM DUAS COLUNAS
+========================================= */
+
+.orcamento-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.orcamento-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* =========================================
+   CARDS E FORMULÁRIO
+========================================= */
+
+.orcamento-card {
+    padding: 28px;
+    background-color: var(--cor-branco);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.orcamento-card-highlight {
+    border-top: 4px solid var(--cor-destaque);
+    box-shadow: var(--shadow-md);
+}
+
+.orcamento-card-header {
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.orcamento-section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+    margin-bottom: 4px;
+}
+
+.orcamento-section-note {
+    font-size: 0.875rem;
+    color: var(--cor-texto-secundario);
+}
+
+.orcamento-card-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+    margin-bottom: 16px;
+}
+
+.orcamento-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.orcamento-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.orcamento-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.orcamento-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.orcamento-input,
+.orcamento-select,
+.orcamento-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-md);
+    background-color: #F8F9FA;
+    font-size: 0.875rem;
+    color: var(--cor-texto);
+    transition:
+        border-color var(--transition),
+        background-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.orcamento-input,
+.orcamento-select {
+    height: 44px;
+}
+
+.orcamento-textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.5;
+}
+
+.orcamento-input::placeholder,
+.orcamento-textarea::placeholder {
+    color: var(--cor-texto-secundario);
+}
+
+.orcamento-input:focus,
+.orcamento-select:focus,
+.orcamento-textarea:focus {
+    outline: none;
+    background-color: var(--cor-branco);
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 0 0 3px rgba(128, 41, 125, 0.12);
+}
+
+.orcamento-hint {
+    font-size: 0.75rem;
+    color: var(--cor-texto-secundario);
+}
+
+.orcamento-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.orcamento-actions .btn {
+    min-height: 44px;
+    padding-inline: 24px;
+}
+
+/* =========================================
+   COLUNA LATERAL: RESUMO DO PRESTADOR
+========================================= */
+
+.orcamento-provider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 18px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.orcamento-avatar {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--gradiente-principal);
+    color: var(--cor-branco);
+    font-family: var(--font-titulo);
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.orcamento-provider-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.orcamento-provider-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.orcamento-provider-name {
+    font-family: var(--font-titulo);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--cor-texto);
+}
+
+.orcamento-badge-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background-color: #ECFDF5;
+    color: #15803D;
+    font-size: 0.6875rem;
+    font-weight: 600;
+}
+
+.orcamento-provider-role {
+    font-size: 0.8125rem;
+    color: var(--cor-texto-secundario);
+}
+
+.orcamento-provider-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+    font-size: 0.8125rem;
+    color: var(--cor-texto);
+}
+
+.orcamento-star {
+    width: 13px;
+    height: 13px;
+}
+
+.orcamento-meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.orcamento-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.8125rem;
+}
+
+.orcamento-meta-row dt {
+    color: var(--cor-texto-secundario);
+}
+
+.orcamento-meta-row dd {
+    font-weight: 600;
+    color: var(--cor-texto);
+    text-align: right;
+}
+
+.orcamento-full-btn {
+    width: 100%;
+}
+
+/* =========================================
+   ETAPAS DO FLUXO DE CONTRATAÇÃO
+========================================= */
+
+.orcamento-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.orcamento-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.orcamento-step-number {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: #EFE6F4;
+    color: var(--cor-primaria);
+    font-family: var(--font-titulo);
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
+.orcamento-step-title {
+    font-family: var(--font-texto);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+    margin-bottom: 2px;
+}
+
+.orcamento-step-text {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--cor-texto-secundario);
+}
+
+.orcamento-inline-link {
+    font-weight: 600;
+    color: var(--cor-secundaria);
+}
+
+.orcamento-inline-link:hover {
+    color: var(--cor-primaria);
+    text-decoration: underline;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 960px) {
+    .orcamento-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .orcamento-card {
+        padding: 20px 18px;
+    }
+
+    .orcamento-row {
+        grid-template-columns: 1fr;
+    }
+
+    .orcamento-actions {
+        flex-direction: column-reverse;
+    }
+
+    .orcamento-actions .btn {
+        width: 100%;
+    }
+
+    .orcamento-meta-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .orcamento-meta-row dd {
+        text-align: left;
+    }
+}
+

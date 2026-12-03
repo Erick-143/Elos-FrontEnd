@@ -1,287 +1,33 @@
 /* =========================================
-   FONTES - INTER & POPPINS
-========================================= */
-@font-face {
-    font-family: 'Inter';
-    src: url('../assets/fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Poppins';
-    src: url('../assets/fonts/Poppins-Regular.ttf') format('truetype');
-    font-weight: 400;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Poppins';
-    src: url('../assets/fonts/Poppins-SemiBold.ttf') format('truetype');
-    font-weight: 600;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Poppins';
-    src: url('../assets/fonts/Poppins-Bold.ttf') format('truetype');
-    font-weight: 700;
-    display: swap;
-}
-
-/* =========================================
-   VARIÁVEIS E RESET
-========================================= */
-:root {
-    --cor-primaria: #3D1A4F;
-    --cor-secundaria: #80297D;
-    --cor-destaque: #FFE02C;
-    --cor-texto: #212B36;
-    --cor-fundo: #D9D9D9;
-    --cor-branco: #FFFFFF;
-    --cor-texto-secundario: #757575;
-    --cor-borda: #E0E0E0;
-    --cor-sucesso: #22C55E;
-
-    --font-titulo: 'Poppins', sans-serif;
-    --font-texto: 'Inter', sans-serif;
-
-    --radius-md: 8px;
-    --radius-lg: 16px;
-    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.08);
-    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.10);
-    --transition: 0.2s ease;
-}
-
-*, *::before, *::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: var(--font-texto);
-    background-color: var(--cor-fundo);
-    color: var(--cor-texto);
-    line-height: 1.5;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-h1, h2, h3 { font-family: var(--font-titulo); }
-a { text-decoration: none; color: inherit; }
-
-/* Utilitários */
-.hidden { display: none !important; }
-.margin-top-lg { margin-top: 32px; }
-
-/* =========================================
-   HEADER
-========================================= */
-.header {
-    width: 100%;
-    background-color: var(--cor-branco);
-    border-bottom: 1px solid var(--cor-borda);
-}
-
-.header-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    min-height: 76px;
-    padding-block: 10px;
-}
-
-/* Logomarca */
-.header-logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-}
-
-.header-logo-icon {
-    width: 50px;
-    height: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    flex-shrink: 0;
-}
-
-.header-logo-img {
-    width: 260%;
-    max-width: none;
-    height: auto;
-}
-
-.header-logo-text {
-    font-family: var(--font-titulo);
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: 0.02em;
-    color: var(--cor-secundaria);
-}
-
-/* Menu de navegação */
-.header-nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.header-nav-list {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 32px;
-}
-
-.header-nav-link {
-    font-family: var(--font-texto);
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--cor-texto);
-    white-space: nowrap;
-    transition: color var(--transition);
-}
-
-.header-nav-link:hover {
-    color: var(--cor-secundaria);
-}
-
-.header-nav-link.active,
-.header-nav-link[aria-current="page"] {
-    color: var(--cor-secundaria);
-    font-weight: 600;
-}
-
-/* Ações à direita */
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
-}
-
-/* Foco visível para acessibilidade por teclado */
-.header-logo:focus-visible,
-.header-nav-link:focus-visible,
-.btn:focus-visible {
-    outline: 2px solid var(--cor-secundaria);
-    outline-offset: 3px;
-}
-
-.header-logo:focus-visible,
-.header-nav-link:focus-visible {
-    border-radius: var(--radius-sm);
-}
-
-/* =========================================
-   RESPONSIVIDADE DO CABEÇALHO
+   CANDIDATURA DE PRESTADOR - ESTILOS ESPECÍFICOS
+   (Base global e header/footer herdados de global.css e components.css)
 ========================================= */
 
-@media (max-width: 960px) {
-    .header-container {
-        flex-wrap: wrap;
-        padding-block: 14px;
-        row-gap: 14px;
-    }
-
-    .header-logo {
-        order: 1;
-    }
-
-    .header-actions {
-        order: 2;
-    }
-
-    .header-nav {
-        order: 3;
-        flex-basis: 100%;
-        border-top: 1px solid var(--cor-borda);
-        padding-top: 12px;
-    }
-
-    .header-nav-list {
-        flex-wrap: wrap;
-        gap: 12px 28px;
-    }
-}
-
-@media (max-width: 576px) {
-    .header-container {
-        padding-inline: 16px;
-    }
-
-    .header-logo {
-        gap: 8px;
-    }
-
-    .header-logo-icon {
-        width: 44px;
-        height: 44px;
-    }
-
-    .header-logo-text {
-        font-size: 1.625rem;
-    }
-
-    .header-actions {
-        gap: 8px;
-    }
-
-    .header-actions .btn {
-        min-height: 36px;
-        padding: 6px 14px;
-        font-size: 0.8125rem;
-    }
-
-    .header-nav-list {
-        gap: 10px 20px;
-    }
-
-    .header-nav-link {
-        font-size: 0.875rem;
-    }
-}
-
-@media (max-width: 400px) {
-    .header-container {
-        justify-content: space-between;
-    }
-
-    .header-nav {
-        order: 2;
-    }
-
-    .header-actions {
-        order: 3;
-        width: 100%;
-    }
-
-    .header-actions .btn {
-        flex: 1;
-    }
+.margin-top-lg {
+    margin-top: 32px;
 }
 
 .link-voltar {
-    margin-left: auto;
     color: var(--cor-secundaria);
     font-weight: 600;
+    transition: color var(--transition);
+}
+
+.link-voltar:hover {
+    color: var(--cor-primaria);
+    text-decoration: underline;
+}
+
+.header-container .link-voltar {
+    margin-left: auto;
     white-space: nowrap;
 }
 
 /* =========================================
    LAYOUT PRINCIPAL
 ========================================= */
-main {
-    flex: 1;
+
+.candidatura-main {
     max-width: 900px;
     margin: 0 auto;
     padding: 40px 24px 60px;
@@ -289,7 +35,7 @@ main {
 }
 
 .page-title {
-    font-size: 32px;
+    font-size: 2rem;
     color: var(--cor-primaria);
     margin-bottom: 8px;
     font-weight: 700;
@@ -298,12 +44,13 @@ main {
 .page-subtitle {
     color: var(--cor-texto-secundario);
     margin-bottom: 32px;
-    font-size: 16px;
+    font-size: 1rem;
 }
 
 /* =========================================
    CARD DO FORMULÁRIO
 ========================================= */
+
 .form-card {
     background-color: var(--cor-branco);
     border-radius: var(--radius-lg);
@@ -312,14 +59,16 @@ main {
 }
 
 .section-title {
-    font-size: 20px;
+    font-size: 1.25rem;
     color: var(--cor-primaria);
     margin-bottom: 20px;
     padding-bottom: 12px;
     border-bottom: 1px solid var(--cor-borda);
 }
 
-.form-group { margin-bottom: 24px; }
+.form-group {
+    margin-bottom: 24px;
+}
 
 .form-row {
     display: grid;
@@ -327,10 +76,10 @@ main {
     gap: 24px;
 }
 
-label {
+.form-card label {
     display: block;
     font-weight: 600;
-    font-size: 14px;
+    font-size: 0.875rem;
     margin-bottom: 8px;
     color: var(--cor-texto);
 }
@@ -341,10 +90,10 @@ label {
     border: 1px solid var(--cor-borda);
     border-radius: var(--radius-md);
     font-family: var(--font-texto);
-    font-size: 15px;
+    font-size: 0.9375rem;
     color: var(--cor-texto);
     background-color: #FAFAFA;
-    transition: border-color var(--transition), box-shadow var(--transition);
+    transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
 }
 
 .input-control:focus {
@@ -354,7 +103,10 @@ label {
     box-shadow: 0 0 0 3px rgba(128, 41, 125, 0.1);
 }
 
-/* Radio Buttons e alternância visual PF / PJ via CSS */
+/* =========================================
+   ALTERNÂNCIA VISUAL PF / PJ
+========================================= */
+
 .perfil-radio-input {
     position: absolute;
     opacity: 0;
@@ -363,23 +115,28 @@ label {
     overflow: hidden;
 }
 
-.radio-group { display: flex; gap: 16px; }
+.radio-group {
+    display: flex;
+    gap: 16px;
+}
 
-.radio-label {
+.form-card .radio-label {
     flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
+    margin-bottom: 0;
     padding: 14px;
     border: 1px solid var(--cor-borda);
     border-radius: var(--radius-md);
     cursor: pointer;
     font-weight: 600;
-    transition: all var(--transition);
+    transition:
+        border-color var(--transition),
+        background-color var(--transition),
+        color var(--transition);
     background-color: #FAFAFA;
 }
-
-.radio-label input { display: none; }
 
 .radio-label.active,
 #tipo-pf:checked ~ .form-group .radio-label[for="tipo-pf"],
@@ -416,8 +173,9 @@ label {
 /* =========================================
    ÁREA DE UPLOAD
 ========================================= */
+
 .subtitle-docs {
-    font-size: 14px;
+    font-size: 0.875rem;
     color: var(--cor-texto-secundario);
     margin-bottom: 20px;
 }
@@ -428,21 +186,30 @@ label {
     padding: 30px;
     text-align: center;
     cursor: pointer;
-    transition: all var(--transition);
+    transition: border-color var(--transition), background-color var(--transition);
     background-color: #FAFAFA;
     position: relative;
 }
 
-.upload-area:hover, .upload-area.dragover {
+.upload-area:hover,
+.upload-area.dragover {
     border-color: var(--cor-secundaria);
     background-color: rgba(128, 41, 125, 0.02);
 }
 
 .upload-area input[type="file"] {
     position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     opacity: 0;
     cursor: pointer;
+}
+
+.upload-area input[type="file"]:focus-visible + .upload-icon {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 4px;
+    border-radius: var(--radius-sm);
 }
 
 .upload-icon {
@@ -452,62 +219,126 @@ label {
     color: var(--cor-secundaria);
     margin-bottom: 10px;
 }
-.upload-text { font-size: 14px; color: var(--cor-texto-secundario); }
-.upload-text strong { color: var(--cor-secundaria); }
+
+.upload-text {
+    font-size: 0.875rem;
+    color: var(--cor-texto-secundario);
+}
+
+.upload-text strong {
+    color: var(--cor-secundaria);
+}
 
 .file-name {
     display: block;
     margin-top: 8px;
-    font-size: 13px;
-    color: var(--cor-sucesso);
+    font-size: 0.8125rem;
+    color: #15803D;
     font-weight: 600;
+    word-break: break-word;
+}
+
+.file-name.file-error {
+    color: var(--cor-erro);
 }
 
 /* =========================================
-   BOTÕES
+   FEEDBACK LOCAL E AÇÕES
 ========================================= */
+
+.candidatura-feedback {
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+.candidatura-feedback-error {
+    background-color: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: var(--cor-erro);
+}
+
+.candidatura-feedback-info {
+    background-color: #F6EEF6;
+    border: 1px solid #E2C6E1;
+    color: var(--cor-primaria);
+}
+
 .form-actions {
     display: flex;
     justify-content: flex-end;
     gap: 16px;
-    margin-top: 40px;
+    margin-top: 32px;
     padding-top: 24px;
     border-top: 1px solid var(--cor-borda);
 }
 
-.btn {
-    padding: 14px 28px;
-    border-radius: var(--radius-md);
+.form-actions .btn {
+    padding: 12px 28px;
     font-family: var(--font-titulo);
-    font-weight: 600;
-    font-size: 16px;
-    border: none;
-    transition: background-color var(--transition), transform var(--transition);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    font-size: 0.9375rem;
 }
 
-.btn-outline {
+.form-actions .btn-outline {
     background-color: transparent;
     color: var(--cor-texto-secundario);
     border: 1px solid var(--cor-borda);
 }
 
-.btn-outline:hover { background-color: #F0F0F0; }
+.form-actions .btn-outline:hover {
+    background-color: #F0F0F0;
+    border-color: var(--cor-borda);
+    color: var(--cor-texto);
+}
 
-.btn-primary {
+.form-actions .btn-primary {
     background-color: var(--cor-secundaria);
+    border-color: var(--cor-secundaria);
     color: var(--cor-branco);
 }
 
-.btn-primary:hover {
+.form-actions .btn-primary:hover {
     background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
     transform: translateY(-1px);
 }
 
-/* Responsividade */
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
 @media (max-width: 768px) {
-    .form-row { grid-template-columns: 1fr; }
-    .form-card { padding: 24px; }
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-card {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 576px) {
+    .candidatura-main {
+        padding: 28px 16px 44px;
+    }
+
+    .page-title {
+        font-size: 1.625rem;
+    }
+
+    .radio-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
 }

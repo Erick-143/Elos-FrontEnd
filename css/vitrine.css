@@ -142,8 +142,8 @@
     background: none;
     border: none;
     font-size: 0.75rem;
-    font-weight: 500;
-    color: #9CA3AF;
+    font-weight: 600;
+    color: var(--cor-texto-secundario);
     transition: color var(--transition);
 }
 
@@ -165,7 +165,7 @@
     font-weight: 700;
     letter-spacing: 0.6px;
     text-transform: uppercase;
-    color: #8C95A2;
+    color: #59606D;
     margin-bottom: 12px;
 }
 
@@ -204,7 +204,7 @@
 .filter-count {
     font-size: 0.75rem;
     font-weight: 600;
-    color: #8C95A2;
+    color: #59606D;
     background-color: #F3F4F6;
     padding: 1px 7px;
     border-radius: 6px;
@@ -217,7 +217,7 @@
 }
 
 .verified-check {
-    color: var(--cor-sucesso);
+    color: #15803D;
     font-weight: 700;
     font-size: 0.8rem;
 }
@@ -241,9 +241,15 @@
     border-radius: 6px;
 }
 
+.price-input-box:focus-within {
+    border-color: var(--cor-secundaria);
+    background-color: var(--cor-branco);
+    box-shadow: 0 0 0 3px rgba(128, 41, 125, 0.12);
+}
+
 .price-input-box span {
     font-size: 0.7rem;
-    color: #9CA3AF;
+    color: #59606D;
     font-weight: 600;
 }
 
@@ -358,12 +364,12 @@
     border: 1px solid #FEF3C7;
     font-size: 0.75rem;
     font-weight: 700;
-    color: #D97706;
+    color: #92400E;
 }
 
 .rating-badge .reviews-count {
     font-weight: 500;
-    color: #9CA3AF;
+    color: #59606D;
 }
 
 .provider-name {
@@ -391,7 +397,7 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    color: #16A34A;
+    color: #15803D;
     font-weight: 600;
 }
 
@@ -401,7 +407,7 @@
     padding: 2px 8px;
     border-radius: 6px;
     background-color: #EFF6FF;
-    color: #2563EB;
+    color: #1D4ED8;
     font-weight: 600;
     font-size: 0.6875rem;
 }
@@ -428,7 +434,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #9CA3AF;
+    color: var(--cor-texto-secundario);
     margin-bottom: 2px;
 }
 
@@ -443,7 +449,7 @@
     font-family: var(--font-texto);
     font-size: 0.75rem;
     font-weight: 400;
-    color: #9CA3AF;
+    color: var(--cor-texto-secundario);
 }
 
 .btn-portfolio {
@@ -523,6 +529,7 @@
 ========================================= */
 
 .search-submit-btn:focus-visible,
+.sort-select:focus-visible,
 .filters-clear:focus-visible,
 .filter-checkbox:focus-visible,
 .btn-apply-price:focus-visible,

@@ -3,18 +3,6 @@
    (complementa prestador.css)
 ========================================= */
 
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-
 .portfolio-note {
     margin-top: 4px;
     margin-bottom: 18px;
@@ -54,6 +42,19 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.portfolio-photo-initials {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradiente-principal);
+    color: var(--cor-branco);
+    font-family: var(--font-titulo);
+    font-size: 1.75rem;
+    font-weight: 700;
 }
 
 .portfolio-photo-info {

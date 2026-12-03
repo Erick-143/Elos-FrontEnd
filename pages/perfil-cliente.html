@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meu Perfil | Elos</title>
+    <link rel="icon" type="image/png" href="../assets/icons/favicon.png">
 
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/components.css">
@@ -26,10 +27,13 @@
             <nav class="header-nav" aria-label="Navegação principal">
                 <ul class="header-nav-list">
                     <li class="header-nav-item">
-                        <a href="./buscar-profissionais.html" class="header-nav-link">Buscar Profissionais</a>
+                        <a href="./vitrine.html" class="header-nav-link">Buscar Profissionais</a>
                     </li>
                     <li class="header-nav-item">
                         <a href="./contratacoes.html" class="header-nav-link">Minhas Contratações</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="./suporte-usuario.html" class="header-nav-link">Suporte</a>
                     </li>
                     <li class="header-nav-item">
                         <a href="./candidatura.html" class="header-nav-link">Quero Ser Prestador</a>
@@ -37,8 +41,18 @@
                 </ul>
             </nav>
 
-            <div class="header-actions">
-                <a href="./perfil-usuario.html" class="btn btn-primary" aria-current="page">Meu Perfil</a>
+            <!-- Área do usuário autenticado -->
+            <div class="header-actions contratacoes-user">
+                <button type="button" class="contratacoes-icon-button" aria-label="Notificações (1 nova)">
+                    <img src="../assets/icons/sino.png" alt="" class="contratacoes-icon-img">
+                </button>
+                <a href="./perfil-cliente.html" class="contratacoes-profile" aria-label="Meu perfil" aria-current="page">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
+                    </svg>
+                </a>
                 <a href="./login.html" class="btn btn-outline">Sair</a>
             </div>
         </div>
@@ -81,7 +95,7 @@
                                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                                     <circle cx="12" cy="10" r="3"></circle>
                                 </svg>
-                                <span>São Luís, MA</span>
+                                <span>São Paulo, SP</span>
                             </li>
                             <li class="user-detail-dot" aria-hidden="true">•</li>
                             <li class="user-detail-item">
@@ -98,6 +112,7 @@
                 </div>
 
                 <div class="user-hero-right">
+                    <a href="./documentos.html" class="contratacao-link">Acompanhar candidatura</a>
                     <a href="./candidatura.html" class="btn-become-provider">
                         Tornar-se Prestador
                     </a>
@@ -130,7 +145,7 @@
 
                             <div class="dado-item">
                                 <dt class="dado-label">Telefone / WhatsApp</dt>
-                                <dd class="dado-value">(98) 99124-5678</dd>
+                                <dd class="dado-value">(11) 99124-5678</dd>
                             </div>
 
                             <div class="dado-item">
@@ -140,11 +155,114 @@
                         </dl>
                     </section>
 
+                    <!-- Card: Editar Dados Cadastrais -->
+                    <section id="editar-perfil" class="perfil-card perfil-edit-card" aria-labelledby="editar-perfil-title">
+                        <div class="card-section-header">
+                            <div>
+                                <h2 id="editar-perfil-title" class="perfil-card-title">Editar Dados Cadastrais</h2>
+                                <p class="perfil-edit-note">
+                                    Atualize seus dados de contato ou altere sua senha de acesso à plataforma.
+                                </p>
+                            </div>
+                        </div>
+
+                        <form class="perfil-edit-form" action="#" method="post">
+                            <div class="perfil-edit-field">
+                                <label for="edit-nome" class="perfil-edit-label">Nome Completo</label>
+                                <input
+                                    type="text"
+                                    id="edit-nome"
+                                    name="username"
+                                    class="perfil-edit-input"
+                                    value="Ana Beatriz Silva"
+                                    placeholder="Seu nome completo"
+                                    maxlength="80"
+                                    autocomplete="name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="perfil-edit-row">
+                                <div class="perfil-edit-field">
+                                    <label for="edit-email" class="perfil-edit-label">E-mail de Acesso</label>
+                                    <input
+                                        type="email"
+                                        id="edit-email"
+                                        name="email"
+                                        class="perfil-edit-input"
+                                        value="ana.beatriz@email.com"
+                                        placeholder="seu@email.com"
+                                        maxlength="120"
+                                        autocomplete="email"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="perfil-edit-field">
+                                    <label for="edit-telefone" class="perfil-edit-label">Telefone / WhatsApp</label>
+                                    <input
+                                        type="tel"
+                                        id="edit-telefone"
+                                        name="telefone"
+                                        class="perfil-edit-input"
+                                        value="(11) 99124-5678"
+                                        placeholder="(00) 00000-0000"
+                                        maxlength="15"
+                                        pattern="^\(?\d{2}\)?\s?\d{4,5}-?\d{4}$"
+                                        title="Informe um telefone válido com DDD (10 ou 11 dígitos)"
+                                        autocomplete="tel"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="perfil-edit-divider" aria-hidden="true"></div>
+
+                            <div class="perfil-edit-row">
+                                <div class="perfil-edit-field">
+                                    <label for="edit-senha-atual" class="perfil-edit-label">
+                                        Senha Atual <span class="perfil-edit-optional">(opcional)</span>
+                                    </label>
+                                    <input
+                                        type="password"
+                                        id="edit-senha-atual"
+                                        name="senhaAtual"
+                                        class="perfil-edit-input"
+                                        placeholder="Informe para alterar a senha"
+                                        maxlength="72"
+                                        autocomplete="current-password"
+                                    >
+                                </div>
+
+                                <div class="perfil-edit-field">
+                                    <label for="edit-nova-senha" class="perfil-edit-label">
+                                        Nova Senha <span class="perfil-edit-optional">(opcional)</span>
+                                    </label>
+                                    <input
+                                        type="password"
+                                        id="edit-nova-senha"
+                                        name="novaSenha"
+                                        class="perfil-edit-input"
+                                        placeholder="Mínimo de 8 caracteres"
+                                        minlength="8"
+                                        maxlength="72"
+                                        autocomplete="new-password"
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="perfil-edit-actions">
+                                <button type="reset" class="btn btn-outline">Descartar alterações</button>
+                                <button type="submit" class="btn btn-primary">Salvar alterações</button>
+                            </div>
+                        </form>
+                    </section>
+
                     <!-- Card: Últimas Contratações -->
                     <section class="perfil-card" aria-labelledby="contratacoes-title">
                         <div class="card-section-header">
                             <h2 id="contratacoes-title" class="perfil-card-title">Últimas Contratações</h2>
-                            <span class="header-meta-count">4 serviços registrados</span>
+                            <span class="header-meta-count">5 serviços registrados</span>
                         </div>
 
                         <div class="contratacoes-list">
@@ -165,14 +283,14 @@
                             <article class="contratacao-item">
                                 <div class="contratacao-item-top">
                                     <div class="contratacao-info">
-                                        <h3 class="contratacao-title">Instalação de luminárias LED</h3>
-                                        <p class="contratacao-meta">Prestadora: <strong>Amanda Ribeiro</strong> • CT-2026-0019</p>
+                                        <h3 class="contratacao-title">Pintura de apartamento</h3>
+                                        <p class="contratacao-meta">Prestador: <strong>Rafael Almeida</strong> • CT-2026-0027</p>
                                     </div>
                                     <span class="status-badge status-concluida">Concluída</span>
                                 </div>
                                 <div class="contratacao-item-bottom">
-                                    <span class="contratacao-valor">R$ 320,00</span>
-                                    <a href="./detalhes-contratacao.html?id=CT-2026-0019" class="contratacao-link">Ver detalhes →</a>
+                                    <span class="contratacao-valor">R$ 1.800,00</span>
+                                    <a href="./detalhes-contratacao.html?id=CT-2026-0027" class="contratacao-link">Ver detalhes →</a>
                                 </div>
                             </article>
                         </div>
@@ -198,7 +316,7 @@
                                     <span aria-hidden="true">★</span>
                                     <span aria-hidden="true">★</span>
                                 </div>
-                                <span class="reputacao-total">4 avaliações recebidas</span>
+                                <span class="reputacao-total">1 avaliação recebida</span>
                             </div>
                         </div>
 
@@ -206,15 +324,19 @@
                         <ul class="user-stats-list">
                             <li class="user-stat-row">
                                 <span>Contratações concluídas</span>
-                                <strong>3</strong>
-                            </li>
-                            <li class="user-stat-row">
-                                <span>Em andamento</span>
                                 <strong>1</strong>
                             </li>
                             <li class="user-stat-row">
+                                <span>Em andamento</span>
+                                <strong>2</strong>
+                            </li>
+                            <li class="user-stat-row">
                                 <span>Tickets de suporte abertos</span>
-                                <strong>0</strong>
+                                <strong>1</strong>
+                            </li>
+                            <li class="user-stat-row">
+                                <span>Atendimento ao cliente</span>
+                                <a href="./suporte-usuario.html" class="contratacao-link">Central de Suporte →</a>
                             </li>
                         </ul>
 
@@ -224,7 +346,7 @@
 
                             <article class="avaliacao-item">
                                 <div class="avaliacao-header">
-                                    <strong class="avaliacao-autor">Amanda Ribeiro</strong>
+                                    <strong class="avaliacao-autor">Rafael Almeida</strong>
                                     <span class="avaliacao-stars" aria-label="5 estrelas">★★★★★</span>
                                 </div>
                                 <p class="avaliacao-comentario">

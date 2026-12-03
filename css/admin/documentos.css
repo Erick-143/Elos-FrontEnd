@@ -229,7 +229,8 @@
 }
 
 .documentos-action-approve:hover:not(:disabled) {
-    background-color: var(--cor-sucesso);
+    background-color: #15803D;
+    border-color: #15803D;
     color: var(--cor-branco);
 }
 

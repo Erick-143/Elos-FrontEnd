@@ -5,10 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buscar Profissionais | Elos</title>
+    <link rel="icon" type="image/png" href="../assets/icons/favicon.png">
 
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="/css/vitrine.css">
+    <link rel="stylesheet" href="../css/vitrine.css">
 </head>
 
 <body>
@@ -25,10 +26,13 @@
             <nav class="header-nav" aria-label="Navegação principal">
                 <ul class="header-nav-list">
                     <li class="header-nav-item">
-                        <a href="./buscar-profissionais.html" class="header-nav-link active" aria-current="page">Buscar Profissionais</a>
+                        <a href="./vitrine.html" class="header-nav-link active" aria-current="page">Buscar Profissionais</a>
                     </li>
                     <li class="header-nav-item">
-                        <a href="./candidatura.html" class="header-nav-link">Quero Ser Prestador/Oferecer Serviços</a>
+                        <a href="./cadastro.html" class="header-nav-link">Quero Ser Prestador</a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="../index.html#como-funciona" class="header-nav-link">Como Funciona</a>
                     </li>
                 </ul>
             </nav>
@@ -42,18 +46,19 @@
 
     <section class="search-bar-section" aria-label="Pesquisa de profissionais">
         <div class="container search-bar-container">
-            <form class="search-form" action="#" method="get">
+            <form class="search-form" action="#" method="get" role="search">
+                <label for="busca-vitrine" class="sr-only">Buscar serviço ou profissional</label>
                 <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
                 <input
                     type="search"
+                    id="busca-vitrine"
                     name="q"
                     class="search-input"
                     value="Eletricista"
                     placeholder="Buscar serviço ou profissional..."
-                    aria-label="Buscar serviço ou profissional"
                 >
                 <button type="submit" class="search-submit-btn">Buscar</button>
             </form>
@@ -74,6 +79,7 @@
 
     <main class="busca-main">
         <div class="container busca-layout">
+            <h1 class="sr-only">Buscar Profissionais</h1>
 
             <!-- Sidebar de Filtros -->
             <aside class="filters-card" aria-label="Filtros de busca">
@@ -92,27 +98,27 @@
                     <h3 class="filter-group-title">Categorias</h3>
                     <ul class="filter-list">
                         <li>
-                            <label class="filter-option">
+                            <label for="cat-manutencao" class="filter-option">
                                 <span class="filter-option-left">
-                                    <input type="checkbox" class="filter-checkbox" checked>
+                                    <input type="checkbox" id="cat-manutencao" name="categoria" value="manutencao-obras" class="filter-checkbox" checked>
                                     <span>Manutenção e Obras</span>
                                 </span>
                                 <span class="filter-count">8</span>
                             </label>
                         </li>
                         <li>
-                            <label class="filter-option">
+                            <label for="cat-tecnologia" class="filter-option">
                                 <span class="filter-option-left">
-                                    <input type="checkbox" class="filter-checkbox">
+                                    <input type="checkbox" id="cat-tecnologia" name="categoria" value="tecnologia-digital" class="filter-checkbox">
                                     <span>Tecnologia e Digital</span>
                                 </span>
                                 <span class="filter-count">3</span>
                             </label>
                         </li>
                         <li>
-                            <label class="filter-option">
+                            <label for="cat-limpeza" class="filter-option">
                                 <span class="filter-option-left">
-                                    <input type="checkbox" class="filter-checkbox">
+                                    <input type="checkbox" id="cat-limpeza" name="categoria" value="limpeza-conservacao" class="filter-checkbox">
                                     <span>Limpeza e Conservação</span>
                                 </span>
                                 <span class="filter-count">1</span>
@@ -126,27 +132,27 @@
                     <h3 class="filter-group-title">Avaliação Mínima</h3>
                     <ul class="filter-list">
                         <li>
-                            <label class="filter-option">
+                            <label for="nota-min-50" class="filter-option">
                                 <span class="filter-option-left">
-                                    <input type="checkbox" class="filter-checkbox">
+                                    <input type="checkbox" id="nota-min-50" name="avaliacaoMinima" value="5.0" class="filter-checkbox">
                                     <span class="star-icon" aria-hidden="true">★</span>
                                     <span>5.0 estrelas</span>
                                 </span>
                             </label>
                         </li>
                         <li>
-                            <label class="filter-option">
+                            <label for="nota-min-45" class="filter-option">
                                 <span class="filter-option-left">
-                                    <input type="checkbox" class="filter-checkbox" checked>
+                                    <input type="checkbox" id="nota-min-45" name="avaliacaoMinima" value="4.5" class="filter-checkbox" checked>
                                     <span class="star-icon" aria-hidden="true">★</span>
                                     <span>4.5 ou mais</span>
                                 </span>
                             </label>
                         </li>
                         <li>
-                            <label class="filter-option">
+                            <label for="nota-min-40" class="filter-option">
                                 <span class="filter-option-left">
-                                    <input type="checkbox" class="filter-checkbox">
+                                    <input type="checkbox" id="nota-min-40" name="avaliacaoMinima" value="4.0" class="filter-checkbox">
                                     <span class="star-icon" aria-hidden="true">★</span>
                                     <span>4.0 ou mais</span>
                                 </span>
@@ -160,17 +166,17 @@
                     <h3 class="filter-group-title">Tipo de Perfil</h3>
                     <ul class="filter-list">
                         <li>
-                            <label class="filter-option">
+                            <label for="perfil-validado" class="filter-option">
                                 <span class="filter-option-left">
-                                    <input type="checkbox" class="filter-checkbox" checked>
+                                    <input type="checkbox" id="perfil-validado" name="tipoPerfil" value="validado" class="filter-checkbox" checked>
                                     <span>Perfil Validado <span class="verified-check">✓</span></span>
                                 </span>
                             </label>
                         </li>
                         <li>
-                            <label class="filter-option">
+                            <label for="perfil-pj" class="filter-option">
                                 <span class="filter-option-left">
-                                    <input type="checkbox" class="filter-checkbox">
+                                    <input type="checkbox" id="perfil-pj" name="tipoPerfil" value="PJ" class="filter-checkbox">
                                     <span>Empresa / PJ</span>
                                 </span>
                             </label>
@@ -183,13 +189,15 @@
                     <h3 class="filter-group-title">Faixa de Preço (Base)</h3>
                     <div class="price-range-inputs">
                         <div class="price-input-box">
-                            <span>R$</span>
-                            <input type="number" min="0" placeholder="Mín" aria-label="Preço mínimo">
+                            <label for="preco-min" class="sr-only">Preço mínimo (R$)</label>
+                            <span aria-hidden="true">R$</span>
+                            <input type="number" id="preco-min" name="precoMin" min="0" step="10" placeholder="Mín">
                         </div>
-                        <span class="price-separator">-</span>
+                        <span class="price-separator" aria-hidden="true">-</span>
                         <div class="price-input-box">
-                            <span>R$</span>
-                            <input type="number" min="0" placeholder="Máx" aria-label="Preço máximo">
+                            <label for="preco-max" class="sr-only">Preço máximo (R$)</label>
+                            <span aria-hidden="true">R$</span>
+                            <input type="number" id="preco-max" name="precoMax" min="0" step="10" placeholder="Máx">
                         </div>
                     </div>
                     <button type="button" class="btn-apply-price">Aplicar Preço</button>
@@ -197,7 +205,8 @@
             </aside>
 
             <!-- Grid de Resultados + Paginação -->
-            <section class="results-area" aria-label="Resultados de profissionais">
+            <section class="results-area" aria-labelledby="resultados-vitrine-title">
+                <h2 id="resultados-vitrine-title" class="sr-only">Profissionais encontrados</h2>
                 <div class="providers-grid">
 
                     <!-- Card 1: Marcos Costa -->

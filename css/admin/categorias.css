@@ -281,7 +281,8 @@
 }
 
 .categoria-action-activate:hover {
-    background-color: var(--cor-sucesso);
+    background-color: #15803D;
+    border-color: #15803D;
     color: var(--cor-branco);
 }
 
@@ -291,7 +292,8 @@
 }
 
 .categoria-action-deactivate:hover {
-    background-color: var(--cor-alerta);
+    background-color: #92600A;
+    border-color: #92600A;
     color: var(--cor-branco);
 }
 
