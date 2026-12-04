@@ -795,14 +795,120 @@
         await Promise.all([carregarCategorias(), carregarServicos()]);
     }
 
-    // ---------- 2. Propostas recebidas (/contratacoes/{id}/aceitar e /recusar) ----------
-    function configurarPropostas() {
-        if (!document.querySelector('.proposta-card')) return;
+    // ---------- 2. Propostas recebidas (/propostas, /contratacoes/{id}/aceitar e /recusar) ----------
+    // ---------- 2. Propostas recebidas (/contratacoes, /contratacoes/{id}/aceitar e /recusar) ----------
+    async function configurarPropostas() {
+        const listaEl = document.querySelector('.propostas-list');
+        if (!listaEl) return;
+
+        function escaparHtmlProposta(texto) {
+            return String(texto == null ? '' : texto)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatarDataBr(iso) {
+            if (!iso) return 'A combinar';
+            const partes = String(iso).slice(0, 10).split('-');
+            if (partes.length === 3) return `${partes[2]}/${partes[1]}/${partes[0]}`;
+            return String(iso);
+        }
+
+        function formatarMoedaBr(valor) {
+            const num = Number(valor);
+            if (!Number.isFinite(num)) return 'R$ 0,00';
+            return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        const usuario = global.ElosAuth && typeof global.ElosAuth.getUsuario === 'function'
+            ? global.ElosAuth.getUsuario()
+            : null;
+        const idsPermitidos = new Set();
+        if (usuario && ehIdPositivo(usuario.id)) idsPermitidos.add(Number(usuario.id));
+        if (usuario && ehIdPositivo(usuario.idPrestador)) idsPermitidos.add(Number(usuario.idPrestador));
+
+        if (global.ElosApi && typeof global.ElosApi.get === 'function') {
+            try {
+                const [respContratacoes, respServicos] = await Promise.all([
+                    global.ElosApi.get(global.ElosApi.endpoints.negociacao.contratacoes),
+                    global.ElosApi.get(global.ElosApi.endpoints.catalogo.servicos).catch(() => [])
+                ]);
+
+                const mapaServicos = new Map();
+                const listaServicos = Array.isArray(respServicos) ? respServicos : (respServicos && Array.isArray(respServicos.content) ? respServicos.content : []);
+                listaServicos.forEach((s) => {
+                    if (s && s.id != null) {
+                        mapaServicos.set(Number(s.id), s.nome || s.titulo || (s.tipoServico && s.tipoServico.nome) || s.descricao || `Serviço #${s.id}`);
+                    }
+                });
+
+                const arrContratacoes = Array.isArray(respContratacoes) ? respContratacoes : (respContratacoes && Array.isArray(respContratacoes.content) ? respContratacoes.content : []);
+                const minhasPropostas = arrContratacoes.filter((item) => {
+                    if (!item) return false;
+                    const idPrest = Number(item.idPrestador);
+                    return idsPermitidos.size === 0 || !Number.isFinite(idPrest) || idsPermitidos.has(idPrest);
+                });
+
+                if (minhasPropostas.length === 0) {
+                    listaEl.innerHTML = '<li class="proposta-card" style="text-align:center; padding:24px;">Nenhuma proposta recebida até o momento.</li>';
+                } else {
+                    listaEl.innerHTML = minhasPropostas.map((item) => {
+                        const idContratacao = Number(item.idContratacao ?? item.id);
+                        const statusRaw = String(item.status || 'NEGOCIANDO').toUpperCase();
+                        const isAccepted = statusRaw === 'AGUARDANDO_PAGAMENTO' || statusRaw === 'EM_EXECUCAO' || statusRaw === 'CONCLUIDA' || statusRaw.includes('ACEIT');
+                        const isRejected = statusRaw === 'CANCELADA' || statusRaw.includes('RECUS');
+                        const cardClass = isAccepted ? 'proposta-card-accepted' : (isRejected ? 'proposta-card-rejected' : 'proposta-card-pending');
+                        const statusClass = isAccepted ? 'proposta-status-accepted' : (isRejected ? 'proposta-status-rejected' : 'proposta-status-pending');
+                        const statusLabel = isAccepted ? 'Aceita' : (isRejected ? 'Recusada' : 'Pendente');
+
+                        const idServico = Number(item.idServico);
+                        const nomeServico = mapaServicos.get(idServico) || `Serviço #${idServico || idContratacao}`;
+                        const nomeCliente = `Cliente #${item.idCliente ?? '-'}`;
+                        const descricao = item.descricao || 'Sem descrição adicional.';
+                        const dataIso = item.dataInicio || '';
+                        const dataFmt = formatarDataBr(dataIso);
+                        const precoFmt = formatarMoedaBr(item.valor);
+
+                        const botoesAcao = (!isAccepted && !isRejected)
+                            ? `<div class="proposta-actions">
+                                   <a href="#modal-aceite" class="btn btn-primary proposta-btn">Analisar proposta</a>
+                                   <button type="button" class="btn proposta-btn proposta-btn-reject">Recusar</button>
+                               </div>`
+                            : '';
+
+                        return `<li class="proposta-card ${cardClass}" data-id="${idContratacao}">
+                            <div class="proposta-header">
+                                <div>
+                                    <div class="proposta-top">
+                                        <h2 class="proposta-service">${escaparHtmlProposta(nomeServico)}</h2>
+                                        <span class="proposta-status ${statusClass}">${statusLabel}</span>
+                                    </div>
+                                    <p class="proposta-meta">
+                                        <span class="proposta-id">#CT-${String(idContratacao).padStart(4, '0')}</span>
+                                        <span>Cliente: <strong>${escaparHtmlProposta(nomeCliente)}</strong></span>
+                                    </p>
+                                </div>
+                                <strong class="proposta-price">${escaparHtmlProposta(precoFmt)}</strong>
+                            </div>
+                            <p class="proposta-desc">${escaparHtmlProposta(descricao)}</p>
+                            <div class="proposta-footer">
+                                <span class="proposta-date">Data de início solicitada: <time datetime="${escaparHtmlProposta(String(dataIso).slice(0, 10))}">${escaparHtmlProposta(dataFmt)}</time></span>
+                                ${botoesAcao}
+                            </div>
+                        </li>`;
+                    }).join('');
+                }
+            } catch (err) {
+                listaEl.innerHTML = `<li class="proposta-card" style="text-align:center; padding:24px;">Não foi possível carregar as propostas (${escaparHtmlProposta((err && err.message) || 'erro de rede')}).</li>`;
+            }
+        }
 
         let propostaSelecionadaId = null;
         let cardSelecionado = null;
 
-        const filtro = configurarListaFiltravel({
+        configurarListaFiltravel({
             busca: '#propostas-busca',
             filtros: '.propostas-filter',
             classeAtiva: 'propostas-filter-active',
@@ -825,19 +931,20 @@
                 if (valor) valor.textContent = String(document.querySelectorAll(mapa[kpi]).length);
             });
         }
+        atualizarIndicadores();
 
         const modal = document.getElementById('modal-aceite');
         const inputData = document.getElementById('data-finalizacao');
         const formAceite = document.querySelector('.propostas-accept-form');
 
-        document.querySelector('.propostas-list').addEventListener('click', async (event) => {
+        listaEl.addEventListener('click', async (event) => {
             const link = event.target.closest('a[href="#modal-aceite"]');
             const recusar = event.target.closest('.proposta-btn-reject');
             const card = event.target.closest('.proposta-card');
             if (!card) return;
 
             const idEl = card.querySelector('.proposta-id');
-            const idContratacao = extrairIdNumerico(card.dataset.id || (idEl && idEl.textContent), 42);
+            const idContratacao = Number(card.dataset.id) || extrairIdNumerico(idEl && idEl.textContent, null);
 
             if (link && modal) {
                 propostaSelecionadaId = idContratacao;
@@ -857,29 +964,22 @@
                 if (dados[0] && cliente) dados[0].textContent = cliente.textContent.trim();
                 if (dados[1] && preco) dados[1].textContent = preco.textContent.trim();
                 if (dados[2] && data) {
-                    dados[2].innerHTML = '';
-                    const tempo = document.createElement('time');
-                    tempo.dateTime = data.dateTime;
-                    tempo.textContent = data.textContent.trim();
-                    dados[2].appendChild(tempo);
+                    dados[2].innerHTML = `<time datetime="${data.dateTime || ''}">${data.textContent.trim()}</time>`;
                 }
-                if (inputData && data) {
-                    inputData.min = data.dateTime;
-                    if (inputData.value && inputData.value < data.dateTime) inputData.value = '';
+                if (inputData) {
+                    inputData.min = (data && data.dateTime) ? data.dateTime : new Date().toISOString().slice(0, 10);
+                    inputData.value = inputData.min;
                 }
-                if (formAceite && global.ElosAuth) global.ElosAuth.limparAvisoForm(formAceite);
-                return;
             }
 
             if (recusar) {
+                if (!idContratacao) return;
                 const servico = card.querySelector('.proposta-service').textContent.trim();
                 if (!global.confirm('Deseja recusar a proposta "' + servico + '"?')) return;
 
                 recusar.disabled = true;
                 try {
-                    if (global.ElosApi && idContratacao) {
-                        await global.ElosApi.post(global.ElosApi.endpoints.negociacao.recusar(idContratacao));
-                    }
+                    await global.ElosApi.post(global.ElosApi.endpoints.negociacao.recusar(idContratacao));
                     card.classList.remove('proposta-card-pending');
                     card.classList.add('proposta-card-rejected');
                     const status = card.querySelector('.proposta-status');
@@ -890,7 +990,6 @@
                     const acoes = card.querySelector('.proposta-actions');
                     if (acoes) acoes.remove();
                     atualizarIndicadores();
-                    if (filtro) filtro.aplicar();
                 } catch (err) {
                     aviso(card, (err && err.message) || 'Não foi possível recusar a proposta.', 'erro');
                     recusar.disabled = false;
@@ -898,28 +997,18 @@
             }
         });
 
-        if (inputData && !inputData.min) {
-            const dataInicial = modal && modal.querySelector('.propostas-summary-data time');
-            if (dataInicial) inputData.min = dataInicial.dateTime;
-        }
-
         if (formAceite) {
             formAceite.addEventListener('submit', async (event) => {
                 event.preventDefault();
-                if (!validarFormulario(formAceite)) return;
-                if (inputData && inputData.min && inputData.value < inputData.min) {
-                    aviso(formAceite, 'A data de finalização não pode ser anterior à data de início solicitada.', 'erro');
+                if (!propostaSelecionadaId) {
+                    aviso(formAceite, 'ID da proposta não identificado.', 'erro');
                     return;
                 }
-
-                const idAlvo = propostaSelecionadaId || 42;
                 alternarBotao(formAceite, true, 'Confirmando...');
                 try {
-                    // AceiteRequest(dataFinalizacaoPrevista)
-                    await global.ElosApi.post(global.ElosApi.endpoints.negociacao.aceitar(idAlvo), {
+                    await global.ElosApi.post(global.ElosApi.endpoints.negociacao.aceitar(propostaSelecionadaId), {
                         dataFinalizacaoPrevista: inputData ? inputData.value : null
                     });
-
                     if (cardSelecionado) {
                         cardSelecionado.classList.remove('proposta-card-pending');
                         cardSelecionado.classList.add('proposta-card-accepted');
@@ -931,9 +1020,7 @@
                         const acoes = cardSelecionado.querySelector('.proposta-actions');
                         if (acoes) acoes.remove();
                         atualizarIndicadores();
-                        if (filtro) filtro.aplicar();
                     }
-
                     aviso(formAceite, 'Proposta aceita com sucesso!', 'sucesso');
                 } catch (err) {
                     aviso(formAceite, (err && err.message) || 'Erro ao aceitar proposta.', 'erro');

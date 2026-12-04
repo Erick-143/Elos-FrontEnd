@@ -605,9 +605,7 @@
         if (btnOrcamento) {
             btnOrcamento.addEventListener('click', (event) => {
                 event.preventDefault();
-                if (servicesNoteEl) {
-                    servicesNoteEl.textContent = 'A solicitação de orçamento requer a seleção de um serviço específico do prestador, funcionalidade em integração na próxima etapa.';
-                }
+                window.location.href = `./solicitar-orcamento.html?prestador=${encodeURIComponent(String(idPrestador))}&idPrestador=${encodeURIComponent(String(idPrestador))}`;
             });
         }
 
