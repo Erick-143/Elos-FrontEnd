@@ -117,7 +117,6 @@
                 </ul>
             </nav>
 
-            <!-- Saída visual apenas; autenticação real ainda não implementada -->
             <a href="./login.html" class="prestador-logout">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -132,7 +131,7 @@
         <!-- ========== ÁREA PRINCIPAL ========== -->
         <main class="prestador-main chat-prestador-main">
 
-            <a href="./detalhes-contratacao-prestador.html?id=CT-2026-0042" class="chat-back">
+            <a href="./detalhes-contratacao-prestador.html" class="chat-back">
                 <span aria-hidden="true">&larr;</span> Voltar para os detalhes da contratação
             </a>
 
@@ -142,114 +141,44 @@
                 </div>
 
                 <div class="prestador-topbar-actions">
-                    <button type="button" class="prestador-notif-button" aria-label="Notificações (1 nova)">
+                    <button type="button" class="prestador-notif-button" aria-label="Notificações">
                         <img src="../assets/icons/sino.png" alt="" class="prestador-notif-icon">
                     </button>
 
                     <div class="prestador-user">
-                        <span class="prestador-user-avatar" aria-hidden="true">MC</span>
+                        <span class="prestador-user-avatar" aria-hidden="true">PR</span>
                         <span class="prestador-user-info">
-                            <span class="prestador-user-name">Marcos Costa</span>
-                            <span class="prestador-user-role">Eletricista</span>
+                            <span class="prestador-user-name">Prestador</span>
+                            <span class="prestador-user-role">Prestador</span>
                         </span>
                     </div>
                 </div>
             </div>
 
-            <section class="chat-card chat-prestador-card" aria-label="Conversa com a cliente Ana Beatriz Silva">
+            <section class="chat-card chat-prestador-card" aria-label="Conversa com o cliente">
 
                 <!-- Cabeçalho do chat -->
                 <header class="chat-header">
-                    <span class="chat-avatar" aria-hidden="true">AB</span>
+                    <span class="chat-avatar" aria-hidden="true">CL</span>
                     <div class="chat-header-info">
-                        <h2 class="chat-provider-name">Ana Beatriz Silva</h2>
-                        <p class="chat-provider-role">Cliente contratante</p>
+                        <h2 class="chat-provider-name">Cliente</h2>
+                        <p class="chat-provider-role">Cliente contratante • Plataforma Elos</p>
                     </div>
                 </header>
 
                 <!-- Faixa da contratação associada -->
                 <div class="chat-contract">
                     <div class="chat-contract-info">
-                        <span class="chat-contract-service">Instalação de quadro de força</span>
-                        <span class="chat-contract-id">Contratação #CT-2026-0042</span>
+                        <span class="chat-contract-service">Carregando serviço...</span>
+                        <span class="chat-contract-id">Contratação</span>
                     </div>
                     <span class="prestador-status prestador-status-progress">Em andamento</span>
                 </div>
 
-                <!-- Mensagens (perspectiva do prestador Marcos Costa) -->
-                <div class="chat-messages" role="log" aria-label="Histórico de mensagens" tabindex="0">
+                <!-- Mensagens carregadas dinamicamente via js/prestador.js -->
+                <div class="chat-messages" role="log" aria-label="Histórico de mensagens" tabindex="0"></div>
 
-                    <p class="chat-date-separator"><time datetime="2026-11-24">24 de novembro de 2026</time></p>
-
-                    <div class="chat-message chat-message-sent">
-                        <p class="chat-bubble">Olá! Recebi a confirmação da contratação. Posso iniciar a instalação do quadro de força amanhã pela manhã?</p>
-                        <p class="chat-time"><time datetime="2026-11-24T09:12">09:12</time></p>
-                    </div>
-
-                    <div class="chat-message chat-message-received">
-                        <p class="chat-bubble">Olá, Marcos! Pode sim. Estarei em casa a partir das 8h.</p>
-                        <p class="chat-time">Ana Beatriz Silva • <time datetime="2026-11-24T09:20">09:20</time></p>
-                    </div>
-
-                    <div class="chat-message chat-message-sent">
-                        <p class="chat-bubble">Perfeito. Vou levar os disjuntores e o material de proteção contra surtos que combinamos.</p>
-                        <p class="chat-time"><time datetime="2026-11-24T09:24">09:24</time></p>
-                    </div>
-
-                    <p class="chat-date-separator"><time datetime="2026-12-01">1 de dezembro de 2026</time></p>
-
-                    <div class="chat-message chat-message-sent">
-                        <p class="chat-bubble">Bom dia! Segue o orçamento detalhado dos materiais para sua conferência.</p>
-                        <a href="#" class="chat-attachment chat-attachment-sent" aria-label="Documento anexado: orcamento-materiais.pdf, 240 KB">
-                            <span class="chat-attachment-icon" aria-hidden="true">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                    <polyline points="14 2 14 8 20 8"></polyline>
-                                    <line x1="8" y1="13" x2="16" y2="13"></line>
-                                    <line x1="8" y1="17" x2="14" y2="17"></line>
-                                </svg>
-                            </span>
-                            <span class="chat-attachment-text">
-                                <span class="chat-attachment-name">orcamento-materiais.pdf</span>
-                                <span class="chat-attachment-size">PDF • 240 KB</span>
-                            </span>
-                        </a>
-                        <p class="chat-time"><time datetime="2026-12-01T08:45">08:45</time></p>
-                    </div>
-
-                    <div class="chat-message chat-message-received">
-                        <p class="chat-bubble">Conferi tudo e está de acordo. Pode seguir com a execução.</p>
-                        <p class="chat-time">Ana Beatriz Silva • <time datetime="2026-12-01T10:02">10:02</time></p>
-                    </div>
-
-                    <div class="chat-message chat-message-received">
-                        <p class="chat-bubble">Anexei uma foto do quadro atual para ajudar na identificação dos circuitos.</p>
-                        <a href="#" class="chat-attachment chat-attachment-received" aria-label="Documento anexado: quadro-atual.pdf, 1,2 MB">
-                            <span class="chat-attachment-icon" aria-hidden="true">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                    <polyline points="14 2 14 8 20 8"></polyline>
-                                    <line x1="8" y1="13" x2="16" y2="13"></line>
-                                    <line x1="8" y1="17" x2="14" y2="17"></line>
-                                </svg>
-                            </span>
-                            <span class="chat-attachment-text">
-                                <span class="chat-attachment-name">quadro-atual.pdf</span>
-                                <span class="chat-attachment-size">PDF • 1,2 MB</span>
-                            </span>
-                        </a>
-                        <p class="chat-time">Ana Beatriz Silva • <time datetime="2026-12-01T10:05">10:05</time></p>
-                    </div>
-
-                    <div class="chat-message chat-message-sent">
-                        <p class="chat-bubble">Recebido, obrigado! Continuo a instalação e aviso quando concluir cada etapa.</p>
-                        <p class="chat-time"><time datetime="2026-12-01T10:15">10:15</time></p>
-                    </div>
-                </div>
-
-                <!-- Campo de digitação (visual apenas; envio ainda não implementado) -->
+                <!-- Campo de digitação -->
                 <form class="chat-form" action="#" method="post">
                     <input type="file" id="chat-arquivo" name="arquivo" class="sr-only">
                     <label for="chat-arquivo" class="chat-icon-button" title="Anexar arquivo">
@@ -291,4 +220,4 @@
 
 </body>
 
-</html>
+</html> 

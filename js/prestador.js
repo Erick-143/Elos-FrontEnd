@@ -1449,6 +1449,41 @@
     }
 
     // ---------- 7. Chat do prestador (/chats/{id}/mensagens) ----------
+    function formatarDataHoraChatPrestador(dataHoraIso) {
+        if (!dataHoraIso) return horaAtual().texto;
+        const dt = new Date(dataHoraIso);
+        if (Number.isNaN(dt.getTime())) return String(dataHoraIso);
+        return dt.toLocaleString('pt-BR', {
+            day: '2-digit',
+            month: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+
+    function renderizarMensagemChatPrestador(lista, msg, idUsuarioLogado, nomeCliente) {
+        const enviadaPorMim = idUsuarioLogado != null && Number(msg.idRemetente) === Number(idUsuarioLogado);
+        const bloco = document.createElement('div');
+        bloco.className = `chat-message ${enviadaPorMim ? 'chat-message-sent' : 'chat-message-received'}`;
+
+        const bolha = document.createElement('p');
+        bolha.className = 'chat-bubble';
+        bolha.textContent = msg.texto || (msg.anexos && msg.anexos.length ? '[Arquivo anexado]' : '');
+
+        const rodape = document.createElement('p');
+        rodape.className = 'chat-time';
+        if (!enviadaPorMim && nomeCliente) {
+            rodape.appendChild(document.createTextNode(`${nomeCliente} • `));
+        }
+        const tempo = document.createElement('time');
+        tempo.textContent = formatarDataHoraChatPrestador(msg.dataHora);
+        rodape.appendChild(tempo);
+
+        bloco.appendChild(bolha);
+        bloco.appendChild(rodape);
+        lista.appendChild(bloco);
+    }
+
     async function configurarChatPrestador() {
         const form = document.querySelector('.chat-form');
         const mensagens = document.querySelector('.chat-messages');
@@ -1456,9 +1491,91 @@
 
         const campo = form.querySelector('#chat-mensagem');
         const arquivo = form.querySelector('#chat-arquivo');
-        const idContratacao = extrairIdNumerico(parametroUrl('id'), 42);
+        const idContratacao = extrairIdNumerico(parametroUrl('id'), null);
+        const usuario = global.ElosAuth ? global.ElosAuth.getUsuario() : null;
+        const idUsuarioLogado = usuario ? usuario.id : null;
+        let nomeCliente = 'Cliente';
 
-        mensagens.scrollTop = mensagens.scrollHeight;
+        if (global.ElosApi && idContratacao && global.ElosAuth && global.ElosAuth.estaAutenticado()) {
+            try {
+                const [detalhe, respServicos] = await Promise.all([
+                    global.ElosApi.get(global.ElosApi.endpoints.negociacao.contratacaoPorId(idContratacao)).catch(() => null),
+                    global.ElosApi.get(global.ElosApi.endpoints.catalogo.servicos).catch(() => [])
+                ]);
+
+                if (detalhe) {
+                    const mapaServicos = new Map();
+                    const listaServicos = Array.isArray(respServicos) ? respServicos : (respServicos && Array.isArray(respServicos.content) ? respServicos.content : []);
+                    listaServicos.forEach((s) => {
+                        if (s && s.id != null) {
+                            mapaServicos.set(Number(s.id), s.nome || s.titulo || (s.tipoServico && s.tipoServico.nome) || s.descricao || `Serviço #${s.id}`);
+                        }
+                    });
+
+                    const codigoFormatado = `#CT-${String(idContratacao).padStart(4, '0')}`;
+                    const nomeServico = mapaServicos.get(Number(detalhe.idServico)) || `Serviço #${detalhe.idServico || idContratacao}`;
+                    nomeCliente = `Cliente #${detalhe.idCliente ?? '-'}`;
+                    const statusRaw = String(detalhe.status || 'NEGOCIANDO').toUpperCase();
+
+                    let statusClass = 'prestador-status prestador-status-pending';
+                    let statusLabel = 'Pendente';
+                    if (statusRaw === 'AGUARDANDO_PAGAMENTO') {
+                        statusClass = 'prestador-status prestador-status-progress';
+                        statusLabel = 'Aguardando pagamento';
+                    } else if (statusRaw === 'EM_EXECUCAO' || statusRaw.includes('ANDAMENTO')) {
+                        statusClass = 'prestador-status prestador-status-progress';
+                        statusLabel = 'Em andamento';
+                    } else if (statusRaw === 'CONCLUIDA' || statusRaw.includes('CONCLU')) {
+                        statusClass = 'prestador-status prestador-status-done';
+                        statusLabel = 'Concluída';
+                    } else if (statusRaw === 'CANCELADA' || statusRaw.includes('CANCEL') || statusRaw.includes('RECUS')) {
+                        statusClass = 'prestador-status prestador-status-cancelled';
+                        statusLabel = 'Cancelada';
+                    }
+
+                    const backLink = document.querySelector('.chat-back');
+                    if (backLink) backLink.href = `./detalhes-contratacao-prestador.html?id=${encodeURIComponent(String(idContratacao))}`;
+
+                    const avatarEl = document.querySelector('.chat-avatar');
+                    if (avatarEl) avatarEl.textContent = `C${detalhe.idCliente ?? ''}`;
+                    const clientNameEl = document.querySelector('.chat-provider-name');
+                    if (clientNameEl) clientNameEl.textContent = nomeCliente;
+                    const clientRoleEl = document.querySelector('.chat-provider-role');
+                    if (clientRoleEl) clientRoleEl.textContent = 'Cliente contratante • Plataforma Elos';
+
+                    const servEl = document.querySelector('.chat-contract-service');
+                    if (servEl) servEl.textContent = nomeServico;
+                    const idEl = document.querySelector('.chat-contract-id');
+                    if (idEl) idEl.textContent = `Contratação ${codigoFormatado}`;
+
+                    const statusEl = document.querySelector('.chat-contract .prestador-status');
+                    if (statusEl) {
+                        statusEl.className = statusClass;
+                        statusEl.textContent = statusLabel;
+                    }
+                }
+            } catch (_err) {
+                // Ignora falha no cabeçalho
+            }
+
+            try {
+                const historico = await global.ElosApi.get(
+                    global.ElosApi.endpoints.comunicacao.mensagens(idContratacao)
+                );
+                mensagens.innerHTML = '';
+                if (Array.isArray(historico) && historico.length > 0) {
+                    historico.forEach((m) => renderizarMensagemChatPrestador(mensagens, m, idUsuarioLogado, nomeCliente));
+                    mensagens.scrollTop = mensagens.scrollHeight;
+                } else {
+                    const vazio = document.createElement('p');
+                    vazio.className = 'chat-date-separator';
+                    vazio.textContent = 'Nenhuma mensagem enviada ainda. Inicie a conversa abaixo.';
+                    mensagens.appendChild(vazio);
+                }
+            } catch (_err) {
+                mensagens.innerHTML = '<p class="chat-date-separator">Não foi possível carregar o histórico de mensagens.</p>';
+            }
+        }
 
         form.addEventListener('submit', async (event) => {
             event.preventDefault();
@@ -1466,19 +1583,34 @@
 
             const texto = campo.value.trim();
             const file = arquivo && arquivo.files ? arquivo.files[0] : null;
+            if (!texto && !file) return;
 
             try {
+                let respostaMsg = null;
                 if (global.ElosApi && idContratacao) {
                     if (file) {
                         const fd = new FormData();
                         fd.append('arquivo', file);
                         if (texto) fd.append('texto', texto);
-                        await global.ElosApi.post(global.ElosApi.endpoints.comunicacao.anexos(idContratacao), fd);
+                        respostaMsg = await global.ElosApi.post(global.ElosApi.endpoints.comunicacao.anexos(idContratacao), fd);
                     } else {
-                        await global.ElosApi.post(global.ElosApi.endpoints.comunicacao.mensagens(idContratacao), { texto });
+                        respostaMsg = await global.ElosApi.post(global.ElosApi.endpoints.comunicacao.mensagens(idContratacao), { texto });
                     }
                 }
-                anexarMensagem(mensagens, 'chat-message chat-message-sent', 'chat-bubble', 'chat-time', texto || file.name);
+
+                const placeholder = mensagens.querySelector('.chat-date-separator');
+                if (placeholder && placeholder.textContent.includes('Nenhuma mensagem')) {
+                    placeholder.remove();
+                }
+
+                renderizarMensagemChatPrestador(
+                    mensagens,
+                    respostaMsg || { idRemetente: idUsuarioLogado, texto: texto || file.name, dataHora: new Date().toISOString() },
+                    idUsuarioLogado,
+                    nomeCliente
+                );
+                mensagens.scrollTop = mensagens.scrollHeight;
+
                 campo.value = '';
                 campo.placeholder = 'Digite sua mensagem...';
                 if (arquivo) arquivo.value = '';
@@ -1501,7 +1633,6 @@
             });
         }
     }
-
     // ---------- 8. Portfólio (/portfolio/meu e /portfolio/meu/fotos) ----------
     function validarImagem(input, alvoAviso, elementoNome) {
         const arquivo = input.files && input.files[0];
@@ -1956,7 +2087,7 @@
         await carregarPortfolio();
     }
 
-// ---------- 9. Detalhes da contratação (prestador) ----------
+    // ---------- 9. Detalhes da contratação (prestador) ----------
     async function configurarDetalhesContratacaoPrestador() {
         const gerenciar = document.querySelector('.dcp-manage');
         if (!gerenciar) return;
