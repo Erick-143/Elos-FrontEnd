@@ -199,10 +199,12 @@
 
     const ALIAS_STATUS_CONTRATACAO = Object.freeze({
         PENDENTE: 'PENDENTE',
+        NEGOCIANDO: 'PENDENTE',
         PROPOSTA: 'PENDENTE',
         PROPOSTA_ENVIADA: 'PENDENTE',
         AGUARDANDO: 'PENDENTE',
         AGUARDANDO_ACEITE: 'PENDENTE',
+        AGUARDANDO_PAGAMENTO: 'EM_ANDAMENTO',
         EM_ANDAMENTO: 'EM_ANDAMENTO',
         ANDAMENTO: 'EM_ANDAMENTO',
         ACEITA: 'EM_ANDAMENTO',
@@ -424,6 +426,18 @@
         }
 
         const cards = Array.from(listaContainer.querySelectorAll('.contratacao-card'));
+
+        const summaryValues = document.querySelectorAll('.contratacoes-summary-value');
+        if (summaryValues.length >= 4) {
+            const pendentes = cards.filter((c) => c.classList.contains('contratacao-card-pending')).length;
+            const emAndamento = cards.filter((c) => c.classList.contains('contratacao-card-progress')).length;
+            const concluidas = cards.filter((c) => c.classList.contains('contratacao-card-done')).length;
+            summaryValues[0].textContent = String(cards.length);
+            summaryValues[1].textContent = String(pendentes);
+            summaryValues[2].textContent = String(emAndamento);
+            summaryValues[3].textContent = String(concluidas);
+        }
+
         if (botoes.length === 0 || cards.length === 0) return;
 
         let estadoVazio = listaContainer.parentElement
