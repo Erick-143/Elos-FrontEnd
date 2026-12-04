@@ -137,7 +137,6 @@
             }
 
             // PropostaRequest(idServico, valor, dataInicio, validade, descricao)
-            // localAtendimento não existe no DTO e não é enviado (pendência de backend)
             const payload = {
                 idServico,
                 valor: Number.isFinite(valor) && valor > 0 ? valor : null,
@@ -309,7 +308,7 @@
     function criarCardContratacaoApi(c) {
         const dados = c && typeof c === 'object' ? c : {};
         const infoStatus = mapearStatusContratacao(dados.status);
-        const idSeguro = obterIdPositivoContratacao(dados.id);
+        const idSeguro = obterIdPositivoContratacao(dados.idContratacao ?? dados.id);
         const idServicoSeguro = obterIdPositivoContratacao(dados.idServico);
         const idPrestadorSeguro = obterIdPositivoContratacao(dados.idPrestador);
 
@@ -502,18 +501,102 @@
         if (manageArea) {
             if (global.ElosApi && idContratacao && global.ElosAuth && global.ElosAuth.estaAutenticado()) {
                 try {
-                    const detalhe = await global.ElosApi.get(
-                        global.ElosApi.endpoints.negociacao.contratacaoPorId(idContratacao)
-                    );
+                    const [detalhe, respServicos] = await Promise.all([
+                        global.ElosApi.get(global.ElosApi.endpoints.negociacao.contratacaoPorId(idContratacao)),
+                        global.ElosApi.get(global.ElosApi.endpoints.catalogo.servicos).catch(() => [])
+                    ]);
+
                     if (detalhe) {
+                        const mapaServicos = new Map();
+                        const listaServicos = Array.isArray(respServicos) ? respServicos : (respServicos && Array.isArray(respServicos.content) ? respServicos.content : []);
+                        listaServicos.forEach((s) => {
+                            if (s && s.id != null) {
+                                mapaServicos.set(Number(s.id), s.nome || s.titulo || (s.tipoServico && s.tipoServico.nome) || s.descricao || `Serviço #${s.id}`);
+                            }
+                        });
+
+                        const codigoFormatado = `#CT-${String(idContratacao).padStart(4, '0')}`;
+                        const nomeServico = mapaServicos.get(Number(detalhe.idServico)) || `Serviço #${detalhe.idServico || idContratacao}`;
+                        const nomePrestador = `Prestador #${detalhe.idPrestador ?? '-'}`;
+                        const valorNum = Number(detalhe.valor);
+                        const precoFmt = Number.isFinite(valorNum)
+                            ? valorNum.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+                            : 'R$ 0,00';
+                        const metadeFmt = Number.isFinite(valorNum)
+                            ? (valorNum / 2).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+                            : 'R$ 0,00';
+
+                        const formatarDataCliente = (iso) => {
+                            if (!iso) return 'A definir';
+                            const p = String(iso).slice(0, 10).split('-');
+                            return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : String(iso);
+                        };
+
+                        const inicioFmt = formatarDataCliente(detalhe.dataInicio);
+                        const entregaFmt = formatarDataCliente(detalhe.dataFinalizacaoPrevista || detalhe.dataFinalizacao);
+                        const statusInfo = mapearStatusContratacao(detalhe.status);
+
+                        const idEl = document.querySelector('.detalhes-id');
+                        if (idEl) idEl.textContent = `Contratação ${codigoFormatado}`;
+
+                        const cardMain = document.querySelector('.detalhes-card-main');
+                        if (cardMain && statusInfo.cardClass) {
+                            cardMain.classList.remove('contratacao-card-pending', 'contratacao-card-progress', 'contratacao-card-done', 'contratacao-card-cancelled');
+                            cardMain.classList.add(statusInfo.cardClass);
+                        }
+
+                        const servicoEl = document.querySelector('.detalhes-service');
+                        if (servicoEl) servicoEl.textContent = nomeServico;
+
+                        const statusEl = document.querySelector('.contratacao-top .contratacao-status');
+                        if (statusEl) {
+                            statusEl.className = `contratacao-status ${statusInfo.badgeClass}`;
+                            statusEl.textContent = statusInfo.label;
+                        }
+
+                        const prestadorLinha = document.querySelector('.contratacao-provider strong');
+                        if (prestadorLinha) prestadorLinha.textContent = nomePrestador;
+
+                        const precoEl = document.querySelector('.contratacao-price');
+                        if (precoEl) precoEl.textContent = precoFmt;
+
+                        const infoItems = document.querySelectorAll('.detalhes-info-grid .contratacao-info-item dd');
+                        if (infoItems[1]) infoItems[1].textContent = inicioFmt;
+                        if (infoItems[2]) infoItems[2].textContent = entregaFmt;
+
                         const descEls = document.querySelectorAll('.detalhes-text');
-                        if (descEls.length && detalhe.descricao) {
-                            descEls[0].textContent = detalhe.descricao;
-                            // Remove parágrafos ilustrativos restantes do mesmo bloco
+                        if (descEls.length) {
+                            descEls[0].textContent = detalhe.descricao || 'Sem descrição adicional.';
                             Array.from(descEls).slice(1).forEach((el) => {
                                 if (el.parentElement === descEls[0].parentElement) el.remove();
                             });
                         }
+
+                        const avatarEl = document.querySelector('.detalhes-avatar');
+                        if (avatarEl) avatarEl.textContent = `P${detalhe.idPrestador ?? ''}`;
+                        const providerNameEl = document.querySelector('.detalhes-provider-name');
+                        if (providerNameEl) providerNameEl.textContent = nomePrestador;
+                        const providerMetaEl = document.querySelector('.detalhes-provider-meta');
+                        if (providerMetaEl) providerMetaEl.textContent = 'Profissional • Plataforma Elos';
+
+                        const financeRows = document.querySelectorAll('.detalhes-finance-row dd');
+                        if (financeRows[0]) financeRows[0].textContent = metadeFmt;
+                        if (financeRows[1]) financeRows[1].textContent = metadeFmt;
+                        if (financeRows[2]) financeRows[2].textContent = precoFmt;
+
+                        const perfilLink = document.querySelector('a[href*="perfil-prestador.html"]');
+                        if (perfilLink && detalhe.idPrestador != null) {
+                            perfilLink.href = `./perfil-prestador.html?id=${encodeURIComponent(String(detalhe.idPrestador))}`;
+                        }
+
+                        const chatLink = document.querySelector('a[href*="chat.html"]');
+                        if (chatLink) chatLink.href = `./chat.html?id=${encodeURIComponent(String(idContratacao))}`;
+
+                        const pagLink = document.querySelector('a[href*="pagamento.html"]');
+                        if (pagLink) pagLink.href = `./pagamento.html?id=${encodeURIComponent(String(idContratacao))}`;
+
+                        const suporteLink = document.querySelector('.detalhes-support-link');
+                        if (suporteLink) suporteLink.href = `./suporte-usuario.html?contratacao=${encodeURIComponent(String(idContratacao))}`;
                     }
                 } catch (_err) {
                     // Mantém dados ilustrativos
@@ -563,17 +646,107 @@
 
             if (global.ElosApi && idContratacao && global.ElosAuth && global.ElosAuth.estaAutenticado()) {
                 try {
-                    const pagInfo = await global.ElosApi.get(
-                        global.ElosApi.endpoints.financeiro.consultarContratacao(idContratacao)
-                    );
-                    if (pagInfo && Array.isArray(pagInfo.etapas)) {
-                        const etapa1 = pagInfo.etapas.find((e) => e.numero === 1);
-                        if (etapa1 && etapa1.status === 'LIBERADO') {
-                            etapaPendente = 'etapa-final';
+                    const [detalhe, respServicos, pagInfo] = await Promise.all([
+                        global.ElosApi.get(global.ElosApi.endpoints.negociacao.contratacaoPorId(idContratacao)).catch(() => null),
+                        global.ElosApi.get(global.ElosApi.endpoints.catalogo.servicos).catch(() => []),
+                        global.ElosApi.get(global.ElosApi.endpoints.financeiro.consultarContratacao(idContratacao)).catch(() => null)
+                    ]);
+
+                    if (detalhe) {
+                        const mapaServicos = new Map();
+                        const listaServicos = Array.isArray(respServicos) ? respServicos : (respServicos && Array.isArray(respServicos.content) ? respServicos.content : []);
+                        listaServicos.forEach((s) => {
+                            if (s && s.id != null) {
+                                mapaServicos.set(Number(s.id), s.nome || s.titulo || (s.tipoServico && s.tipoServico.nome) || s.descricao || `Serviço #${s.id}`);
+                            }
+                        });
+
+                        const codigoFormatado = `#CT-${String(idContratacao).padStart(4, '0')}`;
+                        const nomeServico = mapaServicos.get(Number(detalhe.idServico)) || `Serviço #${detalhe.idServico || idContratacao}`;
+                        const nomePrestador = `Prestador #${detalhe.idPrestador ?? '-'}`;
+                        const valorNum = Number(detalhe.valor);
+                        const totalFmt = Number.isFinite(valorNum) ? formatarMoeda(valorNum) : 'R$ 0,00';
+                        const metadeNum = Number.isFinite(valorNum) ? valorNum / 2 : 0;
+                        const metadeFmt = formatarMoeda(metadeNum);
+                        const statusInfo = mapearStatusContratacao(detalhe.status);
+
+                        let etapa1Paga = false;
+                        let etapa2Paga = false;
+                        if (pagInfo && Array.isArray(pagInfo.etapas)) {
+                            const e1 = pagInfo.etapas.find((e) => e.numero === 1);
+                            const e2 = pagInfo.etapas.find((e) => e.numero === 2);
+                            etapa1Paga = Boolean(e1 && (e1.status === 'PAGO' || e1.status === 'LIBERADO' || e1.status === 'RETIDO'));
+                            etapa2Paga = Boolean(e2 && (e2.status === 'PAGO' || e2.status === 'LIBERADO' || e2.status === 'RETIDO'));
+                        }
+                        etapaPendente = etapa1Paga ? 'etapa-final' : 'etapa-inicial';
+
+                        const backLink = document.querySelector('.pagamento-back');
+                        if (backLink) backLink.href = `./detalhes-contratacao.html?id=${encodeURIComponent(String(idContratacao))}`;
+
+                        const idEl = document.querySelector('.pagamento-id');
+                        if (idEl) idEl.textContent = `Contratação ${codigoFormatado}`;
+
+                        const servicoEl = document.querySelector('.pagamento-service');
+                        if (servicoEl) servicoEl.textContent = nomeServico;
+
+                        const statusEl = document.querySelector('.pagamento-card-main .contratacao-status');
+                        if (statusEl) {
+                            statusEl.className = `contratacao-status ${statusInfo.badgeClass}`;
+                            statusEl.textContent = statusInfo.label;
+                        }
+
+                        const prestadorEl = document.querySelector('.pagamento-card-main .contratacao-provider strong');
+                        if (prestadorEl) prestadorEl.textContent = nomePrestador;
+
+                        const totalEl = document.querySelector('.pagamento-total-value');
+                        if (totalEl) totalEl.textContent = totalFmt;
+
+                        const pct = etapa2Paga ? 100 : (etapa1Paga ? 50 : 0);
+                        const pagoFmt = etapa2Paga ? totalFmt : (etapa1Paga ? metadeFmt : 'R$ 0,00');
+
+                        const progHeader = document.querySelector('.pagamento-progress-header strong');
+                        if (progHeader) progHeader.textContent = `${pct}% concluído (${pagoFmt} de ${totalFmt})`;
+
+                        const progBar = document.querySelector('.pagamento-progress-bar');
+                        if (progBar) progBar.setAttribute('aria-valuenow', String(pct));
+                        const progFill = document.querySelector('.pagamento-progress-fill');
+                        if (progFill) progFill.style.width = `${pct}%`;
+
+                        const stages = document.querySelectorAll('.pagamento-stage');
+                        if (stages[0]) {
+                            stages[0].className = `pagamento-stage ${etapa1Paga ? 'pagamento-stage-done' : 'pagamento-stage-pending'}`;
+                            const v1 = stages[0].querySelector('.pagamento-stage-value');
+                            const s1 = stages[0].querySelector('.contratacao-status');
+                            if (v1) v1.textContent = metadeFmt;
+                            if (s1) {
+                                s1.className = `contratacao-status ${etapa1Paga ? 'contratacao-status-done' : 'contratacao-status-pending'}`;
+                                s1.textContent = etapa1Paga ? 'Pago' : 'Pendente';
+                            }
+                        }
+                        if (stages[1]) {
+                            stages[1].className = `pagamento-stage ${etapa2Paga ? 'pagamento-stage-done' : 'pagamento-stage-pending'}`;
+                            const v2 = stages[1].querySelector('.pagamento-stage-value');
+                            const s2 = stages[1].querySelector('.contratacao-status');
+                            if (v2) v2.textContent = metadeFmt;
+                            if (s2) {
+                                s2.className = `contratacao-status ${etapa2Paga ? 'contratacao-status-done' : 'contratacao-status-pending'}`;
+                                s2.textContent = etapa2Paga ? 'Pago' : 'Pendente';
+                            }
+                        }
+
+                        const summaryRows = document.querySelectorAll('.pagamento-summary-row dd');
+                        if (summaryRows[0]) summaryRows[0].textContent = etapa2Paga ? 'Concluído' : (etapa1Paga ? 'Pagamento final' : 'Pagamento inicial');
+                        if (summaryRows[1]) summaryRows[1].textContent = pagoFmt;
+                        if (summaryRows[2]) summaryRows[2].textContent = etapa2Paga ? 'R$ 0,00' : metadeFmt;
+
+                        const submitBtn = pagForm.querySelector('.pagamento-submit');
+                        if (submitBtn && etapa2Paga) {
+                            submitBtn.disabled = true;
+                            submitBtn.textContent = 'Pagamento concluído';
                         }
                     }
                 } catch (_err) {
-                    // Se ainda não existir registro de pagamento, mantém etapa-inicial
+                    // Mantém dados ilustrativos
                 }
             }
 
@@ -599,6 +772,7 @@
                 try {
                     await global.ElosApi.post(rotaPagamento, payload);
                     aviso(pagForm, `Pagamento via ${formaPagamento} confirmado com sucesso!`, 'sucesso');
+                    setTimeout(() => window.location.reload(), 1200);
                 } catch (err) {
                     aviso(pagForm, (err && err.message) || 'Erro ao processar pagamento.', 'erro');
                 } finally {
@@ -1017,4 +1191,4 @@
         configurarSuporteUsuario();
         configurarDocumentosCliente();
     });
-})(window);
+})(window); 
