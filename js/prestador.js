@@ -1031,8 +1031,146 @@
         }
     }
 
-    // ---------- 3. Contratações do prestador ----------
-    function configurarContratacoesPrestador() {
+    // ---------- 3. Contratações do prestador (/contratacoes) ----------
+    async function configurarContratacoesPrestador() {
+        const listaEl = document.querySelector('.cp-list');
+        if (!listaEl) return;
+
+        function escaparHtmlCp(texto) {
+            return String(texto == null ? '' : texto)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatarDataCp(iso) {
+            if (!iso) return 'A definir';
+            const partes = String(iso).slice(0, 10).split('-');
+            if (partes.length === 3) return `${partes[2]}/${partes[1]}/${partes[0]}`;
+            return String(iso);
+        }
+
+        function formatarMoedaCp(valor) {
+            const num = Number(valor);
+            if (!Number.isFinite(num)) return 'R$ 0,00';
+            return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        const usuario = global.ElosAuth && typeof global.ElosAuth.getUsuario === 'function'
+            ? global.ElosAuth.getUsuario()
+            : null;
+        const idsPermitidos = new Set();
+        if (usuario && ehIdPositivo(usuario.id)) idsPermitidos.add(Number(usuario.id));
+        if (usuario && ehIdPositivo(usuario.idPrestador)) idsPermitidos.add(Number(usuario.idPrestador));
+
+        if (global.ElosApi && typeof global.ElosApi.get === 'function') {
+            try {
+                const [respContratacoes, respServicos] = await Promise.all([
+                    global.ElosApi.get(global.ElosApi.endpoints.negociacao.contratacoes),
+                    global.ElosApi.get(global.ElosApi.endpoints.catalogo.servicos).catch(() => [])
+                ]);
+
+                const mapaServicos = new Map();
+                const listaServicos = Array.isArray(respServicos) ? respServicos : (respServicos && Array.isArray(respServicos.content) ? respServicos.content : []);
+                listaServicos.forEach((s) => {
+                    if (s && s.id != null) {
+                        mapaServicos.set(Number(s.id), s.nome || s.titulo || (s.tipoServico && s.tipoServico.nome) || s.descricao || `Serviço #${s.id}`);
+                    }
+                });
+
+                const arrContratacoes = Array.isArray(respContratacoes) ? respContratacoes : (respContratacoes && Array.isArray(respContratacoes.content) ? respContratacoes.content : []);
+                const minhasContratacoes = arrContratacoes.filter((item) => {
+                    if (!item) return false;
+                    const idPrest = Number(item.idPrestador);
+                    return idsPermitidos.size === 0 || !Number.isFinite(idPrest) || idsPermitidos.has(idPrest);
+                });
+
+                if (minhasContratacoes.length === 0) {
+                    listaEl.innerHTML = '<li class="cp-card" style="text-align:center; padding:24px;">Nenhuma contratação registrada até o momento.</li>';
+                } else {
+                    listaEl.innerHTML = minhasContratacoes.map((item) => {
+                        const idContratacao = Number(item.idContratacao ?? item.id);
+                        const statusRaw = String(item.status || 'NEGOCIANDO').toUpperCase();
+
+                        let cardClass = 'cp-card-pending';
+                        let statusClass = 'cp-status-pending';
+                        let statusLabel = 'Pendente';
+
+                        if (statusRaw === 'AGUARDANDO_PAGAMENTO') {
+                            cardClass = 'cp-card-progress';
+                            statusClass = 'cp-status-progress';
+                            statusLabel = 'Aguardando pagamento';
+                        } else if (statusRaw === 'EM_EXECUCAO' || statusRaw.includes('ANDAMENTO')) {
+                            cardClass = 'cp-card-progress';
+                            statusClass = 'cp-status-progress';
+                            statusLabel = 'Em andamento';
+                        } else if (statusRaw === 'CONCLUIDA' || statusRaw.includes('CONCLU')) {
+                            cardClass = 'cp-card-done';
+                            statusClass = 'cp-status-done';
+                            statusLabel = 'Concluída';
+                        } else if (statusRaw === 'CANCELADA' || statusRaw.includes('CANCEL') || statusRaw.includes('RECUS')) {
+                            cardClass = 'cp-card-cancelled';
+                            statusClass = 'cp-status-cancelled';
+                            statusLabel = 'Cancelada';
+                        }
+
+                        const idServico = Number(item.idServico);
+                        const nomeServico = mapaServicos.get(idServico) || `Serviço #${idServico || idContratacao}`;
+                        const nomeCliente = `Cliente #${item.idCliente ?? '-'}`;
+                        const precoFmt = formatarMoedaCp(item.valor);
+                        const inicioFmt = formatarDataCp(item.dataInicio);
+                        const entregaFmt = formatarDataCp(item.dataFinalizacaoPrevista || item.dataFinalizacao);
+
+                        return `<li class="cp-card ${cardClass}" data-id="${idContratacao}">
+                            <div class="cp-card-main">
+                                <div class="cp-card-top">
+                                    <h2 class="cp-service">${escaparHtmlCp(nomeServico)}</h2>
+                                    <span class="cp-status ${statusClass}">${statusLabel}</span>
+                                </div>
+                                <p class="cp-client">Cliente: <strong>${escaparHtmlCp(nomeCliente)}</strong></p>
+                                <p class="cp-id">Contratação #CT-${String(idContratacao).padStart(4, '0')}</p>
+                            </div>
+
+                            <dl class="cp-info">
+                                <div class="cp-info-item">
+                                    <dt>Valor</dt>
+                                    <dd class="cp-price">${escaparHtmlCp(precoFmt)}</dd>
+                                </div>
+                                <div class="cp-info-item">
+                                    <dt>Início</dt>
+                                    <dd>${escaparHtmlCp(inicioFmt)}</dd>
+                                </div>
+                                <div class="cp-info-item">
+                                    <dt>Previsão de entrega</dt>
+                                    <dd>${escaparHtmlCp(entregaFmt)}</dd>
+                                </div>
+                            </dl>
+
+                            <div class="cp-actions">
+                                <a href="./detalhes-contratacao-prestador.html?id=${encodeURIComponent(String(idContratacao))}" class="btn btn-primary">Ver detalhes</a>
+                            </div>
+                        </li>`;
+                    }).join('');
+                }
+            } catch (err) {
+                listaEl.innerHTML = `<li class="cp-card" style="text-align:center; padding:24px;">Não foi possível carregar as contratações (${escaparHtmlCp((err && err.message) || 'erro de rede')}).</li>`;
+            }
+        }
+
+        // Atualiza os 4 indicadores superiores (Total, Pendentes, Em andamento, Concluídas)
+        const kpiValues = document.querySelectorAll('.cp-kpi-value');
+        if (kpiValues.length >= 4) {
+            const total = document.querySelectorAll('.cp-card[data-id]').length;
+            const pendentes = document.querySelectorAll('.cp-card-pending').length;
+            const emAndamento = document.querySelectorAll('.cp-card-progress').length;
+            const concluidas = document.querySelectorAll('.cp-card-done').length;
+            kpiValues[0].textContent = String(total);
+            kpiValues[1].textContent = String(pendentes);
+            kpiValues[2].textContent = String(emAndamento);
+            kpiValues[3].textContent = String(concluidas);
+        }
+
         configurarListaFiltravel({
             filtros: '.cp-filter',
             classeAtiva: 'cp-filter-active',
@@ -1818,38 +1956,143 @@
         await carregarPortfolio();
     }
 
-    // ---------- 9. Detalhes da contratação (prestador) ----------
-    function configurarDetalhesContratacaoPrestador() {
+// ---------- 9. Detalhes da contratação (prestador) ----------
+    async function configurarDetalhesContratacaoPrestador() {
         const gerenciar = document.querySelector('.dcp-manage');
         if (!gerenciar) return;
 
-        const idContratacao = extrairIdNumerico(parametroUrl('id'), 42);
+        const idContratacao = extrairIdNumerico(parametroUrl('id'), null);
+
+        function formatarDataDcp(iso) {
+            if (!iso) return 'A definir';
+            const partes = String(iso).slice(0, 10).split('-');
+            if (partes.length === 3) return `${partes[2]}/${partes[1]}/${partes[0]}`;
+            return String(iso);
+        }
+
+        function formatarMoedaDcp(valor) {
+            const num = Number(valor);
+            if (!Number.isFinite(num)) return 'R$ 0,00';
+            return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        if (global.ElosApi && typeof global.ElosApi.get === 'function' && idContratacao) {
+            try {
+                const [detalhe, respServicos] = await Promise.all([
+                    global.ElosApi.get(global.ElosApi.endpoints.negociacao.contratacaoPorId(idContratacao)),
+                    global.ElosApi.get(global.ElosApi.endpoints.catalogo.servicos).catch(() => [])
+                ]);
+
+                if (detalhe) {
+                    const mapaServicos = new Map();
+                    const listaServicos = Array.isArray(respServicos) ? respServicos : (respServicos && Array.isArray(respServicos.content) ? respServicos.content : []);
+                    listaServicos.forEach((s) => {
+                        if (s && s.id != null) {
+                            mapaServicos.set(Number(s.id), s.nome || s.titulo || (s.tipoServico && s.tipoServico.nome) || s.descricao || `Serviço #${s.id}`);
+                        }
+                    });
+
+                    const codigoFormatado = `#CT-${String(idContratacao).padStart(4, '0')}`;
+                    const nomeServico = mapaServicos.get(Number(detalhe.idServico)) || `Serviço #${detalhe.idServico || idContratacao}`;
+                    const nomeCliente = `Cliente #${detalhe.idCliente ?? '-'}`;
+                    const precoFmt = formatarMoedaDcp(detalhe.valor);
+                    const inicioFmt = formatarDataDcp(detalhe.dataInicio);
+                    const entregaFmt = formatarDataDcp(detalhe.dataFinalizacaoPrevista || detalhe.dataFinalizacao);
+                    const statusRaw = String(detalhe.status || 'NEGOCIANDO').toUpperCase();
+
+                    let statusClass = 'prestador-status prestador-status-pending';
+                    let statusLabel = 'Pendente';
+                    if (statusRaw === 'AGUARDANDO_PAGAMENTO') {
+                        statusClass = 'prestador-status prestador-status-progress';
+                        statusLabel = 'Aguardando pagamento';
+                    } else if (statusRaw === 'EM_EXECUCAO' || statusRaw.includes('ANDAMENTO')) {
+                        statusClass = 'prestador-status prestador-status-progress';
+                        statusLabel = 'Em andamento';
+                    } else if (statusRaw === 'CONCLUIDA' || statusRaw.includes('CONCLU')) {
+                        statusClass = 'prestador-status prestador-status-done';
+                        statusLabel = 'Concluída';
+                    } else if (statusRaw === 'CANCELADA' || statusRaw.includes('CANCEL') || statusRaw.includes('RECUS')) {
+                        statusClass = 'prestador-status prestador-status-cancelled';
+                        statusLabel = 'Cancelada';
+                    }
+
+                    const idEl = document.querySelector('.dcp-id');
+                    if (idEl) idEl.textContent = `Contratação ${codigoFormatado}`;
+
+                    const servicoEl = document.querySelector('.dcp-service');
+                    if (servicoEl) servicoEl.textContent = nomeServico;
+
+                    const statusEl = document.querySelector('.dcp-top .prestador-status');
+                    if (statusEl) {
+                        statusEl.className = statusClass;
+                        statusEl.textContent = statusLabel;
+                    }
+
+                    const clienteLinhaEl = document.querySelector('.dcp-client-line strong');
+                    if (clienteLinhaEl) clienteLinhaEl.textContent = nomeCliente;
+
+                    const precoEl = document.querySelector('.dcp-price');
+                    if (precoEl) precoEl.textContent = precoFmt;
+
+                    const infoItems = document.querySelectorAll('.dcp-info-grid .dcp-info-item dd');
+                    if (infoItems[1]) infoItems[1].textContent = inicioFmt;
+                    if (infoItems[2]) infoItems[2].textContent = entregaFmt;
+
+                    const textosDesc = document.querySelectorAll('.dcp-text');
+                    if (textosDesc[0]) textosDesc[0].textContent = detalhe.descricao || 'Sem descrição adicional informada pelo cliente.';
+                    if (textosDesc[1]) textosDesc[1].remove();
+
+                    const avatarEl = document.querySelector('.dcp-avatar');
+                    if (avatarEl) avatarEl.textContent = `C${detalhe.idCliente ?? ''}`;
+                    const clientNameEl = document.querySelector('.dcp-client-name');
+                    if (clientNameEl) clientNameEl.textContent = nomeCliente;
+                    const clientMetaEl = document.querySelector('.dcp-client-meta');
+                    if (clientMetaEl) clientMetaEl.textContent = 'Contratante • Plataforma Elos';
+
+                    const financeRows = document.querySelectorAll('.dcp-finance-row dd');
+                    if (financeRows[0]) financeRows[0].textContent = statusLabel;
+                    if (financeRows[1]) financeRows[1].textContent = precoFmt;
+
+                    const chatLink = document.querySelector('a[href*="chat-prestador.html"]');
+                    if (chatLink) chatLink.href = `./chat-prestador.html?id=${encodeURIComponent(String(idContratacao))}`;
+
+                    const saldoLink = document.querySelector('a[href*="saldo.html"]');
+                    if (saldoLink) saldoLink.href = `./saldo.html?id=${encodeURIComponent(String(idContratacao))}#detalhes-financeiros`;
+
+                    const suporteLink = document.querySelector('.dcp-support-link');
+                    if (suporteLink) suporteLink.href = `./suporte-prestador.html?contratacao=${encodeURIComponent(String(idContratacao))}#form-chamado`;
+                }
+            } catch (err) {
+                aviso(gerenciar, (err && err.message) || 'Não foi possível carregar os detalhes da contratação.', 'erro');
+            }
+        }
 
         gerenciar.querySelectorAll('button').forEach((botao) => {
             botao.addEventListener('click', async () => {
-                const cancelar = botao.classList.contains('dcp-danger-button');
-                const pergunta = cancelar
-                    ? 'Deseja solicitar o cancelamento desta contratação?'
-                    : 'Deseja marcar este serviço como concluído?';
-                if (!global.confirm(pergunta)) return;
+                if (!idContratacao) return;
+                const acao = botao.textContent.trim();
+                const isCancelar = acao.toLowerCase().includes('cancelar');
+                if (!global.confirm('Confirma a ação "' + acao + '" nesta contratação?')) return;
 
                 botao.disabled = true;
                 try {
-                    const rota = cancelar
+                    const rota = isCancelar
                         ? global.ElosApi.endpoints.negociacao.cancelar(idContratacao)
                         : global.ElosApi.endpoints.negociacao.concluir(idContratacao);
 
                     await global.ElosApi.post(rota);
-                    aviso(
-                        gerenciar,
-                        cancelar
-                            ? 'Contratação cancelada com sucesso!'
-                            : 'Serviço marcado como concluído com sucesso!',
-                        'sucesso'
-                    );
+
+                    const status = document.querySelector('.dcp-top .prestador-status');
+                    if (status) {
+                        status.className = isCancelar
+                            ? 'prestador-status prestador-status-cancelled'
+                            : 'prestador-status prestador-status-done';
+                        status.textContent = isCancelar ? 'Cancelada' : 'Concluída';
+                    }
+                    gerenciar.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+                    aviso(gerenciar, 'Contratação atualizada com sucesso.', 'sucesso');
                 } catch (err) {
-                    aviso(gerenciar, (err && err.message) || 'Erro ao atualizar contratação.', 'erro');
-                } finally {
+                    aviso(gerenciar, (err && err.message) || 'Não foi possível atualizar a contratação.', 'erro');
                     botao.disabled = false;
                 }
             });
