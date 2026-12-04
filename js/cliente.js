@@ -136,7 +136,6 @@
                 return;
             }
 
-            // PropostaRequest(idServico, valor, dataInicio, validade, descricao)
             const payload = {
                 idServico,
                 valor: Number.isFinite(valor) && valor > 0 ? valor : null,
@@ -409,7 +408,6 @@
         const listaContainer = document.querySelector('.contratacoes-list');
         if (!listaContainer) return;
 
-        // Tenta carregar contratações reais do negociacao-service
         if (global.ElosApi && global.ElosAuth && global.ElosAuth.estaAutenticado()) {
             try {
                 const contratacoes = await global.ElosApi.get(global.ElosApi.endpoints.negociacao.contratacoes);
@@ -420,7 +418,7 @@
                     contratacoes.forEach((c) => listaContainer.appendChild(criarCardContratacaoApi(c)));
                 }
             } catch (_err) {
-                // Mantém cards ilustrativos do HTML caso API esteja indisponível ou lista vazia
+                // Mantém cards ilustrativos caso API esteja indisponível
             }
         }
 
@@ -758,7 +756,6 @@
                 const valorRadio = radioMetodo ? radioMetodo.value.toUpperCase() : 'PIX';
                 const formaPagamento = valorRadio.includes('CARTAO') || valorRadio.includes('CARD') ? 'CARTAO' : 'PIX';
 
-                // CobrancaRequest(formaPagamento: PIX|CARTAO, tokenPagamento)
                 const payload = {
                     formaPagamento,
                     tokenPagamento: `tok_elos_${Date.now()}`
@@ -818,7 +815,6 @@
             const nota = Number((notaRadio && notaRadio.value) || (notaSelect && notaSelect.value) || 5);
             const comentario = textarea ? textarea.value.trim() : '';
 
-            // AvaliacaoRequest(idContratacao, nota, comentario)
             const payload = {
                 idContratacao,
                 nota,
@@ -873,19 +869,68 @@
         const usuario = global.ElosAuth ? global.ElosAuth.getUsuario() : null;
         const idUsuarioLogado = usuario ? usuario.id : null;
 
-        // Carrega histórico real de mensagens
         if (global.ElosApi && idContratacao && global.ElosAuth && global.ElosAuth.estaAutenticado()) {
+            try {
+                const [detalhe, respServicos] = await Promise.all([
+                    global.ElosApi.get(global.ElosApi.endpoints.negociacao.contratacaoPorId(idContratacao)).catch(() => null),
+                    global.ElosApi.get(global.ElosApi.endpoints.catalogo.servicos).catch(() => [])
+                ]);
+
+                if (detalhe) {
+                    const mapaServicos = new Map();
+                    const listaServicos = Array.isArray(respServicos) ? respServicos : (respServicos && Array.isArray(respServicos.content) ? respServicos.content : []);
+                    listaServicos.forEach((s) => {
+                        if (s && s.id != null) {
+                            mapaServicos.set(Number(s.id), s.nome || s.titulo || (s.tipoServico && s.tipoServico.nome) || s.descricao || `Serviço #${s.id}`);
+                        }
+                    });
+
+                    const codigoFormatado = `#CT-${String(idContratacao).padStart(4, '0')}`;
+                    const nomeServico = mapaServicos.get(Number(detalhe.idServico)) || `Serviço #${detalhe.idServico || idContratacao}`;
+                    const nomePrestador = `Prestador #${detalhe.idPrestador ?? '-'}`;
+                    const statusInfo = mapearStatusContratacao(detalhe.status);
+
+                    const backLink = document.querySelector('.chat-back');
+                    if (backLink) backLink.href = `./detalhes-contratacao.html?id=${encodeURIComponent(String(idContratacao))}`;
+
+                    const avatarEl = document.querySelector('.chat-avatar');
+                    if (avatarEl) avatarEl.textContent = `P${detalhe.idPrestador ?? ''}`;
+                    const provNameEl = document.querySelector('.chat-provider-name');
+                    if (provNameEl) provNameEl.textContent = nomePrestador;
+                    const provRoleEl = document.querySelector('.chat-provider-role');
+                    if (provRoleEl) provRoleEl.textContent = 'Profissional • Plataforma Elos';
+
+                    const servEl = document.querySelector('.chat-contract-service');
+                    if (servEl) servEl.textContent = nomeServico;
+                    const idEl = document.querySelector('.chat-contract-id');
+                    if (idEl) idEl.textContent = `Contratação ${codigoFormatado}`;
+
+                    const statusEl = document.querySelector('.chat-contract .contratacao-status');
+                    if (statusEl) {
+                        statusEl.className = `contratacao-status ${statusInfo.badgeClass}`;
+                        statusEl.textContent = statusInfo.label;
+                    }
+                }
+            } catch (_err) {
+                // Ignora falha de cabeçalho
+            }
+
             try {
                 const historico = await global.ElosApi.get(
                     global.ElosApi.endpoints.comunicacao.mensagens(idContratacao)
                 );
+                lista.innerHTML = '';
                 if (Array.isArray(historico) && historico.length > 0) {
-                    lista.innerHTML = '';
                     historico.forEach((m) => renderizarMensagemChat(lista, m, idUsuarioLogado));
                     lista.scrollTop = lista.scrollHeight;
+                } else {
+                    const vazio = document.createElement('p');
+                    vazio.className = 'chat-date-separator';
+                    vazio.textContent = 'Nenhuma mensagem enviada ainda. Inicie a conversa abaixo.';
+                    lista.appendChild(vazio);
                 }
             } catch (_err) {
-                // Mantém mensagens ilustrativas
+                lista.innerHTML = '<p class="chat-date-separator">Não foi possível carregar o histórico de mensagens.</p>';
             }
         }
 
@@ -914,11 +959,15 @@
                         formData
                     );
                 } else {
-                    // MensagemRequest(texto)
                     respostaMsg = await global.ElosApi.post(
                         global.ElosApi.endpoints.comunicacao.mensagens(idContratacao),
                         { texto }
                     );
+                }
+
+                const placeholder = lista.querySelector('.chat-date-separator');
+                if (placeholder && placeholder.textContent.includes('Nenhuma mensagem')) {
+                    placeholder.remove();
                 }
 
                 renderizarMensagemChat(
@@ -1037,7 +1086,6 @@
 
         let ticketAtivoId = extrairIdNumerico(params.get('protocolo'), 18);
 
-        // Carrega tickets reais do suporte-service
         if (global.ElosApi && global.ElosAuth && global.ElosAuth.estaAutenticado()) {
             try {
                 const tickets = await global.ElosApi.get(global.ElosApi.endpoints.suporte.tickets);
@@ -1058,7 +1106,6 @@
                 return;
             }
 
-            // TicketRequest(categoriaProblema, mensagem, idContratacao)
             const idContratacaoVal = selectContratacao && selectContratacao.value
                 ? extrairIdNumerico(selectContratacao.value, null)
                 : null;
@@ -1082,7 +1129,6 @@
             }
         });
 
-        // Responder no chamado aberto
         const replyForm = document.querySelector('.reply-form');
         const thread = document.querySelector('.messages-thread');
         if (replyForm && thread) {
@@ -1095,7 +1141,6 @@
                 alternarBotao(replyForm, true, 'Enviando...');
                 try {
                     if (global.ElosApi && ticketAtivoId) {
-                        // MensagemTicketRequest(mensagem)
                         await global.ElosApi.post(
                             global.ElosApi.endpoints.suporte.mensagens(ticketAtivoId),
                             { mensagem: texto }
@@ -1191,4 +1236,4 @@
         configurarSuporteUsuario();
         configurarDocumentosCliente();
     });
-})(window); 
+})(window);

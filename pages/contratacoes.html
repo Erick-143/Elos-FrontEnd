@@ -43,7 +43,7 @@
 
             <!-- Área do usuário autenticado -->
             <div class="header-actions contratacoes-user">
-                <button type="button" class="contratacoes-icon-button" aria-label="Notificações (1 nova)">
+                <button type="button" class="contratacoes-icon-button" aria-label="Notificações">
                     <img src="../assets/icons/sino.png" alt="" class="contratacoes-icon-img">
                 </button>
                 <a href="./perfil-cliente.html" class="contratacoes-profile" aria-label="Meu perfil">
@@ -73,24 +73,24 @@
                 <ul class="contratacoes-summary-list">
                     <li class="contratacoes-summary-card">
                         <span class="contratacoes-summary-label">Total de contratações</span>
-                        <strong class="contratacoes-summary-value">5</strong>
+                        <strong class="contratacoes-summary-value">0</strong>
                     </li>
                     <li class="contratacoes-summary-card contratacoes-summary-card-pending">
                         <span class="contratacoes-summary-label">Pendentes</span>
-                        <strong class="contratacoes-summary-value">1</strong>
+                        <strong class="contratacoes-summary-value">0</strong>
                     </li>
                     <li class="contratacoes-summary-card contratacoes-summary-card-progress">
                         <span class="contratacoes-summary-label">Em andamento</span>
-                        <strong class="contratacoes-summary-value">2</strong>
+                        <strong class="contratacoes-summary-value">0</strong>
                     </li>
                     <li class="contratacoes-summary-card contratacoes-summary-card-done">
                         <span class="contratacoes-summary-label">Concluídas</span>
-                        <strong class="contratacoes-summary-value">1</strong>
+                        <strong class="contratacoes-summary-value">0</strong>
                     </li>
                 </ul>
             </section>
 
-            <!-- Filtros (visual apenas) -->
+            <!-- Filtros -->
             <div class="contratacoes-filters" role="group" aria-label="Filtrar por situação">
                 <button type="button" class="contratacoes-filter contratacoes-filter-active" aria-pressed="true">Todas</button>
                 <button type="button" class="contratacoes-filter" aria-pressed="false">Pendentes</button>
@@ -99,152 +99,9 @@
                 <button type="button" class="contratacoes-filter" aria-pressed="false">Canceladas</button>
             </div>
 
-            <!-- Lista -->
+            <!-- Lista preenchida dinamicamente via js/cliente.js -->
             <section aria-label="Lista de contratações">
-                <ul class="contratacoes-list">
-
-                    <li class="contratacao-card contratacao-card-progress">
-                        <div class="contratacao-main">
-                            <div class="contratacao-top">
-                                <h2 class="contratacao-service">Instalação de quadro de força</h2>
-                                <span class="contratacao-status contratacao-status-progress">Em andamento</span>
-                            </div>
-                            <p class="contratacao-provider">Prestador: <strong>Marcos Costa</strong></p>
-                            <p class="contratacao-id">Contratação #CT-2026-0042</p>
-                        </div>
-
-                        <dl class="contratacao-info">
-                            <div class="contratacao-info-item">
-                                <dt>Valor</dt>
-                                <dd class="contratacao-price">R$ 850,00</dd>
-                            </div>
-                            <div class="contratacao-info-item">
-                                <dt>Início</dt>
-                                <dd><time datetime="2026-11-24">24/11/2026</time></dd>
-                            </div>
-                            <div class="contratacao-info-item">
-                                <dt>Previsão de entrega</dt>
-                                <dd><time datetime="2026-12-10">10/12/2026</time></dd>
-                            </div>
-                        </dl>
-
-                        <a href="./detalhes-contratacao.html?id=CT-2026-0042" class="btn btn-primary contratacao-button" aria-label="Ver detalhes da contratação CT-2026-0042">Ver detalhes</a>
-                    </li>
-
-                    <li class="contratacao-card contratacao-card-pending">
-                        <div class="contratacao-main">
-                            <div class="contratacao-top">
-                                <h2 class="contratacao-service">Criação de identidade visual</h2>
-                                <span class="contratacao-status contratacao-status-pending">Pendente</span>
-                            </div>
-                            <p class="contratacao-provider">Prestador: <strong>Juliana Silva</strong></p>
-                            <p class="contratacao-id">Contratação #CT-2026-0045</p>
-                        </div>
-
-                        <dl class="contratacao-info">
-                            <div class="contratacao-info-item">
-                                <dt>Valor</dt>
-                                <dd class="contratacao-price">R$ 500,00</dd>
-                            </div>
-                            <div class="contratacao-info-item">
-                                <dt>Início</dt>
-                                <dd><time datetime="2026-12-05">05/12/2026</time></dd>
-                            </div>
-                            <div class="contratacao-info-item">
-                                <dt>Previsão de entrega</dt>
-                                <dd><time datetime="2026-12-19">19/12/2026</time></dd>
-                            </div>
-                        </dl>
-
-                        <a href="./detalhes-contratacao.html?id=CT-2026-0045" class="btn btn-primary contratacao-button" aria-label="Ver detalhes da contratação CT-2026-0045">Ver detalhes</a>
-                    </li>
-
-                    <li class="contratacao-card contratacao-card-progress">
-                        <div class="contratacao-main">
-                            <div class="contratacao-top">
-                                <h2 class="contratacao-service">Desenvolvimento de site institucional</h2>
-                                <span class="contratacao-status contratacao-status-progress">Em andamento</span>
-                            </div>
-                            <p class="contratacao-provider">Prestador: <strong>Lucas Mendes</strong></p>
-                            <p class="contratacao-id">Contratação #CT-2026-0038</p>
-                        </div>
-
-                        <dl class="contratacao-info">
-                            <div class="contratacao-info-item">
-                                <dt>Valor</dt>
-                                <dd class="contratacao-price">R$ 3.200,00</dd>
-                            </div>
-                            <div class="contratacao-info-item">
-                                <dt>Início</dt>
-                                <dd><time datetime="2026-11-10">10/11/2026</time></dd>
-                            </div>
-                            <div class="contratacao-info-item">
-                                <dt>Previsão de entrega</dt>
-                                <dd><time datetime="2026-12-22">22/12/2026</time></dd>
-                            </div>
-                        </dl>
-
-                        <a href="./detalhes-contratacao.html?id=CT-2026-0038" class="btn btn-primary contratacao-button" aria-label="Ver detalhes da contratação CT-2026-0038">Ver detalhes</a>
-                    </li>
-
-                    <li class="contratacao-card contratacao-card-done">
-                        <div class="contratacao-main">
-                            <div class="contratacao-top">
-                                <h2 class="contratacao-service">Pintura de apartamento</h2>
-                                <span class="contratacao-status contratacao-status-done">Concluída</span>
-                            </div>
-                            <p class="contratacao-provider">Prestador: <strong>Rafael Almeida</strong></p>
-                            <p class="contratacao-id">Contratação #CT-2026-0027</p>
-                        </div>
-
-                        <dl class="contratacao-info">
-                            <div class="contratacao-info-item">
-                                <dt>Valor</dt>
-                                <dd class="contratacao-price">R$ 1.800,00</dd>
-                            </div>
-                            <div class="contratacao-info-item">
-                                <dt>Início</dt>
-                                <dd><time datetime="2026-10-06">06/10/2026</time></dd>
-                            </div>
-                            <div class="contratacao-info-item">
-                                <dt>Previsão de entrega</dt>
-                                <dd><time datetime="2026-10-20">20/10/2026</time></dd>
-                            </div>
-                        </dl>
-
-                        <a href="./avaliacao.html?id=CT-2026-0027" class="btn btn-outline contratacao-button" aria-label="Avaliar contratação concluída CT-2026-0027">Avaliar</a>
-                        <a href="./detalhes-contratacao.html?id=CT-2026-0027" class="btn btn-primary contratacao-button" aria-label="Ver detalhes da contratação CT-2026-0027">Ver detalhes</a>
-                    </li>
-
-                    <li class="contratacao-card contratacao-card-cancelled">
-                        <div class="contratacao-main">
-                            <div class="contratacao-top">
-                                <h2 class="contratacao-service">Manutenção de ar-condicionado</h2>
-                                <span class="contratacao-status contratacao-status-cancelled">Cancelada</span>
-                            </div>
-                            <p class="contratacao-provider">Prestador: <strong>Carlos Pereira</strong></p>
-                            <p class="contratacao-id">Contratação #CT-2026-0019</p>
-                        </div>
-
-                        <dl class="contratacao-info">
-                            <div class="contratacao-info-item">
-                                <dt>Valor</dt>
-                                <dd class="contratacao-price">R$ 320,00</dd>
-                            </div>
-                            <div class="contratacao-info-item">
-                                <dt>Início</dt>
-                                <dd><time datetime="2026-09-15">15/09/2026</time></dd>
-                            </div>
-                            <div class="contratacao-info-item">
-                                <dt>Previsão de entrega</dt>
-                                <dd><time datetime="2026-09-18">18/09/2026</time></dd>
-                            </div>
-                        </dl>
-
-                        <a href="./detalhes-contratacao.html?id=CT-2026-0019" class="btn btn-primary contratacao-button" aria-label="Ver detalhes da contratação CT-2026-0019">Ver detalhes</a>
-                    </li>
-
-                </ul>
+                <ul class="contratacoes-list"></ul>
             </section>
 
         </div>
@@ -266,25 +123,21 @@
             <nav class="footer-social" aria-label="Redes sociais">
                 <ul class="footer-social-list">
                     <li class="footer-social-item">
-                        <!-- TODO: Link oficial do Facebook da Elos -->
                         <a href="#" class="footer-social-link" aria-label="Facebook da Elos">
                             <img src="../assets/icons/facebook.png" alt="Facebook" class="footer-social-icon">
                         </a>
                     </li>
                     <li class="footer-social-item">
-                        <!-- TODO: Link oficial do X (Twitter) da Elos -->
                         <a href="#" class="footer-social-link" aria-label="X da Elos">
                             <img src="../assets/icons/twitter.png" alt="X" class="footer-social-icon">
                         </a>
                     </li>
                     <li class="footer-social-item">
-                        <!-- TODO: Link oficial do Instagram da Elos -->
                         <a href="#" class="footer-social-link" aria-label="Instagram da Elos">
                             <img src="../assets/icons/instagram.png" alt="Instagram" class="footer-social-icon">
                         </a>
                     </li>
                     <li class="footer-social-item">
-                        <!-- TODO: Link oficial do LinkedIn da Elos -->
                         <a href="#" class="footer-social-link" aria-label="LinkedIn da Elos">
                             <img src="../assets/icons/linkedin.png" alt="LinkedIn" class="footer-social-icon">
                         </a>
@@ -300,4 +153,4 @@
 
 </body>
 
-</html>
+</html>   
